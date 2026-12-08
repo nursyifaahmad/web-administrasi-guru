@@ -14,6 +14,7 @@ use App\Http\Controllers\DailyJournalController;
 use App\Http\Controllers\ExportController;
 use App\Http\Controllers\GradebookController;
 use App\Http\Controllers\MasterScheduleController;
+use App\Http\Controllers\SsoIdpController;
 use App\Http\Controllers\StudentGradePortalController;
 use App\Http\Controllers\TeachingClassController;
 use App\Http\Controllers\TeachingModuleController;
@@ -41,6 +42,15 @@ Route::middleware('guest')->group(function () {
 
 // Logout (Mendukung POST & GET, tidak dibatasi auth agar jika session kedaluwarsa tetap sukses keluar)
 Route::match(['GET', 'POST'], '/logout', [AuthController::class, 'logout'])->name('logout');
+
+// Single Sign-On (SSO Identity Provider untuk Website Utama Sekolah)
+Route::prefix('sso')->name('sso.idp.')->group(function () {
+    Route::get('/authorize', [SsoIdpController::class, 'authorize'])->name('authorize');
+    Route::post('/exchange', [SsoIdpController::class, 'exchange'])
+        ->middleware('throttle:60,1')
+        ->name('exchange');
+    Route::get('/logout', [SsoIdpController::class, 'logout'])->name('logout');
+});
 
 // Portal Publik Lihat Nilai Mandiri Murid (Link Slug Unik + Anti-Screenshot)
 Route::prefix('/nilai-murid')->name('student-grades.')->group(function () {

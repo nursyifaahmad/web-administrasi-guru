@@ -50,6 +50,21 @@
             <h2 class="text-xl font-extrabold text-slate-900">Masuk ke Akun Anda</h2>
             <p class="text-xs text-slate-500 mt-1">Gunakan Email atau NIP yang terdaftar oleh Administrator.</p>
 
+            @php
+                $ssoLoginNotice = session('sso_login_notice')
+                    ?: (str_contains((string) session('url.intended'), '/sso/authorize')
+                        ? 'Silakan masuk menggunakan akun Administrasi Guru untuk melanjutkan ke Website Utama SMPN 2 Lemahabang.'
+                        : null);
+            @endphp
+            @if($ssoLoginNotice)
+                <div class="mt-4 rounded-xl bg-sky-50 border border-sky-200 px-3.5 py-2.5 text-xs text-sky-900 font-semibold flex items-start gap-2">
+                    <svg class="w-4 h-4 text-sky-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span>{{ $ssoLoginNotice }}</span>
+                </div>
+            @endif
+
             @if(session('status'))
                 <div class="mt-4 rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs text-emerald-800 font-medium">
                     {{ session('status') }}

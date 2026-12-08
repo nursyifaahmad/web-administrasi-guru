@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\AcademicYear;
 use App\Models\SchoolSetting;
 use App\Models\User;
+use App\Services\SsoSignatureService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -81,9 +82,33 @@ class AuthController extends Controller
 
     public function logout(Request $request): RedirectResponse
     {
+        $activeClients = (array) $request->session()->get('sso_active_clients', []);
+
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
+        if (config('sso.enabled') && config('sso.single_logout') && ! empty($activeClients)) {
+            $clientsConfig = (array) config('sso.clients', []);
+
+            foreach ($activeClients as $clientId => $logoutUri) {
+                $secret = trim((string) ($clientsConfig[$clientId]['secret'] ?? ''));
+                $targetLogoutUri = trim((string) $logoutUri);
+
+                if ($secret !== '' && $targetLogoutUri !== '') {
+                    $signedUrl = app(SsoSignatureService::class)->buildSignedLogoutUrl(
+                        $targetLogoutUri,
+                        (string) $clientId,
+                        route('login'),
+                        $secret
+                    );
+
+                    return redirect()
+                        ->away($signedUrl)
+                        ->header('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+                }
+            }
+        }
 
         return redirect()->route('login')->with('status', 'Anda telah keluar dari sistem.');
     }
