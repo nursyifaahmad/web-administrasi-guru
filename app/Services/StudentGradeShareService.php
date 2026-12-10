@@ -112,8 +112,26 @@ class StudentGradeShareService
             ? (int) $weight->rounding_precision
             : 2;
 
-        $phItems = $gradebook['ph_columns']->map(function ($col) use ($matchedRow) {
-            $val = $matchedRow['dynamic_scores'][(string) $col->id] ?? null;
+        $columnHasAnyScore = [];
+        foreach ($gradebook['ph_columns']->concat($gradebook['nt_columns']) as $col) {
+            $cid = (string) $col->id;
+            $hasScore = false;
+
+            foreach ($gradebook['rows'] as $row) {
+                $cell = $row['dynamic_scores'][$cid] ?? null;
+                if ($cell !== null && $cell !== '') {
+                    $hasScore = true;
+                    break;
+                }
+            }
+
+            $columnHasAnyScore[$cid] = $hasScore;
+        }
+
+        $phItems = $gradebook['ph_columns']->map(function ($col) use ($matchedRow, $columnHasAnyScore) {
+            $cid = (string) $col->id;
+            $val = $matchedRow['dynamic_scores'][$cid] ?? null;
+            $state = $this->resolveItemDisplayState($val, (bool) ($columnHasAnyScore[$cid] ?? false), 'PH');
 
             return [
                 'id' => $col->id,
@@ -121,17 +139,23 @@ class StudentGradeShareService
                 'topic_note' => $col->topic_note,
                 'assessment_date_label' => $col->assessment_date_label,
                 'score' => $val,
+                'display_status' => $state['display_status'],
+                'status_label' => $state['status_label'],
             ];
         })->values();
 
-        $ntItems = $gradebook['nt_columns']->map(function ($col) use ($matchedRow) {
-            $val = $matchedRow['dynamic_scores'][(string) $col->id] ?? null;
+        $ntItems = $gradebook['nt_columns']->map(function ($col) use ($matchedRow, $columnHasAnyScore) {
+            $cid = (string) $col->id;
+            $val = $matchedRow['dynamic_scores'][$cid] ?? null;
+            $state = $this->resolveItemDisplayState($val, (bool) ($columnHasAnyScore[$cid] ?? false), 'NT');
 
             return [
                 'id' => $col->id,
                 'label' => $col->label,
                 'topic_note' => $col->topic_note,
                 'score' => $val,
+                'display_status' => $state['display_status'],
+                'status_label' => $state['status_label'],
             ];
         })->values();
 
@@ -154,6 +178,35 @@ class StudentGradeShareService
             'final_score' => $matchedRow['final_score'],
             'formatted_final_score' => number_format((float) $matchedRow['final_score'], $precision, '.', ''),
             'is_tuntas' => (bool) $matchedRow['is_tuntas'],
+        ];
+    }
+
+    /**
+     * Tentukan status tampilan nilai per kolom pada portal murid.
+     *
+     * @return array{display_status: 'scored'|'zero'|'ungraded', status_label: string|null}
+     */
+    protected function resolveItemDisplayState(?float $score, bool $columnHasAnyScore, string $type): array
+    {
+        if ($score !== null && $score > 0.0) {
+            return [
+                'display_status' => 'scored',
+                'status_label' => null,
+            ];
+        }
+
+        if ($score !== null || $columnHasAnyScore) {
+            return [
+                'display_status' => 'zero',
+                'status_label' => $type === 'NT'
+                    ? 'Tidak Menyerahkan Tugas'
+                    : 'Tidak Mengikuti Pelajaran (Alpa)',
+            ];
+        }
+
+        return [
+            'display_status' => 'ungraded',
+            'status_label' => 'Belum Dinilai',
         ];
     }
 

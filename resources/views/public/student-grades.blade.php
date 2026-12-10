@@ -390,7 +390,7 @@
                         </div>
                         <div class="divide-y divide-slate-100 text-xs">
                             @forelse($report['ph_items'] as $item)
-                                <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                <div class="px-4 py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-3 gap-y-1.5">
                                     <div class="min-w-0">
                                         <div class="font-bold text-slate-900">{{ $item['label'] }}</div>
                                         @if(!empty($item['topic_note']) || !empty($item['assessment_date_label']))
@@ -402,11 +402,17 @@
                                             </div>
                                         @endif
                                     </div>
-                                    <div class="shrink-0">
-                                        @if($item['score'] !== null)
+                                    <div class="shrink-0 max-w-full">
+                                        @if(($item['display_status'] ?? null) === 'scored')
                                             <span class="px-3 py-1 rounded-lg bg-slate-100 font-extrabold text-slate-900">{{ $item['score'] }}</span>
+                                        @elseif(($item['display_status'] ?? null) === 'zero')
+                                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-[11px] font-bold text-rose-700 leading-tight">
+                                                0 &bull; {{ $item['status_label'] }}
+                                            </span>
                                         @else
-                                            <span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-800">Belum Dinilai</span>
+                                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-800 leading-tight">
+                                                {{ $item['status_label'] ?? 'Belum Dinilai' }}
+                                            </span>
                                         @endif
                                     </div>
                                 </div>
@@ -426,18 +432,24 @@
                         </div>
                         <div class="divide-y divide-slate-100 text-xs">
                             @forelse($report['nt_items'] as $item)
-                                <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                <div class="px-4 py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-3 gap-y-1.5">
                                     <div class="min-w-0">
                                         <div class="font-bold text-slate-900">{{ $item['label'] }}</div>
                                         @if(!empty($item['topic_note']))
                                             <div class="text-[11px] text-slate-500 truncate">{{ $item['topic_note'] }}</div>
                                         @endif
                                     </div>
-                                    <div class="shrink-0">
-                                        @if($item['score'] !== null)
+                                    <div class="shrink-0 max-w-full">
+                                        @if(($item['display_status'] ?? null) === 'scored')
                                             <span class="px-3 py-1 rounded-lg bg-slate-100 font-extrabold text-slate-900">{{ $item['score'] }}</span>
+                                        @elseif(($item['display_status'] ?? null) === 'zero')
+                                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-[11px] font-bold text-rose-700 leading-tight">
+                                                0 &bull; {{ $item['status_label'] }}
+                                            </span>
                                         @else
-                                            <span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-800">Belum Dinilai</span>
+                                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-800 leading-tight">
+                                                {{ $item['status_label'] ?? 'Belum Dinilai' }}
+                                            </span>
                                         @endif
                                     </div>
                                 </div>

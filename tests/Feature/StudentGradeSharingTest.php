@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\AcademicYear;
 use App\Models\Attendance;
 use App\Models\ClassStudent;
+use App\Models\GradeColumn;
 use App\Models\SchoolClass;
 use App\Models\SchoolSetting;
 use App\Models\StudentGrade;
@@ -12,6 +13,7 @@ use App\Models\Subject;
 use App\Models\TeachingClass;
 use App\Models\User;
 use App\Services\GradeCalculationService;
+use App\Services\StudentGradeShareService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -274,7 +276,7 @@ class StudentGradeSharingTest extends TestCase
         $reportRes->assertSee('Ahmad Fauzan Pratama', false)
             ->assertSee('2425001 / 0098120001', false)
             ->assertSee('Bilangan Bulat', false)
-            ->assertSee('Belum Dinilai', false)
+            ->assertSee('0 &bull; Tidak Mengikuti Pelajaran (Alpa)', false)
             ->assertSee('88', false)
             ->assertSee('91', false)
             ->assertDontSee('Siti Rahmawati Putri', false)
@@ -427,5 +429,143 @@ class StudentGradeSharingTest extends TestCase
             ->assertOk()
             ->assertSee('studentGradeShield(', false)
             ->assertSee('Tekan &amp; Tahan untuk Lihat Nilai', false);
+    }
+
+    public function test_student_portal_displays_distinct_zero_and_ungraded_badges_for_nt_and_ph(): void
+    {
+        $f = $this->createFixtureClass();
+        $tc = $f['teachingClass'];
+        $student1 = $f['student1'];
+        $student2 = $f['student2'];
+
+        // Tambah kolom NT & PH tambahan untuk menguji seluruh kombinasi status tampilan
+        $nt3NullOtherScored = GradeColumn::query()->create([
+            'teaching_class_id' => $tc->id,
+            'type' => 'NT',
+            'label' => 'NT 3',
+            'topic_note' => 'Desimal ke Biner',
+            'sort_order' => 3,
+        ]);
+
+        $nt4ExplicitZero = GradeColumn::query()->create([
+            'teaching_class_id' => $tc->id,
+            'type' => 'NT',
+            'label' => 'NT 4',
+            'topic_note' => 'Desimal ke Oktal',
+            'sort_order' => 4,
+        ]);
+
+        $nt5AllUngraded = GradeColumn::query()->create([
+            'teaching_class_id' => $tc->id,
+            'type' => 'NT',
+            'label' => 'NT 5',
+            'topic_note' => 'Tugas Mendatang',
+            'sort_order' => 5,
+        ]);
+
+        $ph3ExplicitZero = GradeColumn::query()->create([
+            'teaching_class_id' => $tc->id,
+            'type' => 'PH',
+            'label' => 'PH 3',
+            'topic_note' => 'PH Eksplisit Nol',
+            'sort_order' => 3,
+        ]);
+
+        $ph4AllUngraded = GradeColumn::query()->create([
+            'teaching_class_id' => $tc->id,
+            'type' => 'PH',
+            'label' => 'PH 4',
+            'topic_note' => 'PH Bab Selanjutnya',
+            'sort_order' => 4,
+        ]);
+
+        $g1 = StudentGrade::query()
+            ->where('teaching_class_id', $tc->id)
+            ->where('class_student_id', $student1->id)
+            ->firstOrFail();
+        $g2 = StudentGrade::query()
+            ->where('teaching_class_id', $tc->id)
+            ->where('class_student_id', $student2->id)
+            ->firstOrFail();
+
+        $dyn1 = $g1->dynamic_scores ?? [];
+        $dyn1[(string) $nt3NullOtherScored->id] = null; // Kosong tapi student2 sudah dinilai
+        $dyn1[(string) $nt4ExplicitZero->id] = 0;       // Diisi eksplisit 0
+        $dyn1[(string) $nt5AllUngraded->id] = null;     // Seluruh kelas belum dinilai
+        $dyn1[(string) $ph3ExplicitZero->id] = 0;       // Diisi eksplisit 0
+        $dyn1[(string) $ph4AllUngraded->id] = null;     // Seluruh kelas belum dinilai
+        $g1->update(['dynamic_scores' => $dyn1]);
+
+        $dyn2 = $g2->dynamic_scores ?? [];
+        $dyn2[(string) $nt3NullOtherScored->id] = 85;
+        $dyn2[(string) $nt4ExplicitZero->id] = null;
+        $dyn2[(string) $nt5AllUngraded->id] = null;
+        $dyn2[(string) $ph3ExplicitZero->id] = null;
+        $dyn2[(string) $ph4AllUngraded->id] = null;
+        $g2->update(['dynamic_scores' => $dyn2]);
+
+        app(GradeCalculationService::class)->recalculateClass($tc);
+
+        // Verifikasi struktur metadata dari StudentGradeShareService
+        $report = app(StudentGradeShareService::class)->buildSingleStudentReport($tc, $student1);
+        $this->assertNotNull($report);
+
+        $phByLabel = collect($report['ph_items'])->keyBy('label');
+        $ntByLabel = collect($report['nt_items'])->keyBy('label');
+
+        // PH 1: nilai positif (86)
+        $this->assertSame('scored', $phByLabel['PH 1']['display_status']);
+        $this->assertNull($phByLabel['PH 1']['status_label']);
+
+        // PH 2: null pada student1 namun student2 punya nilai 51 -> zero (Alpa)
+        $this->assertSame('zero', $phByLabel['PH 2']['display_status']);
+        $this->assertSame('Tidak Mengikuti Pelajaran (Alpa)', $phByLabel['PH 2']['status_label']);
+
+        // PH 3: eksplisit 0 -> zero (Alpa)
+        $this->assertSame('zero', $phByLabel['PH 3']['display_status']);
+        $this->assertSame('Tidak Mengikuti Pelajaran (Alpa)', $phByLabel['PH 3']['status_label']);
+
+        // PH 4: seluruh murid null -> ungraded (Belum Dinilai)
+        $this->assertSame('ungraded', $phByLabel['PH 4']['display_status']);
+        $this->assertSame('Belum Dinilai', $phByLabel['PH 4']['status_label']);
+
+        // NT 1 & NT 2: nilai positif (90 & 84)
+        $this->assertSame('scored', $ntByLabel['NT 1']['display_status']);
+        $this->assertSame('scored', $ntByLabel['NT 2']['display_status']);
+
+        // NT 3: null pada student1 namun student2 punya nilai 85 -> zero (Tidak Menyerahkan Tugas)
+        $this->assertSame('zero', $ntByLabel['NT 3']['display_status']);
+        $this->assertSame('Tidak Menyerahkan Tugas', $ntByLabel['NT 3']['status_label']);
+
+        // NT 4: eksplisit 0 -> zero (Tidak Menyerahkan Tugas)
+        $this->assertSame('zero', $ntByLabel['NT 4']['display_status']);
+        $this->assertSame('Tidak Menyerahkan Tugas', $ntByLabel['NT 4']['status_label']);
+
+        // NT 5: seluruh murid null -> ungraded (Belum Dinilai)
+        $this->assertSame('ungraded', $ntByLabel['NT 5']['display_status']);
+        $this->assertSame('Belum Dinilai', $ntByLabel['NT 5']['status_label']);
+
+        // Verifikasi tampilan HTML pada portal publik murid
+        $this->actingAs($f['guru'])
+            ->patch(route('classes.toggle-student-sharing', $tc))
+            ->assertRedirect();
+        $tc->refresh();
+        $slug = $tc->student_share_slug;
+
+        $this->post(route('student-grades.verify', $slug), ['nis_nisn' => '0098120001'])
+            ->assertRedirect(route('student-grades.show', $slug));
+
+        $res = $this->get(route('student-grades.show', $slug));
+        $res->assertOk();
+
+        $html = $res->getContent();
+        $this->assertSame(2, substr_count($html, '0 &bull; Tidak Menyerahkan Tugas'));
+        $this->assertSame(2, substr_count($html, '0 &bull; Tidak Mengikuti Pelajaran (Alpa)'));
+        $this->assertSame(2, substr_count($html, 'Belum Dinilai'));
+        $res->assertSee('Desimal ke Biner', false)
+            ->assertSee('Desimal ke Oktal', false)
+            ->assertSee('Tugas Mendatang', false)
+            ->assertSee('PH Eksplisit Nol', false)
+            ->assertSee('PH Bab Selanjutnya', false);
     }
 }
