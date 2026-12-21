@@ -597,8 +597,11 @@
             </main>
 
             <footer class="px-6 py-3 border-t border-slate-200 bg-white text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2">
-                <span>&copy; {{ date('Y') }} Sistem Administrasi Guru Terpadu — {{ $globalSchool->school_name }}</span>
-                <span>Standar Dokumen Supervisi Akademik (Jurnal Harian • Absensi • Daftar Nilai & KKTP)</span>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span>&copy; {{ date('Y') }} Sistem Administrasi Guru Terpadu — {{ $globalSchool->school_name }}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[10px] font-bold font-mono text-slate-700" title="Versi Aplikasi (Semantic Versioning)">v{{ config('app.version', '1.0.0') }}</span>
+                </div>
+                <span>Standar Dokumen Supervisi Akademik (Jurnal Harian • Absensi • Daftar Nilai &amp; KKTP)</span>
             </footer>
         </div>
     </div>

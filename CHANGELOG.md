@@ -1,0 +1,38 @@
+# Changelog — Sistem Administrasi Guru Terpadu
+
+Seluruh perubahan penting pada **Sistem Administrasi Guru Terpadu — SMP Negeri 2 Lemahabang** dicatat pada berkas ini.
+
+Proyek ini mengikuti aturan **[Semantic Versioning (SemVer)](https://semver.org/)** dengan format **`vMAJOR.MINOR.PATCH`** yang sumber tunggalnya tersimpan pada [`config/app.php`](config/app.php) (`'version'`):
+
+- **MAJOR (`X.0.0`)**: Perubahan arsitektur besar atau perubahan yang tidak kompatibel mundur (*breaking changes*).
+- **MINOR (`1.X.0`)**: Penambahan fitur baru yang tetap kompatibel dengan versi sebelumnya (*backward-compatible*).
+- **PATCH (`1.0.X`)**: Perbaikan bug (*bugfix*), penyesuaian teks/tampilan ringan, atau perbaikan keamanan/performa tanpa menambah fitur baru.
+
+> **Hak Cipta:** `&copy; 2026 Sistem Administrasi Guru Terpadu — SMP Negeri 2 Lemahabang.`
+
+---
+
+## [v1.0.0] — 2026-12-21
+
+Rilis perdana stabil (**Baseline Release**) Sistem Administrasi Guru Terpadu beserta dokumentasi resmi Portal Guru & Portal Admin/Wakasek.
+
+### Fitur Portal Guru
+- **Autentikasi & Profil**: Login dengan Email atau NIP, proteksi brute-force (`5` percobaan gagal jeda `60` detik), pengaturan profil, ganti kata sandi (minimal `8` karakter), dan **Tanda Tangan / Paraf Digital** (kanvas sentuh/mouse & unggah PNG transparan).
+- **Jadwal Mengajar**: Menu **Jadwal Hari Ini** (ringkasan mingguan Senin–Sabtu & cetak jadwal) serta **Jadwal Utama** (3 tab: *Jadwal Mingguan Saya*, *Matriks Rombel Sekolah* dengan pop-up detail kode guru, dan *Guru Piket & Wali Kelas*).
+- **Buku Administrasi Kelas**: Pembuatan buku kelas 1 klik (**Buat Sekaligus dari Jadwal**), pembuatan manual (*Mode Terpandu* & *Mode Mandiri*), Akses Cepat Kelas, Pindah Kelas, serta hapus satuan & hapus massal aman dengan konfirmasi ketik `HAPUS`.
+- **Menu 1 — Jurnal Harian**: Aturan 1 hari maksimal 1 jurnal per kelas, sinkronisasi kehadiran otomatis dari Absensi, saran jam pelajaran dari Master Jadwal, tombol **Lihat** rincian murid tidak hadir, **Sync Absen**, dan 3 pilihan Paraf Jurnal Harian.
+- **Menu 2 — Absensi**: Kode `.` (Hadir), `d` (Dispen — dihitung Hadir), `s` (Sakit), `i` (Izin), `a` (Alfa), filter **Tanggal KBM Saja** vs **Semua Tanggal**, klik tanggal untuk **Set Semua Hadir (.)**, tombol melayang **Mode HP** (bisa digeser), **Zoom (`70%–150%`)**, rekapitulasi 1 semester, dan pengingat simpan.
+- **Menu 3 — Nilai**: Kolom **PH** & **NT** dinamis, pencegahan duplikasi tanggal PH bernilai, konfirmasi nilai murid tidak hadir & dispen (S/I/A/D), kontrak belajar fleksibel (total bobot 100%, pembulatan 0/1/2 desimal, Nilai Kehadiran Otomatis dengan toleransi Sakit/Izin vs Manual, salin rumus antar kelas), bantuan **Set Nilai Sama dengan Absen 1**, **Paste Excel** (`Ctrl + V`), **Import Excel**, sorting multi-kolom, 3 baris statistik otomatis (**MAX**, **MIN**, **AVERAGE**), kontrol **Zoom**, anti auto-zoom iOS Safari, serta kontrol privasi akses supervisi Admin/Wakasek.
+- **Sharing Nilai Mandiri untuk Murid**: Link slug unik per kelas, verifikasi NIS/NISN, pilihan **Mode Anti-Screenshot** (*Tekan & Tahan* / *Intip 8 Detik* + watermark) vs **Mode Normal**, serta keterangan jelas untuk nilai `0` (**`0 • Tidak Menyerahkan Tugas`** untuk NT, **`0 • Tidak Mengikuti Pelajaran (Alpa)`** untuk PH, dan **`Belum Dinilai`** untuk kolom baru).
+- **Modul Ajar**: Unggah PDF modul ajar, alur pengajuan **Draf Mandiri** → **Menunggu Telaah** → **Disetujui / Sah** / **Perlu Revisi** (dengan catatan revisi Wakasek).
+- **Ekspor & Cetak Resmi**: Cetak PDF, unduh PDF, dan ekspor Excel (`.xlsx`) per menu maupun **Cetak Bundel Lengkap (1 Kelas)**.
+- **Integrasi SSO**: Tautan satu klik **Portal Guru Web Sekolah (SSO)** dan Single Logout untuk akun Guru.
+
+### Fitur Portal Admin / Wakasek
+- **Persiapan Master Data Terpusat**: Pengaturan **Kop Sekolah (2 Logo Kiri & Kanan + Slider Ukuran)**, Kepala Sekolah + TTD, dan **Tahun Ajaran & Semester**; **Master Mapel & Standar KKM/KKTP**; **Master Guru** (multi-mapel, tugas non-mapel, kode mengajar unik, wali kelas, jadwal piket, pintasan TTD); **Master Rombel & Murid** (import Excel, urut abjad A–Z, kelengkapan NIS/NISN); **Master Jadwal Sekolah** (Import Excel 1/2 Shift, **Smart Timetable Builder 6 Langkah**, matriks 6 hari, deteksi bentrok merah, perbaikan bentrok **Select & Tap** + **Urungkan** & **Drag & Drop**, sinkronisasi ke guru, cetak poster PDF & Excel); serta **Kalender & Hari Libur**.
+- **Monitoring & Supervisi**: **Dashboard Monitoring** (5 KPI, filter, akses *Read-Only* ke Jurnal, Absensi, Nilai, dan Murid), **Supervisi Modul Ajar** (*Verifikasi*, *Setujui & Sahkan*, *Minta Perbaikan / Revisi*), dukungan penuh bagi **Admin yang Merangkap Mengajar** (*Kelas Saya* vs *Supervisi Seluruh Guru*, *Modul Ajar Saya* vs *Supervisi*), serta **Backup & Restore Database** (cadangan `.sql.gz`, **Otomatis Pra-Restore**, dan konfirmasi kata sandi Admin).
+
+### Dokumentasi
+- Penambahan 2 Guide Book resmi (`v1.0.0`) dalam format Markdown dan HTML Siap Cetak PDF di folder [`docs/`](docs/README.md):
+  - `docs/GUIDEBOOK_PORTAL_GURU.md` & `docs/GUIDEBOOK_PORTAL_GURU.html`
+  - `docs/GUIDEBOOK_PORTAL_ADMIN.md` & `docs/GUIDEBOOK_PORTAL_ADMIN.html`

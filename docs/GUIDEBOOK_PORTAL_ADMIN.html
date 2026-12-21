@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buku Panduan Portal Admin &amp; Wakasek (v1.0.0) — SMP Negeri 2 Lemahabang</title>
+    <style>
+        :root {
+            --ink: #0f172a;
+            --text: #1e293b;
+            --muted: #475569;
+            --line: #e2e8f0;
+            --bg: #f1f5f9;
+            --paper: #ffffff;
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --primary-soft: #f0fdfa;
+            --primary-line: #99f6e4;
+            --indigo: #4338ca;
+            --indigo-soft: #eef2ff;
+            --indigo-line: #c7d2fe;
+            --amber: #b45309;
+            --amber-soft: #fffbeb;
+            --amber-line: #fde68a;
+            --rose: #be123c;
+            --rose-soft: #fff1f2;
+            --rose-line: #fecdd3;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            padding: 24px 16px 80px;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 14.5px;
+            line-height: 1.68;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .book {
+            max-width: 880px;
+            margin: 0 auto;
+            background: var(--paper);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px -20px rgba(15, 23, 42, 0.22);
+            overflow: hidden;
+        }
+
+        /* Cover Page */
+        .cover {
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 52%, #0f766e 100%);
+            color: #ffffff;
+            padding: 56px 48px 44px;
+            min-height: 620px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            page-break-after: always;
+            break-after: page;
+        }
+        .cover-badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .cover-school {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .cover-version {
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: #2dd4bf;
+            color: #042f2e;
+            font-size: 12px;
+            font-weight: 800;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+        .cover-main { margin: 44px 0 36px; }
+        .cover-kicker {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #5eead4;
+            margin-bottom: 12px;
+        }
+        .cover h1 {
+            margin: 0 0 14px;
+            font-size: 37px;
+            line-height: 1.15;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+        .cover-sub {
+            margin: 0;
+            font-size: 16.5px;
+            color: #ccfbf1;
+            max-width: 650px;
+            line-height: 1.55;
+        }
+        .cover-meta {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            background: rgba(15, 23, 42, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 16px;
+            padding: 20px 22px;
+            font-size: 13px;
+        }
+        .cover-meta-item strong {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #99f6e4;
+            margin-bottom: 3px;
+        }
+        .cover-footer {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 11.5px;
+            color: #cbd5e1;
+        }
+
+        .content { padding: 36px 46px 48px; }
+
+        /* TOC */
+        .toc-section {
+            page-break-after: always;
+            break-after: page;
+        }
+        .toc-title { margin: 0 0 6px; font-size: 24px; color: var(--ink); font-weight: 800; }
+        .toc-desc { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
+        .toc-grid { display: grid; grid-template-columns: 1fr; gap: 6px; margin-bottom: 22px; }
+        .toc-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 9px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--ink);
+            background: #f8fafc;
+            border: 1px solid var(--line);
+            font-size: 13.5px;
+            font-weight: 600;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .toc-link:hover {
+            background: var(--primary-soft);
+            border-color: var(--primary-line);
+            color: var(--primary-dark);
+        }
+        .toc-num {
+            display: inline-block;
+            min-width: 82px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--primary-dark);
+            background: var(--primary-soft);
+            border: 1px solid var(--primary-line);
+            border-radius: 6px;
+            padding: 2px 8px;
+            text-align: center;
+        }
+        .toc-text { flex: 1; }
+
+        /* Flow */
+        .flow-card {
+            background: #f8fafc;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin: 16px 0 22px;
+            break-inside: avoid;
+        }
+        .flow-title {
+            font-size: 12.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--primary-dark);
+            margin: 0 0 12px;
+        }
+        .flow-steps {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .flow-step {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-top: 3px solid var(--primary);
+            border-radius: 10px;
+            padding: 10px 11px;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        .flow-step b {
+            display: block;
+            color: var(--primary-dark);
+            font-size: 11px;
+            margin-bottom: 3px;
+        }
+
+        /* Chapters */
+        .chapter {
+            padding-top: 12px;
+            margin-top: 28px;
+            border-top: 2px solid var(--line);
+        }
+        .chapter:first-of-type { border-top: none; margin-top: 0; }
+        .chapter-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            break-after: avoid;
+        }
+        .chapter-pill {
+            background: #0f172a;
+            color: #5eead4;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 5px 11px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+        h2 { margin: 0; font-size: 20.5px; line-height: 1.25; color: var(--ink); font-weight: 800; }
+        h3 { margin: 20px 0 8px; font-size: 15.5px; color: var(--primary-dark); font-weight: 800; break-after: avoid; }
+        p { margin: 0 0 11px; }
+        ul, ol { margin: 0 0 14px; padding-left: 22px; }
+        li { margin-bottom: 6px; }
+
+        /* UI Button Chips */
+        .ui-btn {
+            display: inline-block;
+            padding: 1px 8px;
+            border-radius: 6px;
+            font-size: 12.5px;
+            font-weight: 700;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #0f172a;
+            white-space: nowrap;
+        }
+        .ui-btn-emerald { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+        .ui-btn-indigo { background: var(--indigo-soft); border-color: var(--indigo-line); color: var(--indigo); }
+        .ui-btn-amber { background: var(--amber-soft); border-color: #fcd34d; color: #92400e; }
+        .ui-btn-rose { background: var(--rose-soft); border-color: #fda4af; color: #9f1239; }
+        .ui-btn-dark { background: #0f172a; border-color: #0f172a; color: #ffffff; }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 12.5px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 1px 5px;
+            color: #0f172a;
+        }
+
+        /* Callout Boxes */
+        .callout {
+            border-radius: 12px;
+            padding: 13px 16px;
+            margin: 14px 0;
+            font-size: 13.5px;
+            break-inside: avoid;
+        }
+        .callout-title { font-weight: 800; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+        .callout-tip { background: var(--primary-soft); border: 1px solid var(--primary-line); border-left: 4px solid var(--primary); color: #134e4a; }
+        .callout-info { background: var(--indigo-soft); border: 1px solid var(--indigo-line); border-left: 4px solid var(--indigo); color: #312e81; }
+        .callout-warn { background: var(--amber-soft); border: 1px solid var(--amber-line); border-left: 4px solid #d97706; color: #78350f; }
+        .callout-danger { background: var(--rose-soft); border: 1px solid var(--rose-line); border-left: 4px solid var(--rose); color: #881337; }
+        .callout-screenshot {
+            background: #f8fafc;
+            border: 1.5px dashed #94a3b8;
+            color: #475569;
+            text-align: center;
+            padding: 16px;
+            font-size: 12.5px;
+        }
+        .callout-screenshot strong { display: block; color: #334155; margin-bottom: 3px; }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 16px;
+            font-size: 13.5px;
+            break-inside: avoid;
+        }
+        th, td { border: 1px solid #cbd5e1; padding: 9px 12px; text-align: left; vertical-align: top; }
+        th { background: #f1f5f9; color: var(--ink); font-weight: 800; font-size: 12.5px; }
+
+        /* 1-Page Admin Setup Checklist */
+        .checklist-page {
+            page-break-before: always;
+            break-before: page;
+            padding-top: 6px;
+        }
+        .cl-banner {
+            background: linear-gradient(135deg, #0f172a, #0f766e);
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .cl-banner h2 { color: #ffffff; font-size: 18.5px; }
+        .cl-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+        .cl-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #ffffff;
+            font-size: 12.8px;
+            line-height: 1.48;
+            break-inside: avoid;
+        }
+        .cl-box {
+            font-size: 17px;
+            line-height: 1.1;
+            color: var(--primary-dark);
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .book-footer {
+            margin-top: 32px;
+            padding: 18px 20px;
+            background: #f8fafc;
+            border-top: 2px solid var(--line);
+            border-radius: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .fab-bar { position: fixed; right: 20px; bottom: 20px; display: flex; gap: 8px; z-index: 99; }
+        .fab-btn {
+            border: none;
+            border-radius: 999px;
+            padding: 11px 18px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.35);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .fab-print { background: var(--primary); color: #ffffff; }
+        .fab-print:hover { background: var(--primary-dark); }
+        .fab-top { background: #0f172a; color: #ffffff; }
+
+        @media (max-width: 720px) {
+            body { padding: 10px 8px 80px; }
+            .cover { padding: 32px 22px; min-height: auto; }
+            .cover h1 { font-size: 26px; }
+            .cover-meta, .flow-steps { grid-template-columns: 1fr; }
+            .content { padding: 24px 18px 32px; }
+        }
+
+        @page { size: A4 portrait; margin: 14mm 13mm; }
+        @media print {
+            body { background: #ffffff; padding: 0; font-size: 12px; line-height: 1.55; }
+            .book { box-shadow: none; border-radius: 0; max-width: 100%; }
+            .fab-bar { display: none !important; }
+            .cover { min-height: 255mm; border-radius: 12px; }
+            .content { padding: 12px 4px; }
+            a { color: inherit; text-decoration: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="fab-bar">
+        <a href="#daftar-isi" class="fab-btn fab-top">⬆️ Daftar Isi</a>
+        <button type="button" class="fab-btn fab-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+    </div>
+
+    <div class="book">
+        <!-- COVER PAGE -->
+        <section class="cover">
+            <div class="cover-badge-row">
+                <div class="cover-school">🏫 SMP Negeri 2 Lemahabang</div>
+                <div class="cover-version">Versi Web v1.0.0</div>
+            </div>
+
+            <div class="cover-main">
+                <span class="cover-kicker">Buku Panduan Resmi Administrator &amp; Wakasek</span>
+                <h1>Guide Book Portal Admin<br>Web Administrasi Guru</h1>
+                <p class="cover-sub">
+                    Panduan terstruktur sesuai urutan dependensi sistem untuk menyiapkan Master Data Awal Semester (Kop Surat, KKTP, Guru, Rombel, Master Jadwal, Kalender), Monitoring Administrasi Guru, Supervisi Modul Ajar, serta Backup &amp; Restore Database.
+                </p>
+            </div>
+
+            <div>
+                <div class="cover-meta">
+                    <div class="cover-meta-item">
+                        <strong>Sasaran Pembaca</strong>
+                        Administrator, Operator Sekolah &amp; Wakasek Kurikulum
+                    </div>
+                    <div class="cover-meta-item">
+                        <strong>Edisi &amp; Versi Sistem</strong>
+                        v1.0.0 (Rilis Stabil Perdana — SemVer)
+                    </div>
+                    <div class="cover-meta-item">
+                        <strong>Alamat Website Aplikasi</strong>
+                        [URL Aplikasi]
+                    </div>
+                    <div class="cover-meta-item">
+                        <strong>Kontak Pengelola Sistem</strong>
+                        [Kontak Admin]
+                    </div>
+                </div>
+                <div class="cover-footer">
+                    <span>&copy; 2026 SMP Negeri 2 Lemahabang — Sistem Administrasi Guru Terpadu.</span>
+                    <span>Dokumen Resmi Portal Admin &bull; v1.0.0</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="content">
+            <!-- TABLE OF CONTENTS -->
+            <section class="toc-section" id="daftar-isi">
+                <h2 class="toc-title">Daftar Isi</h2>
+                <p class="toc-desc">Disusun sesuai urutan kerja wajib Admin/Wakasek dari persiapan awal semester (Langkah 1 s.d. 6) hingga monitoring harian dan pemeliharaan database.</p>
+
+                <div class="toc-grid">
+                    <a class="toc-link" href="#pembuka"><span class="toc-num">Pembuka</span><span class="toc-text">Peran Admin / Wakasek, Prinsip Keamanan &amp; Struktur 2 Kelompok Menu</span></a>
+                    <a class="toc-link" href="#bab-1"><span class="toc-num">Bab 1</span><span class="toc-text">Persiapan 1 — Kop Surat Resmi Sekolah (2 Logo) &amp; Tahun Ajaran</span></a>
+                    <a class="toc-link" href="#bab-2"><span class="toc-num">Bab 2</span><span class="toc-text">Persiapan 2 — Master Mata Pelajaran &amp; Standar KKM / KKTP</span></a>
+                    <a class="toc-link" href="#bab-3"><span class="toc-num">Bab 3</span><span class="toc-text">Persiapan 3 — Data Master Guru, Akun Pengguna, Wali Kelas &amp; Piket</span></a>
+                    <a class="toc-link" href="#bab-4"><span class="toc-num">Bab 4</span><span class="toc-text">Persiapan 4 — Master Rombongan Belajar (Rombel) &amp; Peserta Didik</span></a>
+                    <a class="toc-link" href="#bab-5"><span class="toc-num">Bab 5</span><span class="toc-text">Persiapan 5 — Master Jadwal Pelajaran Sekolah (Import / Wizard 6 Langkah)</span></a>
+                    <a class="toc-link" href="#bab-6"><span class="toc-num">Bab 6</span><span class="toc-text">Persiapan 6 — Kalender Akademik &amp; Hari Libur Sekolah</span></a>
+                    <a class="toc-link" href="#bab-7"><span class="toc-num">Bab 7</span><span class="toc-text">Operasional Rutin — Dashboard Monitoring &amp; Supervisi Buku Guru</span></a>
+                    <a class="toc-link" href="#bab-8"><span class="toc-num">Bab 8</span><span class="toc-text">Operasional Rutin — Supervisi &amp; Verifikasi Modul Ajar Guru</span></a>
+                    <a class="toc-link" href="#bab-9"><span class="toc-num">Bab 9</span><span class="toc-text">Panduan Khusus Admin yang Merangkap Mengajar</span></a>
+                    <a class="toc-link" href="#bab-10"><span class="toc-num">Bab 10</span><span class="toc-text">Pemeliharaan Sistem, Backup &amp; Restore Database, dan Integrasi SSO</span></a>
+                    <a class="toc-link" href="#lampiran-a"><span class="toc-num">Lampiran A</span><span class="toc-text">Checklist Persiapan Awal Semester (1 Halaman — Urutan 1 s.d. 6)</span></a>
+                    <a class="toc-link" href="#lampiran-b"><span class="toc-num">Lampiran B</span><span class="toc-text">Checklist Rutin Mingguan &amp; Akhir Semester</span></a>
+                    <a class="toc-link" href="#lampiran-c"><span class="toc-num">Lampiran C</span><span class="toc-text">Tanya Jawab &amp; Solusi Masalah Admin (FAQ)</span></a>
+                </div>
+
+                <div class="flow-card">
+                    <div class="flow-title">Urutan Wajib Setup Awal Semester (Ikuti 1 &rarr; 6)</div>
+                    <div class="flow-steps">
+                        <div class="flow-step"><b>Langkah 1</b>Kop Surat (2 Logo), Kepsek &amp; Aktifkan Tahun Ajaran</div>
+                        <div class="flow-step"><b>Langkah 2</b>Master Mapel &amp; Matriks Standar KKM/KKTP</div>
+                        <div class="flow-step"><b>Langkah 3</b>Data Master Guru, Kode Mengajar, Wali Kelas &amp; Piket</div>
+                        <div class="flow-step"><b>Langkah 4</b>Master Rombel &amp; Import Excel Murid (+ NIS/NISN)</div>
+                        <div class="flow-step"><b>Langkah 5</b>Master Jadwal Sekolah &rarr; Bebas Bentrok &rarr; Sinkron ke Guru</div>
+                        <div class="flow-step"><b>Langkah 6</b>Kalender &amp; Hari Libur + Backup Database Awal</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PEMBUKA -->
+            <section class="chapter" id="pembuka">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Pembuka</span>
+                    <h2>Peran Admin / Wakasek &amp; Struktur Panel</h2>
+                </div>
+                <ul>
+                    <li><strong>Pusat Tunggal (<em>Single Source of Truth</em>):</strong> Data kop surat, KKTP, akun guru, kode mengajar, wali kelas, piket, rombel, murid, jadwal, dan hari libur cukup dikelola satu kali oleh Admin — seluruh guru otomatis menerima data seragam.</li>
+                    <li><strong>Mode Kontrol Admin (<em>Read-Only</em>):</strong> Admin dapat memantau seluruh buku guru dan mengunduh cetakan PDF/Excel resmi, namun sistem melindungi buku milik guru lain agar tidak terubah secara tidak sengaja.</li>
+                    <li><strong>Privasi Detail Nilai:</strong> Buku nilai guru secara bawaan terkunci bagi Admin hingga guru pengampu mengaktifkan tombol izin supervisi di akunnya.</li>
+                </ul>
+                <p>Setelah masuk di <code>[URL Aplikasi]</code> sebagai Admin, Anda diarahkan ke <span class="ui-btn ui-btn-emerald">Dashboard Monitoring</span> dengan <strong>2 kelompok menu</strong> di sidebar kiri: <strong>Kontrol &amp; Monitoring Admin</strong> (9 menu utama) dan <strong>Buku Administrasi Kelas</strong> (ruang mengajar pribadi &amp; supervisi cepat).</p>
+            </section>
+
+            <!-- BAB 1 -->
+            <section class="chapter" id="bab-1">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Bab 1</span>
+                    <h2>Persiapan 1 — Kop Surat Sekolah &amp; Tahun Ajaran</h2>
+                </div>
+                <h3>1. Identitas Kop Surat, 2 Logo, &amp; Kepala Sekolah</h3>
+                <ol>
+                    <li>Buka menu <span class="ui-btn">Kop Sekolah &amp; Tahun Ajaran</span>.</li>
+                    <li>Isi <strong>Baris Kop 1</strong>, <strong>Baris Kop 2</strong>, <strong>Nama Sekolah</strong>, <strong>NPSN</strong>, <strong>Kota Default Titimangsa</strong>, alamat, telepon, dan email sekolah.</li>
+                    <li>Unggah <strong>Logo Kop Kiri (Pemda / Yayasan)</strong> dan <strong>Logo Kop Kanan (Logo Sekolah)</strong> (format PNG/JPG/WebP). Gunakan slider tinggi (<code>40–160 px</code>) dan centang <span class="ui-btn ui-btn-emerald">Kunci Ukuran Presisi Sama Besar (Logo Kiri = Logo Kanan)</span> sambil memantau pratinjau langsung.</li>
+                    <li>Pada bagian <strong>Pejabat Pengesah (Kepala Sekolah)</strong>, isi Nama &amp; Gelar, NIP, serta goreskan atau unggah PNG Tanda Tangan Kepala Sekolah.</li>
+                    <li>Klik <span class="ui-btn ui-btn-emerald">Simpan Pengaturan Sekolah &amp; Kop</span>.</li>
+                </ol>
+
+                <h3>2. Manajemen Tahun Ajaran &amp; Semester</h3>
+                <p>Pada panel kanan, tambahkan periode Tahun Ajaran &amp; Semester baru (<code>Ganjil</code> / <code>Genap</code>), lalu klik <span class="ui-btn ui-btn-emerald">Aktifkan</span> agar menjadi periode berjalan seluruh sekolah. Periode lama tetap tersimpan aman dan bisa ditinjau kapan saja lewat dropdown Tahun Ajaran di pojok kanan atas.</p>
+                <div class="callout callout-screenshot">
+                    <strong>🖼️ [Tempat Screenshot Opsional — Kop Sekolah &amp; Tahun Ajaran]</strong>
+                    Tempel tangkapan layar pengaturan 2 Logo Kop + pratinjau ukuran serta daftar periode Tahun Ajaran.
+                </div>
+            </section>
+
+            <!-- BAB 2 -->
+            <section class="chapter" id="bab-2">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Bab 2</span>
+                    <h2>Persiapan 2 — Master Mapel &amp; Standar KKM / KKTP</h2>
+                </div>
+                <ol>
+                    <li>Buka menu <span class="ui-btn">Mapel &amp; Standar KKM/KKTP</span>.</li>
+                    <li>Atur <strong>KKM / KKTP Default Global Sekolah</strong> sebagai acuan awal.</li>
+                    <li>Klik <span class="ui-btn ui-btn-emerald">+ Tambah Mata Pelajaran</span> bila ada mata pelajaran baru (Kode, Nama, KKTP Default, dan KKTP per tingkat kelas) → klik <span class="ui-btn ui-btn-emerald">Tambahkan</span>.</li>
+                    <li>Sesuaikan angka pada tabel matriks per tingkat lalu klik <span class="ui-btn ui-btn-emerald">Simpan Seluruh Standar KKM / KKTP</span> — perubahan langsung berlaku otomatis ke seluruh buku nilai guru.</li>
+                </ol>
+                <div class="callout callout-danger">
+                    <div class="callout-title">⚠️ Hati-hati dengan Tombol "Bersihkan"</div>
+                    Tombol <span class="ui-btn ui-btn-rose">Bersihkan</span> pada baris mata pelajaran akan menghapus seluruh buku administrasi kelas yang memakai mapel tersebut. Gunakan hanya untuk pembersihan data uji coba atau saat benar-benar diperlukan.
+                </div>
+            </section>
+
+            <!-- BAB 3 -->
+            <section class="chapter" id="bab-3">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Bab 3</span>
+                    <h2>Persiapan 3 — Data Master Guru &amp; Akun Pengguna</h2>
+                </div>
+                <ol>
+                    <li>Buka menu <span class="ui-btn">Master Guru</span> → klik <span class="ui-btn ui-btn-emerald">Tambah Master Guru</span>.</li>
+                    <li>Isi Nama &amp; Gelar, Email, NIP, Telepon, Peran (<code>Guru</code> / <code>Admin</code>), serta Kata Sandi awal <em>(bawaan form <code>guru123</code> — arahkan guru untuk segera menggantinya)</em>.</li>
+                    <li>Tetapkan <strong>Mata Pelajaran</strong> (mendukung multi-mapel) beserta <strong>Kode Mengajar unik</strong>. Untuk peran tanpa mapel (seperti Kepala Sekolah), gunakan kolom <strong>Tugas Non-Mapel</strong>.</li>
+                    <li>Tetapkan <strong>Wali Kelas</strong> dan <strong>Hari Piket</strong> (bisa multi-hari) bila guru mengemban tugas tersebut, lalu simpan.</li>
+                </ol>
+                <ul>
+                    <li><strong>Pencarian &amp; Pengurutan:</strong> Gunakan pencarian cepat dan dropdown <span class="ui-btn">Urutkan:</span> (Nama, NIP, Kode Mapel, Kode Mengajar, Wali Kelas, Hari Piket, <em>TTD Belum Ada Dulu</em>, Status).</li>
+                    <li><strong>Pintasan TTD Digital:</strong> Klik <span class="ui-btn">+ Upload TTD</span> (atau gambar TTD) langsung di kolom tabel untuk membantu guru memasang tanda tangan.</li>
+                    <li><strong>Reset Sandi &amp; Status Akun:</strong> Klik <span class="ui-btn">Edit</span> untuk mengubah/mereset sandi guru yang lupa. Gunakan tombol <span class="ui-btn ui-btn-amber">Off</span> / <span class="ui-btn ui-btn-emerald">On</span> untuk menonaktifkan/mengaktifkan akun dengan aman (menonaktifkan akun jauh lebih aman daripada tombol <span class="ui-btn ui-btn-rose">&times;</span> hapus karena tetap menjaga arsip buku kelas guru).</li>
+                </ul>
+                <div class="callout callout-screenshot">
+                    <strong>🖼️ [Tempat Screenshot Opsional — Data Master Guru]</strong>
+                    Tempel tangkapan layar tabel Master Guru dengan dropdown Urutkan, Kode Mengajar, Wali Kelas, Guru Piket, dan tombol + Upload TTD.
+                </div>
+            </section>
+
+            <!-- BAB 4 -->
+            <section class="chapter" id="bab-4">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Bab 4</span>
+                    <h2>Persiapan 4 — Master Rombel &amp; Peserta Didik</h2>
+                </div>
+                <ol>
+                    <li>Buka menu <span class="ui-btn">Master Rombel &amp; Murid</span> → klik <span class="ui-btn ui-btn-emerald">Tambah Rombel Baru</span> → pilih tingkat, isi nama rombel (misal <code>VII-A</code>), dan pilih <strong>Wali Kelas</strong> dari Master Guru.</li>
+                    <li>Klik kartu rombel untuk membuka halaman <strong>Kelola Rombel</strong>, lalu isi daftar peserta didik:
+                        <ul>
+                            <li><strong>Massal (Tercepat):</strong> Klik <span class="ui-btn">Unduh Template</span> → isi data murid di Excel → klik <span class="ui-btn ui-btn-emerald">Import Excel Murid</span>.</li>
+                            <li><strong>Satuan:</strong> Klik <span class="ui-btn ui-btn-emerald">+ Tambah Murid</span>.</li>
+                            <li><strong>Rapikan Urutan:</strong> Klik <span class="ui-btn">Urut Abjad A-Z</span> agar nomor absen langsung urut alfabetis.</li>
+                        </ul>
+                    </li>
+                </ol>
+                <div class="callout callout-tip">
+                    <div class="callout-title">💡 Wajib Perhatikan Kelengkapan NIS / NISN</div>
+                    Pastikan kolom <strong>NIS / NISN</strong> setiap murid terisi lengkap dan tidak ganda dalam satu rombel agar seluruh murid bisa mengakses nilai masing-masing saat guru menyalakan fitur <em>Sharing Nilai Murid</em>.
+                </div>
+            </section>
+
+            <!-- BAB 5 -->
+            <section class="chapter" id="bab-5">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Bab 5</span>
+                    <h2>Persiapan 5 — Master Jadwal Pelajaran Sekolah</h2>
+                </div>
+                <h3>1. Cek Banner Prasyarat 2 Pilar Master Data</h3>
+                <p>Pastikan banner di bagian atas sudah berwarna hijau (<strong>✅ Prasyarat Master Data Siap &amp; Terkunci</strong>). Jika masih kuning, klik <span class="ui-btn ui-btn-amber">Lihat Checklist Kesiapan</span> untuk melihat data Master Guru atau Master Rombel yang belum lengkap.</p>
+
+                <h3>2. Buat Jadwal Baru dari Awal (2 Jalur Pilihan)</h3>
+                <p>Klik <span class="ui-btn ui-btn-emerald">Buat Jadwal Baru dari Awal</span> untuk memilih salah satu jalur:</p>
+                <ul>
+                    <li><strong>Jalur A — <span class="ui-btn ui-btn-indigo">Import File Excel (.xlsx / .csv)</span>:</strong> Unduh template <strong>1 Shift</strong> atau <strong>2 Shift</strong>, isi jadwal di Excel, lalu unggah (juga tersedia lewat tombol <span class="ui-btn ui-btn-indigo">Import Excel</span> di toolbar).</li>
+                    <li><strong>Jalur B — <span class="ui-btn ui-btn-emerald">Susun Lewat 6 Tahapan Wizard</span> (<em>Smart Timetable Builder</em>):</strong>
+                        <ol>
+                            <li><strong>Step 1 (Shift):</strong> pilih <em>1 Shift Reguler</em> atau <em>2 Shift: Pagi &amp; Siang</em> + pembagian rombel.</li>
+                            <li><strong>Step 2 (Waktu):</strong> atur durasi JP, jam masuk, jumlah hari, dan alokasi JP per hari.</li>
+                            <li><strong>Step 3 (Kegiatan Non-KBM):</strong> atur jam Upacara, Istirahat, atau Pembiasaan.</li>
+                            <li><strong>Step 4 (Rombel &amp; Beban Guru):</strong> atur beban JP mengajar guru per rombel.</li>
+                            <li><strong>Step 5 (Metode):</strong> pilih generator otomatis anti-bentrok atau matriks kosong.</li>
+                            <li><strong>Step 6 (Konfirmasi):</strong> tinjau ringkasan dan terapkan jadwal.</li>
+                        </ol>
+                    </li>
+                </ul>
+
+                <h3>3. Mengatasi Bentrok, Sinkron ke Guru, &amp; Cetak Poster</h3>
+                <ul>
+                    <li><strong>Deteksi Bentrok Merah:</strong> Sel bentrok otomatis ditandai <strong>merah</strong>. Perbaiki instan dengan <strong>Select &amp; Tap</strong> (klik sel merah → klik sel tujuan berwarna <strong>hijau</strong> yang aman bebas bentrok; tersedia tombol <strong>Urungkan</strong>) atau <strong>Drag &amp; Drop</strong> (tekan-tahan &amp; geser). Juga tersedia modal <em>Edit Guru &amp; Mapel Jadwal</em> (mendukung kegiatan bersama seperti <code>PEMBIASAAN</code>) dan <em>Tukar Jadwal</em>.</li>
+                    <li><strong>Legenda &amp; Sorot Guru:</strong> Pada panel <strong>Semua Kode Guru, Wali Kelas &amp; Guru Piket</strong> di bawah matriks, cari kode guru atau klik kartu guru untuk menyorot seluruh jam mengajarnya Senin–Sabtu.</li>
+                    <li><strong>Wajib Klik <span class="ui-btn ui-btn-indigo">Sinkronkan ke Guru</span></strong> setiap selesai menyusun/mengubah jadwal agar jadwal di Portal Guru langsung terbarui!</li>
+                    <li>Cetak poster resmi melalui <span class="ui-btn">Cetak / Cetak PDF</span> atau <span class="ui-btn ui-btn-emerald">Export Excel</span>.</li>
+                </ul>
+                <div class="callout callout-screenshot">
+                    <strong>🖼️ [Tempat Screenshot Opsional — Matriks Master Jadwal &amp; Select/Tap Swap]</strong>
+                    Tempel tangkapan layar matriks 6 hari dengan tombol Buat Jadwal Baru dari Awal, Sinkronkan ke Guru, dan tampilan sel bentrok.
+                </div>
+            </section>
+
+            <!-- BAB 6 -->
+            <section class="chapter" id="bab-6">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Bab 6</span>
+                    <h2>Persiapan 6 — Kalender Akademik &amp; Hari Libur</h2>
+                </div>
+                <p><strong>Hari Minggu</strong> sudah otomatis terdeteksi libur (<code>Min</code>) di seluruh absensi guru. Untuk tanggal merah nasional, ujian, atau libur semester:</p>
+                <ol>
+                    <li>Buka menu <span class="ui-btn">Kalender &amp; Hari Libur</span> → klik <span class="ui-btn ui-btn-emerald">Tambah Hari Libur / Agenda</span>.</li>
+                    <li>Isi nama agenda, tanggal (tunggal atau rentang beberapa hari), pilih kategori agenda, dan pastikan centang <em>Meliburkan KBM Tatap Muka (Kolom Absensi Diarsir)</em> aktif bila tidak ada KBM.</li>
+                    <li>Klik <span class="ui-btn ui-btn-emerald">Simpan Agenda</span>. Seluruh buku absensi guru otomatis mengarsir tanggal tersebut.</li>
+                </ol>
+            </section>
+
+            <!-- BAB 7 -->
+            <section class="chapter" id="bab-7">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Bab 7</span>
+                    <h2>Operasional Rutin — Dashboard Monitoring &amp; Supervisi</h2>
+                </div>
+                <ul>
+                    <li><strong>5 Kartu KPI:</strong> Pantau <em>Guru Aktif</em>, <em>Total Kelas Administrasi</em>, <em>Jurnal Harian Terisi</em>, <em>Hari Absensi Tercatat</em>, dan <em>Rata-rata Ketuntasan KKTP</em>.</li>
+                    <li><strong>Filter Bar:</strong> Saring berdasarkan Guru, Mata Pelajaran, Tingkat Kelas, atau Pencarian Cepat → klik <span class="ui-btn ui-btn-dark">Terapkan Filter</span>.</li>
+                    <li><strong>4 Tombol Kontrol Langsung per Kelas (Mode Read-Only):</strong> <span class="ui-btn ui-btn-indigo">Jurnal</span>, <span class="ui-btn ui-btn-emerald">Absensi</span>, <span class="ui-btn ui-btn-amber">Nilai</span> <em>(terbuka setelah diizinkan guru pengampu; sebelumnya tampil <strong>Buku Nilai Detail Terkunci</strong>)</em>, dan <span class="ui-btn">Murid</span>.</li>
+                </ul>
+            </section>
+
+            <!-- BAB 8 -->
+            <section class="chapter" id="bab-8">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Bab 8</span>
+                    <h2>Operasional Rutin — Supervisi &amp; Verifikasi Modul Ajar</h2>
+                </div>
+                <ol>
+                    <li>Buka menu <span class="ui-btn">Supervisi Modul Ajar</span> (otomatis pada tab <strong>Supervisi &amp; Verifikasi Seluruh Guru</strong>; badge kuning berkedip menunjukkan antrean pengajuan baru).</li>
+                    <li>Gunakan filter status/mapel/guru lalu klik <span class="ui-btn">Buka PDF Dokumen</span> untuk menelaah isi modul ajar.</li>
+                    <li>Ambil keputusan sesuai status modul:
+                        <ul>
+                            <li>Status <strong>Menunggu Telaah</strong> → klik <span class="ui-btn ui-btn-emerald">Verifikasi</span> → pilih <span class="ui-btn ui-btn-emerald">Setujui &amp; Sahkan</span> (catatan apresiasi opsional → <strong>Setujui &amp; Sahkan Modul Ajar</strong>) <strong>atau</strong> <span class="ui-btn ui-btn-rose">Minta Perbaikan / Revisi</span> (wajib tulis catatan masukan → <strong>Kirim Permintaan Revisi</strong>).</li>
+                            <li>Status <strong>Disetujui / Sah</strong> → tombol <span class="ui-btn ui-btn-amber">Revisi</span> bila perlu revisi tambahan.</li>
+                            <li>Status <strong>Perlu Revisi</strong> → tombol <span class="ui-btn ui-btn-emerald">Sahkan</span> bila ingin langsung menyetujui.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- BAB 9 -->
+            <section class="chapter" id="bab-9">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Bab 9</span>
+                    <h2>Panduan Khusus Admin yang Merangkap Mengajar</h2>
+                </div>
+                <div class="callout callout-info">
+                    <div class="callout-title">👤 Pemisahan Jelas antara Kelas Pribadi &amp; Supervisi</div>
+                    <ul>
+                        <li>Di menu <strong>Buku Administrasi Kelas</strong>: gunakan tab <span class="ui-btn ui-btn-emerald">Kelas Saya</span> untuk mengelola buku kelas yang Anda ajar sendiri dengan hak penuh, dan tab <span class="ui-btn ui-btn-indigo">Supervisi Seluruh Guru</span> untuk memantau kelas guru lain (<em>Read-Only</em>).</li>
+                        <li>Di menu <strong>Modul Ajar</strong>: gunakan tab <span class="ui-btn ui-btn-indigo">Supervisi &amp; Verifikasi Seluruh Guru</span> untuk memeriksa modul guru lain, dan tab <span class="ui-btn ui-btn-emerald">Modul Ajar Saya</span> untuk mengunggah modul pribadi Anda.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- BAB 10 -->
+            <section class="chapter" id="bab-10">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Bab 10</span>
+                    <h2>Pemeliharaan, Backup &amp; Restore Database, dan Integrasi SSO</h2>
+                </div>
+                <h3>1. Backup Database Berkala</h3>
+                <ol>
+                    <li>Buka menu <span class="ui-btn">Backup &amp; Restore DB</span> → klik <span class="ui-btn ui-btn-emerald">Buat Backup Baru Sekarang</span>.</li>
+                    <li>Klik <span class="ui-btn">⬇️ Unduh</span> pada berkas <code>.sql.gz</code> / <code>.sql</code> terbaru untuk disimpan juga di komputer lokal, flashdisk khusus, atau Google Drive sekolah.</li>
+                </ol>
+
+                <h3>2. Memulihkan Database (Restore) Secara Aman</h3>
+                <p>Anda dapat memulihkan dari daftar server lewat tombol <span class="ui-btn ui-btn-amber">🔄 Restore</span> atau mengunggah berkas dari komputer lewat <span class="ui-btn ui-btn-indigo">Upload &amp; Restore File</span>.</p>
+                <div class="callout callout-danger">
+                    <div class="callout-title">🛡️ Lapisan Keamanan Restore Database</div>
+                    <ul>
+                        <li>Sistem otomatis membuat cadangan darurat bertanda <strong>🛡️ Otomatis (Pra-Restore)</strong> sesaat sebelum pemulihan berjalan.</li>
+                        <li>Sistem memvalidasi keamanan file backup secara otomatis dan <strong>mewajibkan centang konfirmasi + pengetikan Kata Sandi akun Admin aktif</strong> sebelum restore dieksekusi.</li>
+                    </ul>
+                </div>
+
+                <h3>3. Integrasi SSO dengan Website Utama Sekolah</h3>
+                <p>Bila SSO diaktifkan, data di <strong>Master Guru</strong> otomatis menjadi sumber login terpadu bagi guru untuk masuk ke Portal Guru Website Utama SMP Negeri 2 Lemahabang. Menonaktifkan akun guru (<code>Off</code>) otomatis menghentikan akses di kedua portal. Demi keamanan, <strong>akun Admin tetap login terpisah</strong> pada masing-masing panel.</p>
+                <div class="callout callout-screenshot">
+                    <strong>🖼️ [Tempat Screenshot Opsional — Backup &amp; Restore DB]</strong>
+                    Tempel tangkapan layar tabel daftar backup .SQL.GZ, label Otomatis (Pra-Restore), dan modal konfirmasi kata sandi Admin.
+                </div>
+            </section>
+
+            <!-- LAMPIRAN A: 1-PAGE SETUP CHECKLIST -->
+            <section class="checklist-page" id="lampiran-a">
+                <div class="cl-banner">
+                    <div>
+                        <div style="font-size:11px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#99f6e4;">Lampiran A &bull; Siap Cetak 1 Lembar Kontrol Admin</div>
+                        <h2>Checklist Persiapan Awal Semester (Urutan 1 s.d. 6)</h2>
+                    </div>
+                    <div style="font-size:12px;font-weight:700;text-align:right;">
+                        SMP Negeri 2 Lemahabang<br>Portal Admin v1.0.0
+                    </div>
+                </div>
+
+                <ul class="cl-list">
+                    <li class="cl-item"><span class="cl-box">☐</span><div><strong>Langkah 1 — Kop Sekolah &amp; Tahun Ajaran:</strong> Verifikasi Kop Surat, Logo Kiri &amp; Kanan, Nama/NIP/TTD Kepala Sekolah → tambah periode Tahun Ajaran &amp; Semester baru → klik <strong>Aktifkan</strong>.</div></li>
+                    <li class="cl-item"><span class="cl-box">☐</span><div><strong>Langkah 2 — Mapel &amp; Standar KKM/KKTP:</strong> Periksa seluruh mata pelajaran &amp; nilai KKTP per tingkat (VII, VIII, IX) → klik <strong>Simpan Seluruh Standar KKM / KKTP</strong>.</div></li>
+                    <li class="cl-item"><span class="cl-box">☐</span><div><strong>Langkah 3 — Master Guru:</strong> Tambah akun guru baru, nonaktifkan (<strong>Off</strong>) guru yang tidak lagi mengajar, pastikan seluruh guru aktif memiliki <strong>Mapel</strong>, <strong>Kode Mengajar unik</strong>, <strong>Wali Kelas</strong>, dan <strong>Hari Piket</strong>.</div></li>
+                    <li class="cl-item"><span class="cl-box">☐</span><div><strong>Langkah 4 — Master Rombel &amp; Murid:</strong> Buat seluruh Rombel pada semester aktif &amp; pilih Wali Kelasnya → <strong>Import Excel Murid</strong> → klik <strong>Urut Abjad A-Z</strong> → cek kelengkapan <strong>NIS / NISN</strong>.</div></li>
+                    <li class="cl-item"><span class="cl-box">☐</span><div><strong>Langkah 5 — Master Jadwal Sekolah:</strong> Pastikan banner 2 pilar hijau → susun jadwal (<strong>Import Excel</strong> / <strong>6 Tahapan Wizard</strong>) → selesaikan semua bentrok merah hingga <strong>Jadwal Sempurna &amp; Bebas Bentrok</strong> → klik <strong>Sinkronkan ke Guru</strong> → cetak poster PDF/Excel.</div></li>
+                    <li class="cl-item"><span class="cl-box">☐</span><div><strong>Langkah 6 — Kalender &amp; Hari Libur:</strong> Masukkan tanggal merah nasional, agenda ujian/kegiatan non-KBM, dan jadwal libur semester.</div></li>
+                    <li class="cl-item"><span class="cl-box">☐</span><div><strong>Langkah Penutup — Backup &amp; Restore DB:</strong> Klik <strong>Buat Backup Baru Sekarang</strong> dan <strong>Unduh</strong> berkas <code>.sql.gz</code> sebagai titik cadangan bersih awal semester.</div></li>
+                </ul>
+
+                <div style="margin-top:14px;padding:12px 15px;border-radius:10px;background:#f8fafc;border:1px solid #cbd5e1;font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
+                    <span><strong>URL Aplikasi:</strong> <code>[URL Aplikasi]</code> &nbsp;|&nbsp; <strong>Kontak Admin:</strong> <strong>[Kontak Admin]</strong></span>
+                    <span style="color:#475569;">&copy; 2026 SMP Negeri 2 Lemahabang &bull; v1.0.0</span>
+                </div>
+            </section>
+
+            <!-- LAMPIRAN B: RUTIN -->
+            <section class="chapter" id="lampiran-b">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Lampiran B</span>
+                    <h2>Checklist Rutin Mingguan &amp; Akhir Semester</h2>
+                </div>
+                <h3>Rutin Mingguan (5–10 Menit)</h3>
+                <ul>
+                    <li>☐ Pantau keaktifan pengisian Jurnal &amp; Absensi di <strong>Dashboard Monitoring</strong>.</li>
+                    <li>☐ Periksa antrean pengajuan baru (badge berkedip) di <strong>Supervisi Modul Ajar</strong>.</li>
+                    <li>☐ Tambahkan agenda/libur mendadak di <strong>Kalender &amp; Hari Libur</strong> bila ada.</li>
+                    <li>☐ Buat cadangan mingguan di <strong>Backup &amp; Restore DB</strong>.</li>
+                </ul>
+                <h3>Menjelang &amp; Akhir Semester</h3>
+                <ul>
+                    <li>☐ Pastikan seluruh murid telah memiliki <strong>NIS / NISN</strong> di Master Rombel sebelum pembagian link Sharing Nilai Murid.</li>
+                    <li>☐ Koordinasikan dengan guru untuk membuka izin supervisi di <code>Menu 3: Nilai</code> bila perlu cetak rekap rapor oleh Wakasek/Admin.</li>
+                    <li>☐ Buat backup final &amp; <strong>Unduh</strong> file <code>.sql.gz</code> ke flashdisk/Google Drive sekolah.</li>
+                </ul>
+            </section>
+
+            <!-- LAMPIRAN C: FAQ ADMIN -->
+            <section class="chapter" id="lampiran-c">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Lampiran C</span>
+                    <h2>Tanya Jawab &amp; Solusi Masalah Admin (FAQ)</h2>
+                </div>
+                <table>
+                    <thead>
+                        <tr><th style="width:38%;">Kendala / Pertanyaan</th><th>Solusi Praktis</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Tombol kuning buat kelas dari jadwal tidak muncul di akun guru</strong></td><td>Pastikan guru memiliki Kode Mengajar di <strong>Master Guru</strong>, sudah masuk <strong>Master Jadwal Sekolah</strong>, lalu klik <strong>Sinkronkan ke Guru</strong>.</td></tr>
+                        <tr><td><strong>Banner prasyarat kuning muncul di Master Jadwal Sekolah</strong></td><td>Klik <strong>Lihat Checklist Kesiapan</strong> untuk melihat persis guru yang belum memiliki mapel/kode mengajar atau rombel yang belum dibuat.</td></tr>
+                        <tr><td><strong>Ada sel bentrok berwarna merah setelah generate/import jadwal</strong></td><td>Klik sel merah lalu klik sel berwarna <strong>hijau</strong> pada kolom kelas yang sama (<em>Select &amp; Tap</em>). Setelah bersih, klik <strong>Sinkronkan ke Guru</strong>.</td></tr>
+                        <tr><td><strong>Guru lupa sandi atau akun terkunci 60 detik</strong></td><td>Bila terkunci karena 5× salah sandi, tunggu 60 detik. Untuk reset sandi, buka <strong>Master Guru</strong> → <strong>Edit</strong> → isi sandi baru → simpan.</td></tr>
+                        <tr><td><strong>Buku Nilai guru berstatus "Buku Nilai Detail Terkunci"</strong></td><td>Minta guru membuka tab <strong>3. Nilai</strong> pada kelas tersebut dan mengklik <strong>🔓 Beri Izin Akses ke Admin / Wakasek</strong>.</td></tr>
+                        <tr><td><strong>Kop surat / TTD Kepala Sekolah belum berubah di PDF guru</strong></td><td>Buka <strong>Kop Sekolah &amp; Tahun Ajaran</strong>, pastikan logo &amp; TTD sudah terpasang lalu klik <strong>Simpan Pengaturan Sekolah &amp; Kop</strong>.</td></tr>
+                        <tr><td><strong>Murid tidak ditemukan pada Portal Sharing Nilai Murid</strong></td><td>Buka <strong>Master Rombel &amp; Murid</strong> → cek nama murid &amp; pastikan kolom <strong>NIS / NISN</strong> terisi benar tanpa duplikat di rombel tersebut.</td></tr>
+                        <tr><td><strong>Restore Database gagal dijalankan</strong></td><td>Pastikan file berformat <code>.sql</code> / <code>.sql.gz</code> asli unduhan sistem ini dan kata sandi konfirmasi yang dimasukkan benar-benar sandi akun Admin aktif.</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="book-footer">
+                    <span><strong>&copy; 2026 SMP Negeri 2 Lemahabang — Sistem Administrasi Guru Terpadu</strong></span>
+                    <span>Guide Book Portal Admin &amp; Wakasek &bull; Versi <code>v1.0.0</code> (Semantic Versioning)</span>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buku Panduan Portal Guru (v1.0.0) — SMP Negeri 2 Lemahabang</title>
+    <style>
+        :root {
+            --ink: #0f172a;
+            --text: #1e293b;
+            --muted: #475569;
+            --subtle: #64748b;
+            --line: #e2e8f0;
+            --bg: #f1f5f9;
+            --paper: #ffffff;
+            --primary: #059669;
+            --primary-dark: #065f46;
+            --primary-soft: #ecfdf5;
+            --primary-line: #a7f3d0;
+            --sky: #0284c7;
+            --sky-soft: #f0f9ff;
+            --sky-line: #bae6fd;
+            --amber: #b45309;
+            --amber-soft: #fffbeb;
+            --amber-line: #fde68a;
+            --rose: #be123c;
+            --rose-soft: #fff1f2;
+            --rose-line: #fecdd3;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            padding: 24px 16px 80px;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 14.5px;
+            line-height: 1.68;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .book {
+            max-width: 880px;
+            margin: 0 auto;
+            background: var(--paper);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px -20px rgba(15, 23, 42, 0.22);
+            overflow: hidden;
+        }
+
+        /* Cover Page */
+        .cover {
+            background: linear-gradient(145deg, #0f172a 0%, #064e3b 62%, #059669 100%);
+            color: #ffffff;
+            padding: 56px 48px 44px;
+            position: relative;
+            min-height: 620px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            page-break-after: always;
+            break-after: page;
+        }
+        .cover-badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .cover-school {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .cover-version {
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: #10b981;
+            color: #022c22;
+            font-size: 12px;
+            font-weight: 800;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+        .cover-main {
+            margin: 44px 0 36px;
+        }
+        .cover-kicker {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #6ee7b7;
+            margin-bottom: 12px;
+        }
+        .cover h1 {
+            margin: 0 0 14px;
+            font-size: 38px;
+            line-height: 1.15;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+        .cover-sub {
+            margin: 0;
+            font-size: 17px;
+            color: #d1fae5;
+            max-width: 640px;
+            line-height: 1.55;
+        }
+        .cover-meta {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            background: rgba(15, 23, 42, 0.42);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 16px;
+            padding: 20px 22px;
+            font-size: 13px;
+        }
+        .cover-meta-item strong {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #a7f3d0;
+            margin-bottom: 3px;
+        }
+        .cover-footer {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 11.5px;
+            color: #cbd5e1;
+        }
+
+        /* Content Area */
+        .content {
+            padding: 36px 46px 48px;
+        }
+
+        /* TOC */
+        .toc-section {
+            page-break-after: always;
+            break-after: page;
+        }
+        .toc-title {
+            margin: 0 0 6px;
+            font-size: 24px;
+            color: var(--ink);
+            font-weight: 800;
+        }
+        .toc-desc {
+            margin: 0 0 20px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+        .toc-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+            margin-bottom: 24px;
+        }
+        .toc-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 9px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--ink);
+            background: #f8fafc;
+            border: 1px solid var(--line);
+            font-size: 13.5px;
+            font-weight: 600;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .toc-link:hover {
+            background: var(--primary-soft);
+            border-color: var(--primary-line);
+            color: var(--primary-dark);
+        }
+        .toc-num {
+            display: inline-block;
+            min-width: 78px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--primary-dark);
+            background: var(--primary-soft);
+            border: 1px solid var(--primary-line);
+            border-radius: 6px;
+            padding: 2px 8px;
+            text-align: center;
+        }
+        .toc-text { flex: 1; }
+
+        /* Visual Flow Diagram */
+        .flow-card {
+            background: #f8fafc;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin: 18px 0 24px;
+            break-inside: avoid;
+        }
+        .flow-title {
+            font-size: 12.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--primary-dark);
+            margin: 0 0 12px;
+        }
+        .flow-steps {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .flow-step {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-top: 3px solid var(--primary);
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 12px;
+            line-height: 1.38;
+        }
+        .flow-step b {
+            display: block;
+            color: var(--primary-dark);
+            font-size: 11px;
+            margin-bottom: 3px;
+        }
+
+        /* Chapters */
+        .chapter {
+            padding-top: 12px;
+            margin-top: 28px;
+            border-top: 2px solid var(--line);
+        }
+        .chapter:first-of-type {
+            border-top: none;
+            margin-top: 0;
+        }
+        .chapter-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            break-after: avoid;
+        }
+        .chapter-pill {
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 5px 11px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+        h2 {
+            margin: 0;
+            font-size: 21px;
+            line-height: 1.25;
+            color: var(--ink);
+            font-weight: 800;
+        }
+        h3 {
+            margin: 20px 0 8px;
+            font-size: 15.5px;
+            color: var(--primary-dark);
+            font-weight: 800;
+            break-after: avoid;
+        }
+        p { margin: 0 0 11px; }
+        ul, ol {
+            margin: 0 0 14px;
+            padding-left: 22px;
+        }
+        li { margin-bottom: 6px; }
+
+        /* UI Button Chips */
+        .ui-btn {
+            display: inline-block;
+            padding: 1px 8px;
+            border-radius: 6px;
+            font-size: 12.5px;
+            font-weight: 700;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #0f172a;
+            white-space: nowrap;
+        }
+        .ui-btn-emerald {
+            background: #ecfdf5;
+            border-color: #6ee7b7;
+            color: #065f46;
+        }
+        .ui-btn-amber {
+            background: #fffbeb;
+            border-color: #fcd34d;
+            color: #92400e;
+        }
+        .ui-btn-rose {
+            background: #fff1f2;
+            border-color: #fda4af;
+            color: #9f1239;
+        }
+        .ui-btn-dark {
+            background: #0f172a;
+            border-color: #0f172a;
+            color: #ffffff;
+        }
+        .ui-btn-sky {
+            background: #f0f9ff;
+            border-color: #7dd3fc;
+            color: #075985;
+        }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 12.5px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 1px 5px;
+            color: #0f172a;
+        }
+
+        /* Callout Boxes */
+        .callout {
+            border-radius: 12px;
+            padding: 13px 16px;
+            margin: 14px 0;
+            font-size: 13.5px;
+            break-inside: avoid;
+        }
+        .callout-title {
+            font-weight: 800;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .callout-tip {
+            background: var(--primary-soft);
+            border: 1px solid var(--primary-line);
+            border-left: 4px solid var(--primary);
+            color: #064e3b;
+        }
+        .callout-hp {
+            background: var(--sky-soft);
+            border: 1px solid var(--sky-line);
+            border-left: 4px solid var(--sky);
+            color: #0c4a6e;
+        }
+        .callout-warn {
+            background: var(--amber-soft);
+            border: 1px solid var(--amber-line);
+            border-left: 4px solid #d97706;
+            color: #78350f;
+        }
+        .callout-screenshot {
+            background: #f8fafc;
+            border: 1.5px dashed #94a3b8;
+            color: #475569;
+            text-align: center;
+            padding: 16px;
+            font-size: 12.5px;
+        }
+        .callout-screenshot strong {
+            display: block;
+            color: #334155;
+            margin-bottom: 3px;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 16px;
+            font-size: 13.5px;
+            break-inside: avoid;
+        }
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 9px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background: #f1f5f9;
+            color: var(--ink);
+            font-weight: 800;
+            font-size: 12.5px;
+        }
+        .badge-zero {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: var(--rose-soft);
+            border: 1px solid var(--rose-line);
+            color: var(--rose);
+            font-weight: 700;
+            font-size: 12px;
+        }
+        .badge-ungraded {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: var(--amber-soft);
+            border: 1px solid var(--amber-line);
+            color: var(--amber);
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        /* 1-Page Cheat Sheet */
+        .cheatsheet-page {
+            page-break-before: always;
+            break-before: page;
+            padding-top: 6px;
+        }
+        .cs-banner {
+            background: linear-gradient(135deg, #065f46, #059669);
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .cs-banner h2 { color: #ffffff; font-size: 19px; }
+        .cs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .cs-card {
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 13px 15px;
+            background: #ffffff;
+            font-size: 12.5px;
+            line-height: 1.5;
+            break-inside: avoid;
+        }
+        .cs-card h4 {
+            margin: 0 0 8px;
+            font-size: 13.5px;
+            color: var(--primary-dark);
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 5px;
+        }
+        .cs-card ol, .cs-card ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+        .cs-card li { margin-bottom: 4px; }
+        .cs-full { grid-column: 1 / -1; }
+
+        /* Book Footer */
+        .book-footer {
+            margin-top: 32px;
+            padding: 18px 20px;
+            background: #f8fafc;
+            border-top: 2px solid var(--line);
+            border-radius: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* Floating Print Action */
+        .fab-bar {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            display: flex;
+            gap: 8px;
+            z-index: 99;
+        }
+        .fab-btn {
+            border: none;
+            border-radius: 999px;
+            padding: 11px 18px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.35);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .fab-print { background: var(--primary); color: #ffffff; }
+        .fab-print:hover { background: var(--primary-dark); }
+        .fab-top { background: #0f172a; color: #ffffff; }
+
+        @media (max-width: 720px) {
+            body { padding: 10px 8px 80px; }
+            .cover { padding: 32px 22px; min-height: auto; }
+            .cover h1 { font-size: 26px; }
+            .cover-meta, .flow-steps, .cs-grid { grid-template-columns: 1fr; }
+            .content { padding: 24px 18px 32px; }
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 14mm 13mm;
+        }
+        @media print {
+            body { background: #ffffff; padding: 0; font-size: 12px; line-height: 1.55; }
+            .book { box-shadow: none; border-radius: 0; max-width: 100%; }
+            .fab-bar { display: none !important; }
+            .cover { min-height: 255mm; border-radius: 12px; }
+            .content { padding: 12px 4px; }
+            .chapter { page-break-inside: auto; }
+            a { color: inherit; text-decoration: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="fab-bar">
+        <a href="#daftar-isi" class="fab-btn fab-top">⬆️ Daftar Isi</a>
+        <button type="button" class="fab-btn fab-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+    </div>
+
+    <div class="book">
+        <!-- COVER PAGE -->
+        <section class="cover">
+            <div class="cover-badge-row">
+                <div class="cover-school">🏫 SMP Negeri 2 Lemahabang</div>
+                <div class="cover-version">Versi Web v1.0.0</div>
+            </div>
+
+            <div class="cover-main">
+                <span class="cover-kicker">Buku Panduan Resmi Pengguna</span>
+                <h1>Guide Book Portal Guru<br>Web Administrasi Guru</h1>
+                <p class="cover-sub">
+                    Panduan langkah demi langkah yang sederhana, runtut, dan ramah pemula untuk mengelola Jadwal Mengajar, Absensi, Jurnal Harian, Buku Nilai, Sharing Nilai Murid, Modul Ajar, serta Cetak Laporan Resmi dari HP maupun Laptop.
+                </p>
+            </div>
+
+            <div>
+                <div class="cover-meta">
+                    <div class="cover-meta-item">
+                        <strong>Sasaran Pembaca</strong>
+                        Bapak/Ibu Guru Mata Pelajaran (HP &amp; Laptop)
+                    </div>
+                    <div class="cover-meta-item">
+                        <strong>Edisi &amp; Versi Sistem</strong>
+                        v1.0.0 (Rilis Stabil Perdana — SemVer)
+                    </div>
+                    <div class="cover-meta-item">
+                        <strong>Alamat Website Aplikasi</strong>
+                        [URL Aplikasi]
+                    </div>
+                    <div class="cover-meta-item">
+                        <strong>Kontak Bantuan Sekolah</strong>
+                        [Kontak Admin]
+                    </div>
+                </div>
+                <div class="cover-footer">
+                    <span>&copy; 2026 SMP Negeri 2 Lemahabang — Sistem Administrasi Guru Terpadu.</span>
+                    <span>Dokumen Resmi Portal Guru &bull; v1.0.0</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="content">
+            <!-- TABLE OF CONTENTS -->
+            <section class="toc-section" id="daftar-isi">
+                <h2 class="toc-title">Daftar Isi</h2>
+                <p class="toc-desc">Disusun berurutan sesuai alur kerja nyata Bapak/Ibu Guru dari persiapan awal semester hingga cetak laporan akhir. Klik judul bab di bawah untuk langsung melompat ke halaman tujuan.</p>
+
+                <div class="toc-grid">
+                    <a class="toc-link" href="#pembuka"><span class="toc-num">Pembuka</span><span class="toc-text">Kenalan dengan Web Administrasi Guru, Pasang di HP, Login &amp; Layar Utama</span></a>
+                    <a class="toc-link" href="#bab-1"><span class="toc-num">Bab 1</span><span class="toc-text">Langkah Wajib Pertama — Profil Akun &amp; Tanda Tangan Digital</span></a>
+                    <a class="toc-link" href="#bab-2"><span class="toc-num">Bab 2</span><span class="toc-text">Melihat Jadwal Mengajar (Jadwal Hari Ini &amp; Jadwal Utama)</span></a>
+                    <a class="toc-link" href="#bab-3"><span class="toc-num">Bab 3</span><span class="toc-text">Menyiapkan Buku Administrasi Kelas (Buat 1 Klik dari Jadwal)</span></a>
+                    <a class="toc-link" href="#bab-4"><span class="toc-num">Bab 4</span><span class="toc-text">Mengisi Absensi Peserta Didik (Menu 2: Absensi — Tips HP &amp; Laptop)</span></a>
+                    <a class="toc-link" href="#bab-5"><span class="toc-num">Bab 5</span><span class="toc-text">Mengisi Jurnal Harian KBM (Menu 1: Jurnal Harian — Sinkron Otomatis)</span></a>
+                    <a class="toc-link" href="#bab-6"><span class="toc-num">Bab 6</span><span class="toc-text">Mengelola Nilai Peserta Didik (Menu 3: Nilai, Rumus NA, Sorting &amp; Statistik)</span></a>
+                    <a class="toc-link" href="#bab-7"><span class="toc-num">Bab 7</span><span class="toc-text">Membagikan Nilai Mandiri &amp; Aman ke Murid (Sharing Nilai Murid &amp; Label Nilai 0)</span></a>
+                    <a class="toc-link" href="#bab-8"><span class="toc-num">Bab 8</span><span class="toc-text">Mengunggah &amp; Mengelola Modul Ajar (PDF &amp; Alur Telaah)</span></a>
+                    <a class="toc-link" href="#bab-9"><span class="toc-num">Bab 9</span><span class="toc-text">Mencetak &amp; Mengunduh Laporan Resmi (PDF, Excel, &amp; Bundel Lengkap)</span></a>
+                    <a class="toc-link" href="#bab-10"><span class="toc-num">Bab 10</span><span class="toc-text">Akses Terpadu ke Portal Guru Website Sekolah (SSO)</span></a>
+                    <a class="toc-link" href="#lampiran-a"><span class="toc-num">Lampiran A</span><span class="toc-text">Lembar Contekan Cepat (Cheat Sheet 1 Halaman — Siap Kirim Grup WA)</span></a>
+                    <a class="toc-link" href="#lampiran-b"><span class="toc-num">Lampiran B</span><span class="toc-text">Tanya Jawab Masalah Umum (FAQ)</span></a>
+                    <a class="toc-link" href="#lampiran-c"><span class="toc-num">Lampiran C</span><span class="toc-text">Kamus Istilah Sederhana (Glosarium)</span></a>
+                </div>
+
+                <div class="flow-card">
+                    <div class="flow-title">Peta Alur Kerja Portal Guru (Ikuti Urutannya)</div>
+                    <div class="flow-steps">
+                        <div class="flow-step"><b>1. Awal Semester</b>Login → Pasang TTD Digital di Profil → Buat Buku Kelas 1 Klik</div>
+                        <div class="flow-step"><b>2. Rutin KBM</b>Isi <strong>Absensi</strong> dulu (Menu 2) → Lalu isi <strong>Jurnal Harian</strong> (Menu 1)</div>
+                        <div class="flow-step"><b>3. Penilaian</b>Isi <strong>Nilai</strong> (Menu 3) → Atur Rumus NA → Aktifkan Sharing Murid</div>
+                        <div class="flow-step"><b>4. Pelaporan</b>Unggah <strong>Modul Ajar</strong> → Cetak <strong>Bundel Lengkap</strong> PDF / Excel</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PEMBUKA -->
+            <section class="chapter" id="pembuka">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Pembuka</span>
+                    <h2>Kenalan dengan Web Administrasi Guru</h2>
+                </div>
+
+                <h3>1. Mengapa Aplikasi Ini Memudahkan Bapak/Ibu Guru?</h3>
+                <p><strong>Web Administrasi Guru</strong> menggantikan pencatatan manual di buku kertas untuk <strong>Jurnal Harian</strong>, <strong>Absensi</strong>, dan <strong>Buku Nilai</strong>, sekaligus menyediakan <strong>Jadwal Mengajar</strong>, <strong>Modul Ajar</strong>, dan <strong>Portal Lihat Nilai Murid</strong>:</p>
+                <ul>
+                    <li><strong>Ringan dibuka dari HP maupun Laptop</strong> cukup lewat browser (Chrome/Safari) tanpa perlu instalasi rumit.</li>
+                    <li><strong>Serba tersambung otomatis:</strong> daftar murid sudah disiapkan Admin Sekolah; begitu Absensi diisi, jumlah Hadir &amp; Tidak Hadir otomatis terisi ke Jurnal Harian dan bisa langsung menghitung Nilai Kehadiran.</li>
+                    <li><strong>Bebas repot hitung manual:</strong> Nilai Akhir (NA), status Tuntas/Remedial KKTP, nilai tertinggi (MAX), terendah (MIN), dan rata-rata (AVERAGE) terhitung otomatis.</li>
+                    <li><strong>Dokumen resmi siap cetak:</strong> PDF &amp; Excel langsung rapi dengan Kop Surat SMP Negeri 2 Lemahabang dan tanda tangan digital.</li>
+                </ul>
+
+                <h3>2. Cara Membuka Aplikasi &amp; Memasang Pintasan di Layar Utama HP</h3>
+                <p>Buka browser di HP atau laptop, lalu ketik alamat: <code>[URL Aplikasi]</code>.</p>
+                <div class="callout callout-hp">
+                    <div class="callout-title">📱 Khusus Pengguna HP — Pasang Pintasan Agar Seperti Aplikasi Biasa</div>
+                    <ul>
+                        <li><strong>HP Android (Google Chrome):</strong> Buka <code>[URL Aplikasi]</code> → ketuk ikon <strong>titik tiga (⋮)</strong> di pojok kanan atas → pilih <strong>Tambahkan ke layar utama</strong> → ketuk <strong>Tambahkan</strong>.</li>
+                        <li><strong>iPhone (Safari):</strong> Buka <code>[URL Aplikasi]</code> → ketuk ikon <strong>Bagikan</strong> (kotak berpanah ke atas di bawah layar) → pilih <strong>Tambah ke Layar Utama</strong> → ketuk <strong>Tambah</strong>.</li>
+                    </ul>
+                </div>
+
+                <h3>3. Cara Masuk (Login) &amp; Keluar (Logout)</h3>
+                <ol>
+                    <li>Buka <code>[URL Aplikasi]</code> hingga tampil halaman <strong>Masuk ke Akun Anda</strong>.</li>
+                    <li>Isi kotak <strong>Email atau NIP</strong> sesuai data yang didaftarkan Admin Sekolah.</li>
+                    <li>Isi <strong>Kata Sandi</strong> akun Bapak/Ibu.</li>
+                    <li><em>(Opsional, khusus HP/laptop pribadi)</em> Centang <span class="ui-btn">Ingat sesi saya di perangkat ini</span> agar tidak perlu mengetik sandi berulang kali.</li>
+                    <li>Klik tombol <span class="ui-btn ui-btn-emerald">Masuk Sekarang</span>.</li>
+                </ol>
+                <div class="callout callout-warn">
+                    <div class="callout-title">⚠️ Info Keamanan Login</div>
+                    Jika salah mengetik kata sandi <strong>5 kali berturut-turut</strong>, sistem memberi jeda keamanan <strong>60 detik</strong>. Jika lupa sandi, hubungi <strong>[Kontak Admin]</strong>. Untuk keluar dengan aman, klik ikon Akun di pojok kanan atas → <span class="ui-btn ui-btn-rose">Keluar (Logout)</span>.
+                </div>
+
+                <div class="callout callout-screenshot">
+                    <strong>🖼️ [Tempat Screenshot Opsional — Halaman Login]</strong>
+                    Tempel tangkapan layar halaman Masuk dengan kotak Email/NIP, Kata Sandi, dan tombol Masuk Sekarang.
+                </div>
+
+                <h3>4. Mengenal Bagian Layar Utama</h3>
+                <ul>
+                    <li><strong>Menu Samping Kiri (Sidebar):</strong> Di HP ketuk ikon garis tiga (<code>☰</code>) di pojok kiri atas untuk membuka menu. Di laptop, klik tombol panah kecil di tepi sidebar bila ingin mengecilkan menu agar tabel tampak lebih lebar. Berisi 4 menu utama: <span class="ui-btn">Jadwal Hari Ini</span>, <span class="ui-btn">Jadwal Utama</span>, <span class="ui-btn">Buku Administrasi Kelas</span>, dan <span class="ui-btn">Modul Ajar</span>, plus daftar <strong>Akses Cepat Kelas</strong>.</li>
+                    <li><strong>Bar Atas (Topbar):</strong> Berisi dropdown <strong>Tahun Ajaran &amp; Semester</strong> (pastikan memilih <code>(Aktif)</code>), dropdown <strong>Pindah Kelas</strong> (muncul saat membuka kelas), jam realtime WIB, dan tombol <strong>Menu Akun</strong> di pojok kanan atas.</li>
+                </ul>
+            </section>
+
+            <!-- BAB 1 -->
+            <section class="chapter" id="bab-1">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Bab 1</span>
+                    <h2>Langkah Wajib Pertama — Profil Akun &amp; Tanda Tangan Digital</h2>
+                </div>
+                <p>Lakukan langkah ini <strong>satu kali saja di awal</strong> agar Nama, Gelar, NIP, dan Tanda Tangan Bapak/Ibu langsung tercetak rapi di semua laporan PDF/Excel.</p>
+                <ol>
+                    <li>Klik <strong>Menu Akun</strong> di pojok kanan atas → pilih <span class="ui-btn">Profil &amp; TTD Digital</span>.</li>
+                    <li>Periksa <strong>Nama Lengkap &amp; Gelar</strong>, <strong>NIP / NUPTK</strong>, <strong>Email</strong>, <strong>Nomor Telepon / WhatsApp</strong>, dan <strong>Mata Pelajaran / Jabatan Utama</strong>.</li>
+                    <li>Pasang <strong>Tanda Tangan / Paraf Digital</strong> melalui salah satu dari 2 cara:
+                        <ul>
+                            <li><strong>Cara A (Gores di Layar):</strong> Goreskan tanda tangan memakai jari (HP) atau mouse (laptop) di kotak <em>Goreskan Tanda Tangan di Kanvas</em>. Klik <span class="ui-btn ui-btn-rose">Bersihkan Kanvas</span> bila ingin mengulang.</li>
+                            <li><strong>Cara B (Unggah Gambar):</strong> Pilih file gambar PNG/JPG/WebP pada <em>Atau Unggah File PNG Transparan</em>. Latar putih otomatis dibersihkan oleh sistem.</li>
+                        </ul>
+                    </li>
+                    <li><em>(Disarankan saat login perdana)</em> Ganti sandi pada bagian <strong>Ubah Kata Sandi (Opsional)</strong> dengan sandi baru minimal <strong>8 karakter</strong>.</li>
+                    <li>Klik tombol <span class="ui-btn ui-btn-emerald">Simpan Perubahan Profil</span>.</li>
+                </ol>
+                <div class="callout callout-screenshot">
+                    <strong>🖼️ [Tempat Screenshot Opsional — Profil &amp; Tanda Tangan Digital]</strong>
+                    Tempel tangkapan layar kotak kanvas TTD Digital dan tombol Simpan Perubahan Profil.
+                </div>
+            </section>
+
+            <!-- BAB 2 -->
+            <section class="chapter" id="bab-2">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Bab 2</span>
+                    <h2>Melihat Jadwal Mengajar (Jadwal Hari Ini &amp; Jadwal Utama)</h2>
+                </div>
+                <h3>1. Menu <code>Jadwal Hari Ini</code></h3>
+                <ul>
+                    <li>Menampilkan kartu kelas yang Bapak/Ibu ajar <strong>hari ini</strong> dan ringkasan jadwal mingguan <strong>Senin–Sabtu</strong> dengan tombol cepat langsung ke <strong>Jurnal</strong>, <strong>Absensi</strong>, dan <strong>Nilai</strong>.</li>
+                    <li>Klik <span class="ui-btn ui-btn-dark">Cetak Jadwal Mingguan</span> di pojok kanan atas untuk mencetak jadwal mengajar pribadi lengkap dengan kop sekolah.</li>
+                </ul>
+
+                <h3>2. Menu <code>Jadwal Utama</code> (3 Tab Informasi Sekolah)</h3>
+                <ol>
+                    <li><span class="ui-btn ui-btn-emerald">Jadwal Mingguan Saya (Senin s.d. Sabtu)</span> — jadwal pribadi lengkap dengan Kode Guru dan info Wali Kelas.</li>
+                    <li><span class="ui-btn">Matriks ... Rombel Sekolah</span> — matriks jadwal seluruh rombel per hari (Senin–Sabtu). <strong>Cukup klik atau ketuk kode guru pada sel jadwal</strong> untuk memunculkan informasi lengkap nama guru, mapel, wali kelas, dan hari piketnya.</li>
+                    <li><span class="ui-btn">Guru Piket &amp; Wali Kelas</span> — daftar lengkap <strong>Jadwal Guru Piket Harian</strong> (Senin–Sabtu) dan <strong>Daftar Wali Kelas</strong>.</li>
+                </ol>
+            </section>
+
+            <!-- BAB 3 -->
+            <section class="chapter" id="bab-3">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Bab 3</span>
+                    <h2>Menyiapkan Buku Administrasi Kelas</h2>
+                </div>
+                <p>Satu <strong>Buku Administrasi Kelas</strong> mewakili 1 rombel × 1 mata pelajaran. Daftar murid dan wali kelas sudah tersinkron otomatis dari Admin Sekolah.</p>
+
+                <h3>1. Cara Termudah (1 Klik dari Master Jadwal)</h3>
+                <ol>
+                    <li>Buka menu <span class="ui-btn">Buku Administrasi Kelas</span> di sidebar kiri.</li>
+                    <li>Klik tombol kuning <span class="ui-btn ui-btn-amber">⚡ Buat Sekaligus dari Jadwal (X Kelas)</span> <em>(atau <span class="ui-btn ui-btn-amber">⚡ Buat Sekaligus dari Master Jadwal</span> saat daftar masih kosong)</em>.</li>
+                    <li>Seluruh buku kelas sesuai jadwal mengajar Bapak/Ibu langsung terbentuk seketika!</li>
+                </ol>
+
+                <h3>2. Cara Satuan / Mode Mandiri</h3>
+                <p>Klik <span class="ui-btn ui-btn-emerald">+ Buat Kelas Administrasi Baru</span> → pilih dari daftar alokasi jadwal resmi, atau klik <span class="ui-btn">Mode Mandiri &rarr;</span> bila ingin membuat buku kelas di luar jadwal resmi.</p>
+
+                <h3>3. Pindah Cepat &amp; Menghapus Buku Kelas</h3>
+                <ul>
+                    <li>Gunakan daftar <strong>Akses Cepat Kelas</strong> di sidebar kiri atau dropdown <strong>Pindah Kelas</strong> di bar atas untuk melompat cepat antar kelas.</li>
+                    <li><strong>Hapus 1 Buku:</strong> Klik <span class="ui-btn ui-btn-rose">Hapus Buku</span> pada kartu kelas → ketik <code>Hapus</code> → klik <span class="ui-btn ui-btn-rose">Hapus Buku Permanen</span>.</li>
+                    <li><strong>Hapus Beberapa Buku Sekaligus:</strong> Centang kartu (atau <span class="ui-btn">Pilih Semua</span>) → klik <span class="ui-btn ui-btn-rose">Hapus (X) Buku Kelas Terpilih</span> → ketik <code>HAPUS</code> → konfirmasi.</li>
+                </ul>
+                <div class="callout callout-tip">
+                    <div class="callout-title">🛡️ Data Master Murid Tetap Aman</div>
+                    Menghapus Buku Administrasi Kelas hanya menghapus Jurnal, Absensi, dan Nilai di dalam buku tersebut — <strong>daftar murid pusat di Portal Admin tidak ikut terhapus</strong>.
+                </div>
+            </section>
+
+            <!-- BAB 4 -->
+            <section class="chapter" id="bab-4">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Bab 4</span>
+                    <h2>Mengisi Absensi Peserta Didik (Menu 2: Absensi)</h2>
+                </div>
+                <div class="callout callout-tip">
+                    <div class="callout-title">💡 Urutan Terbaik Setiap Pertemuan</div>
+                    Isi <strong>2. Absensi</strong> terlebih dahulu sebelum <strong>1. Jurnal Harian</strong> agar jumlah murid Hadir &amp; Tidak Hadir otomatis masuk ke Jurnal Harian dan Nilai Kehadiran!
+                </div>
+
+                <h3>1. Mengenal 5 Kode Singkat &amp; Filter Tanggal</h3>
+                <table>
+                    <thead>
+                        <tr><th style="width:90px;">Kode</th><th style="width:150px;">Arti</th><th>Dampak pada Kehadiran &amp; Nilai</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>.</code> (titik)</td><td><strong>Hadir</strong></td><td>Dihitung Hadir penuh.</td></tr>
+                        <tr><td><code>d</code></td><td><strong>Dispen</strong></td><td>Tetap dihitung <strong>Hadir</strong> (muncul catatan jumlah dispen).</td></tr>
+                        <tr><td><code>s</code></td><td><strong>Sakit</strong></td><td>Tercatat Sakit (S); masuk kuota toleransi S+I di Buku Nilai.</td></tr>
+                        <tr><td><code>i</code></td><td><strong>Izin</strong></td><td>Tercatat Izin (I); masuk kuota toleransi S+I di Buku Nilai.</td></tr>
+                        <tr><td><code>a</code></td><td><strong>Alfa</strong></td><td>Tercatat Alfa (A); mengurangi Nilai Kehadiran otomatis.</td></tr>
+                    </tbody>
+                </table>
+                <p>Gunakan tombol <span class="ui-btn">🗓️ Tanggal KBM Saja</span> / <span class="ui-btn">🗓️ Semua Tanggal</span> untuk menampilkan khusus hari mengajar Bapak/Ibu saja atau semua tanggal 1–31. Hari Minggu (<code>Min</code>) dan <strong>📌 Agenda Sekolah Bulan Ini</strong> otomatis diarsir merah muda dan tidak dihitung alfa.</p>
+
+                <h3>2. Trik Cepat 2 Detik: Isi Satu Tanggal Sekaligus</h3>
+                <ol>
+                    <li><strong>Klik angka tanggal</strong> pada kepala tabel (misal tanggal <code>12</code>).</li>
+                    <li>Klik <span class="ui-btn ui-btn-emerald">Set Semua Hadir (.)</span> — seluruh murid langsung terisi hadir!</li>
+                    <li>Cukup ubah 2–3 murid saja yang Sakit (<code>s</code>), Izin (<code>i</code>), Dispen (<code>d</code>), atau Alfa (<code>a</code>). <em>(Jika salah klik tanggal, klik lagi angkanya lalu pilih <span class="ui-btn ui-btn-rose">Kosongkan Tanggal Ini</span>.)</em></li>
+                </ol>
+
+                <div class="callout callout-hp">
+                    <div class="callout-title">📱 Tips Khusus Pengguna HP: Mode HP &amp; Zoom Tabel</div>
+                    <ul>
+                        <li><strong>Tombol Melayang <span class="ui-btn ui-btn-emerald">Mode HP</span>:</strong> Ketuk tombol melayang di pojok layar HP, pilih kode (<code>.</code>, <code>d</code>, <code>s</code>, <code>i</code>, <code>a</code>), lalu ketuk langsung kotak murid tanpa memunculkan keyboard! Tombol bisa <strong>ditekan-tahan dan digeser</strong> ke posisi ternyaman.</li>
+                        <li><strong>Kontrol Zoom (<code>−</code> | <code>100%</code> | <code>+</code>):</strong> Di kanan atas tabel, perkecil hingga <code>70%</code> atau perbesar hingga <code>150%</code> sesuai kenyamanan mata.</li>
+                    </ul>
+                </div>
+
+                <h3>3. Wajib Simpan &amp; Melihat Rekap 1 Semester</h3>
+                <ul>
+                    <li>Setelah mengisi, pastikan selalu klik <span class="ui-btn ui-btn-emerald">Simpan Absensi (Ctrl+S)</span> (di atas atau tombol hijau panjang di bawah tabel) hingga tanda kuning <em>"Belum disimpan"</em> hilang. Klik <span class="ui-btn">Urungkan Perubahan</span> bila ingin membatalkan ubahan sebelum disimpan.</li>
+                    <li>Klik sub-tab <span class="ui-btn">Rekapitulasi 1 Semester</span> untuk melihat total Hadir, Dispen, S/I/A, dan <strong>% Hadir</strong> sepanjang semester.</li>
+                </ul>
+                <div class="callout callout-screenshot">
+                    <strong>🖼️ [Tempat Screenshot Opsional — Menu 2: Absensi]</strong>
+                    Tempel tangkapan layar Matriks Absensi dengan menu klik tanggal "Set Semua Hadir (.)", kontrol Zoom, dan tombol melayang Mode HP.
+                </div>
+            </section>
+
+            <!-- BAB 5 -->
+            <section class="chapter" id="bab-5">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Bab 5</span>
+                    <h2>Mengisi Jurnal Harian KBM (Menu 1: Jurnal Harian)</h2>
+                </div>
+                <div class="callout callout-warn">
+                    <div class="callout-title">⚠️ Aturan Sistem: 1 Hari Maksimal 1 Jurnal per Kelas</div>
+                    Jika Bapak/Ibu memilih tanggal yang sudah pernah diisi jurnal, sistem otomatis menampilkan peringatan beserta tombol <span class="ui-btn ui-btn-amber">Buka &amp; Edit Jurnal Ini</span> agar tidak terjadi entri ganda.
+                </div>
+                <ol>
+                    <li>Buka tab <span class="ui-btn ui-btn-emerald">1. Jurnal Harian</span> lalu klik <span class="ui-btn ui-btn-emerald">+ Tambah Jurnal Harian</span>.</li>
+                    <li>Pilih <strong>Tanggal</strong> — sistem otomatis mengisi saran <strong>Jam Pelajaran Ke</strong> dari Master Jadwal serta menarik jumlah murid <strong>Hadir</strong> dan <strong>Tidak Hadir</strong> dari Absensi.</li>
+                    <li>Isi <strong>Materi / Kegiatan Pembelajaran</strong> dan <strong>Catatan Kelas / Kejadian Khusus</strong> (opsional).</li>
+                    <li>Pilih <strong>Paraf Jurnal Harian</strong>: <span class="ui-btn">Gunakan TTD Profil Saya</span> (paling praktis), <span class="ui-btn">Goreskan Paraf Baru</span>, atau <span class="ui-btn">Kosongkan (Paraf Basah)</span>.</li>
+                    <li>Klik <span class="ui-btn ui-btn-emerald">Simpan Jurnal</span>.</li>
+                </ol>
+                <ul>
+                    <li><span class="ui-btn">Lihat</span> — menampilkan daftar nama murid yang tidak hadir pada tanggal jurnal tersebut.</li>
+                    <li><span class="ui-btn ui-btn-emerald">Sync Absen</span> — menyelaraskan ulang jumlah hadir bila Bapak/Ibu baru mengubah Absensi setelah jurnal dibuat.</li>
+                    <li><span class="ui-btn">Edit</span> (dilengkapi tombol <span class="ui-btn">Terapkan Jam Master</span> bila jam berbeda &amp; opsi <em>Pertahankan Paraf Saat Ini</em>) serta <span class="ui-btn ui-btn-rose">Hapus</span>.</li>
+                </ul>
+            </section>
+
+            <!-- BAB 6 -->
+            <section class="chapter" id="bab-6">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Bab 6</span>
+                    <h2>Mengelola Nilai Peserta Didik (Menu 3: Nilai)</h2>
+                </div>
+
+                <h3>1. Mengatur Kontrak Belajar / Rumus Nilai Akhir (NA)</h3>
+                <ol>
+                    <li>Buka tab <span class="ui-btn ui-btn-emerald">3. Nilai</span> lalu klik <span class="ui-btn ui-btn-dark">Atur Persentase Rumus NA</span>.</li>
+                    <li>Atur persentase <strong>PH</strong>, <strong>Nilai Kehadiran</strong>, <strong>Tugas / NT</strong>, <strong>STS</strong>, dan <strong>SAS</strong> hingga total berstatus hijau <strong>100% (Wajib 100%)</strong>, lalu pilih <strong>Pembulatan NA</strong> (<code>2 Desimal</code>, <code>1 Desimal</code>, atau <code>Bulat</code>).</li>
+                    <li>Pada <strong>Sumber &amp; Toleransi Nilai Kehadiran</strong>, pilih <span class="ui-btn ui-btn-emerald">Otomatis dari Absensi</span> (atur kuota <strong>Batas Toleransi Sakit + Izin</strong>, misal <code>3x</code> — selama S+I ≤ 3 dan Alfa = 0, nilai kehadiran tetap 100) atau <span class="ui-btn">Input Angka Manual</span>.</li>
+                    <li><em>(Hemat waktu!)</em> Centang kelas lain pada <strong>Salin Rumus Persentase Ini ke Kelas Lainnya</strong> agar rumus diterapkan sekaligus ke beberapa kelas.</li>
+                    <li>Klik <span class="ui-btn ui-btn-emerald">Simpan Rumus &amp; Hitung Ulang NA</span>.</li>
+                </ol>
+
+                <h3>2. Mengelola Kolom PH &amp; NT serta Tanggal PH</h3>
+                <ul>
+                    <li>Klik <span class="ui-btn ui-btn-sky">+ Tambah Kolom PH</span> atau <span class="ui-btn">+ Tambah Kolom NT</span> untuk menambah kolom baru.</li>
+                    <li><strong>Klik judul kolom</strong> (misal <code>PH 1 ✎</code> / <code>NT 1 ✎</code>) untuk memberi judul materi/topik atau menghapus kolom.</li>
+                    <li>Pada kolom <strong>PH</strong>: tautkan ke tanggal Jurnal &amp; Absensi untuk membuka modal <strong>Konfirmasi Nilai Siswa Tidak Hadir &amp; Dispen (S/I/A/D)</strong>. <em>Aturan: 1 tanggal hanya boleh bernilai pada 1 kolom PH (nilai susulan tetap diisi di kolom PH pemilik tanggal tersebut).</em></li>
+                </ul>
+
+                <h3>3. Empat Cara Cepat Mengisi Nilai</h3>
+                <ol>
+                    <li><strong>Ketik Langsung:</strong> Nyaman di HP/iPhone (tidak auto-zoom sendiri) dengan tombol <strong>Zoom (<code>70%–150%</code>)</strong>; di laptop tekan <code>Enter</code> / <code>↓</code> untuk turun otomatis.</li>
+                    <li><strong>Samakan Nilai dengan Absen 1:</strong> Pada urutan default, mengisi murid absen 1 di kolom kosong memunculkan pilihan cepat untuk menyamakan nilai sekelas.</li>
+                    <li><strong>Tempel dari Excel:</strong> Salin 1 kolom nilai di Excel → klik <span class="ui-btn ui-btn-emerald">Paste Excel</span> atau langsung tekan <code>Ctrl + V</code> di sel absen 1.</li>
+                    <li><strong>Import File Excel:</strong> Klik <span class="ui-btn">Import Excel</span> → unduh template → isi di Excel → unggah kembali.</li>
+                </ol>
+
+                <h3>4. Sorting, Statistik MAX / MIN / AVERAGE, Simpan, &amp; Privasi Nilai</h3>
+                <ul>
+                    <li><strong>Mengurutkan (Sorting):</strong> Gunakan dropdown <span class="ui-btn">Urutkan:</span> atau klik panah di judul kolom mana pun (klik <span class="ui-btn">Reset</span> untuk kembali ke urutan nomor absen).</li>
+                    <li><strong>Statistik Bawah Tabel:</strong> 3 baris otomatis tampil tepat di bawah nama murid terakhir: <strong>Nilai Tertinggi (MAX)</strong>, <strong>Nilai Terendah (MIN)</strong>, dan <strong>Rata-rata (AVERAGE)</strong> per kolom, plus ringkasan jumlah Tuntas &amp; Remedial.</li>
+                    <li><strong>Simpan:</strong> Wajib klik <span class="ui-btn ui-btn-emerald">Simpan Nilai</span> (atau <code>Ctrl + S</code>).</li>
+                    <li><strong>Privasi Nilai terhadap Admin:</strong> Secara bawaan berstatus <strong>🔒 Terkunci (Privat Guru)</strong>. Jika sudah siap dipantau/dicetak untuk supervisi, klik <span class="ui-btn ui-btn-emerald">🔓 Beri Izin Akses ke Admin / Wakasek</span> (Admin hanya mode <em>Read-Only</em>; bisa dikunci lagi kapan saja).</li>
+                </ul>
+                <div class="callout callout-screenshot">
+                    <strong>🖼️ [Tempat Screenshot Opsional — Menu 3: Nilai &amp; Baris MAX/MIN/AVERAGE]</strong>
+                    Tempel tangkapan layar Buku Nilai Dinamis lengkap dengan dropdown Urutkan dan 3 baris statistik bawah tabel.
+                </div>
+            </section>
+
+            <!-- BAB 7 -->
+            <section class="chapter" id="bab-7">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Bab 7</span>
+                    <h2>Membagikan Nilai Secara Mandiri &amp; Aman ke Murid</h2>
+                </div>
+                <p>Setiap murid dapat melihat rincian nilainya sendiri lewat HP memakai <strong>NIS / NISN</strong> tanpa bisa mengintip nilai teman sekelas.</p>
+                <ol>
+                    <li>Buka sakelar <strong>Sharing Nilai Murid</strong> (bisa langsung dari kartu kelas di <code>Buku Administrasi Kelas</code> <strong>atau</strong> panel atas <code>Menu 3: Nilai</code>).</li>
+                    <li>Jika muncul peringatan kuning ada murid tanpa <strong>NIS / NISN</strong>, laporkan ke <strong>[Kontak Admin]</strong> untuk dilengkapi di Master Rombel.</li>
+                    <li>Geser sakelar ke <strong>ON</strong> → pada jendela <strong>Konfirmasi Sharing Nilai Murid (ON)</strong> pilih mode:
+                        <ul>
+                            <li><span class="ui-btn ui-btn-amber">Aktifkan dengan Anti-Screenshot</span> — layar buram secara bawaan; murid memakai tombol <em>Tekan &amp; Tahan untuk Lihat Nilai</em> atau <em>Intip 8 Detik</em> + watermark + auto-kunci bila pindah aplikasi.</li>
+                            <li><span class="ui-btn ui-btn-sky">Aktifkan Tanpa Anti-Screenshot (Mode Normal)</span> — nilai langsung tampil jelas (<em>Boleh Screenshot</em>).</li>
+                        </ul>
+                    </li>
+                    <li>Klik <span class="ui-btn">Salin Link</span> lalu bagikan ke grup kelas. <em>(Untuk ganti mode, matikan dulu OFF lalu aktifkan ulang ON; tersedia juga fitur buat ulang link baru untuk memutus tautan lama.)</em></li>
+                </ol>
+
+                <h3>Arti Keterangan Nilai <code>0</code> di Layar HP Murid</h3>
+                <table>
+                    <thead>
+                        <tr><th>Kondisi Nilai di Buku Nilai Guru</th><th>Tampilan pada Layar Murid</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Nilai lebih dari <code>0</code> (misal <code>86</code>, <code>95</code>)</td><td>Pill angka nilai biasa (contoh: <strong>95</strong>)</td></tr>
+                        <tr><td><strong>Nilai Tugas (NT)</strong> = <code>0</code> atau kosong pada kolom yang sudah dinilai untuk murid lain</td><td><span class="badge-zero">0 &bull; Tidak Menyerahkan Tugas</span></td></tr>
+                        <tr><td><strong>Penilaian Harian (PH)</strong> = <code>0</code> atau kosong pada kolom yang sudah dinilai untuk murid lain</td><td><span class="badge-zero">0 &bull; Tidak Mengikuti Pelajaran (Alpa)</span></td></tr>
+                        <tr><td>Kolom baru yang <strong>belum ada 1 pun murid di kelas dinilai</strong></td><td><span class="badge-ungraded">Belum Dinilai</span></td></tr>
+                    </tbody>
+                </table>
+                <div class="callout callout-screenshot">
+                    <strong>🖼️ [Tempat Screenshot Opsional — Modal Sharing Nilai &amp; Layar HP Murid]</strong>
+                    Tempel contoh tampilan kartu Nilai Tugas murid dengan badge merah "0 • Tidak Menyerahkan Tugas".
+                </div>
+            </section>
+
+            <!-- BAB 8 -->
+            <section class="chapter" id="bab-8">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Bab 8</span>
+                    <h2>Mengunggah &amp; Mengelola Modul Ajar (Modul Ajar)</h2>
+                </div>
+                <ol>
+                    <li>Buka menu <span class="ui-btn">Modul Ajar</span> di sidebar kiri → klik <span class="ui-btn ui-btn-emerald">Unggah Modul Ajar</span> (atau <span class="ui-btn ui-btn-emerald">Unggah Modul Baru</span>).</li>
+                    <li>Pilih mata pelajaran, kelas/tingkat yang diampu, isi judul modul, dan unggah file <strong>PDF</strong> → simpan. Status awal adalah <strong>Draf Mandiri</strong>.</li>
+                    <li>Klik <span class="ui-btn ui-btn-emerald">Ajukan Telaah</span> agar masuk antrean pemeriksaan Wakasek Kurikulum (status menjadi <strong>Menunggu Telaah</strong>).</li>
+                    <li>Tunggu hasil pemeriksaan:
+                        <ul>
+                            <li><strong>Disetujui / Sah:</strong> modul resmi disahkan lengkap dengan nama pemeriksa &amp; tanggal pengesahan.</li>
+                            <li><strong>Perlu Revisi:</strong> baca kotak <strong>⚠️ Catatan Revisi Wakasek</strong> pada kartu modul → klik <span class="ui-btn">Edit</span> untuk memperbaiki/ganti PDF → klik <span class="ui-btn ui-btn-emerald">Ajukan Telaah</span> kembali.</li>
+                        </ul>
+                    </li>
+                </ol>
+                <p>Kapan pun diperlukan, Bapak/Ibu dapat meninjau PDF langsung atau klik <span class="ui-btn">Unduh</span> untuk menyimpan berkas modul.</p>
+            </section>
+
+            <!-- BAB 9 -->
+            <section class="chapter" id="bab-9">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Bab 9</span>
+                    <h2>Mencetak &amp; Mengunduh Laporan Resmi (PDF &amp; Excel)</h2>
+                </div>
+                <ul>
+                    <li><strong>Cetak Satuan:</strong> Klik <span class="ui-btn ui-btn-rose">Cetak PDF &amp; Download Excel</span> di Jurnal/Absensi, atau <span class="ui-btn ui-btn-rose">Cetak PDF &amp; Excel</span> di Nilai.</li>
+                    <li><strong>Cetak Bundel Lengkap (1 Kelas Sekaligus):</strong> Klik tombol <span class="ui-btn ui-btn-dark">Cetak Bundel Lengkap</span> di pojok kanan atas buku kelas untuk menggabungkan <strong>Jurnal + Absensi + Nilai</strong> dalam satu berkas.</li>
+                    <li>Pada jendela cetak, atur <strong>Bulan Absensi</strong> (khusus Absensi/Bundel), <strong>Tanggal Cetak (Titimangsa)</strong>, <strong>Orientasi</strong> (<code>Landscape (Mendatar)</code> / <code>Portrait (Tegak)</code>), serta centang <em>Hanya Cetak Tanggal Mengajar Efektif</em> (khusus Absensi), lalu klik salah satu dari 3 pilihan:
+                        <span class="ui-btn ui-btn-dark">Buka / Cetak PDF</span> &nbsp; <span class="ui-btn ui-btn-rose">Unduh PDF</span> &nbsp; <span class="ui-btn ui-btn-emerald">Download Excel (.xlsx)</span>.
+                    </li>
+                </ul>
+            </section>
+
+            <!-- BAB 10 -->
+            <section class="chapter" id="bab-10">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Bab 10</span>
+                    <h2>Akses Terpadu ke Portal Guru Website Sekolah (SSO)</h2>
+                </div>
+                <p><em>(Menu ini otomatis muncul khusus untuk akun <strong>Guru</strong> ketika integrasi SSO diaktifkan oleh sekolah.)</em></p>
+                <ol>
+                    <li>Klik <strong>Menu Akun</strong> di pojok kanan atas layar.</li>
+                    <li>Klik tautan <span class="ui-btn ui-btn-sky">Portal Guru Web Sekolah (SSO)</span>.</li>
+                    <li>Bapak/Ibu otomatis masuk ke Portal Guru di Website Utama SMP Negeri 2 Lemahabang memakai akun yang sama tanpa mengetik ulang sandi.</li>
+                    <li>Saat selesai, klik <span class="ui-btn ui-btn-rose">Keluar (Logout)</span> untuk keluar terpadu dengan aman (<em>Single Logout</em>).</li>
+                </ol>
+            </section>
+
+            <!-- LAMPIRAN A: 1-PAGE CHEAT SHEET -->
+            <section class="cheatsheet-page" id="lampiran-a">
+                <div class="cs-banner">
+                    <div>
+                        <div style="font-size:11px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#a7f3d0;">Lampiran A &bull; Siap Cetak 1 Lembar / Kirim Grup WA</div>
+                        <h2>Lembar Contekan Cepat Portal Guru (Cheat Sheet)</h2>
+                    </div>
+                    <div style="font-size:12px;font-weight:700;text-align:right;">
+                        SMP Negeri 2 Lemahabang<br>Web Administrasi Guru v1.0.0
+                    </div>
+                </div>
+
+                <div class="cs-grid">
+                    <div class="cs-card">
+                        <h4>1️⃣ Persiapan Awal Semester (Cukup 1 Kali!)</h4>
+                        <ol>
+                            <li>Buka <code>[URL Aplikasi]</code> → Login pakai <strong>Email / NIP</strong>.</li>
+                            <li>Pojok kanan atas → <strong>Profil &amp; TTD Digital</strong> → gores/unggah TTD + ganti sandi (min. 8 huruf) → <strong>Simpan</strong>.</li>
+                            <li>Menu <strong>Buku Administrasi Kelas</strong> → klik <strong>⚡ Buat Sekaligus dari Jadwal</strong>.</li>
+                            <li>Menu <strong>3. Nilai</strong> → <strong>Atur Persentase Rumus NA</strong> (total 100%, toleransi S+I) → centang <strong>Salin ke Kelas Lainnya</strong> → <strong>Simpan</strong>.</li>
+                        </ol>
+                    </div>
+
+                    <div class="cs-card">
+                        <h4>2️⃣ Rutinitas Setiap Mengajar (±2 Menit!)</h4>
+                        <ol>
+                            <li>Buka <strong>Jadwal Hari Ini</strong> → pilih kelas → klik <strong>Absensi</strong>.</li>
+                            <li>Klik <strong>angka tanggal</strong> di kepala tabel → <strong>Set Semua Hadir (.)</strong> → ubah yang tidak hadir (<code>d</code>/<code>s</code>/<code>i</code>/<code>a</code>). <em>(HP: pakai tombol <strong>Mode HP</strong>!)</em></li>
+                            <li>Klik <strong>Simpan Absensi (Ctrl+S)</strong>.</li>
+                            <li>Pindah tab <strong>1. Jurnal Harian</strong> → <strong>+ Tambah Jurnal Harian</strong> → pilih tanggal <em>(hadir &amp; jam otomatis!)</em> → isi materi → <strong>Simpan Jurnal</strong>.</li>
+                        </ol>
+                    </div>
+
+                    <div class="cs-card">
+                        <h4>3️⃣ Penilaian &amp; Bagikan Nilai ke Murid</h4>
+                        <ul>
+                            <li><strong>Input Nilai:</strong> Tab <strong>3. Nilai</strong> → tambah <strong>+ Tambah Kolom PH / NT</strong> → ketik langsung, <strong>Paste Excel</strong> (<code>Ctrl+V</code> di absen 1), atau <strong>Import Excel</strong> → klik <strong>Simpan Nilai</strong>.</li>
+                            <li><strong>Cek Statistik:</strong> Gunakan dropdown <strong>Urutkan:</strong> &amp; lihat 3 baris <strong>MAX / MIN / AVERAGE</strong> di bawah tabel.</li>
+                            <li><strong>Bagikan ke Murid:</strong> Sakelar <strong>Sharing Nilai Murid (ON)</strong> → pilih <em>Anti-Screenshot</em> / <em>Mode Normal</em> → <strong>Salin Link</strong> → kirim ke grup kelas.</li>
+                        </ul>
+                    </div>
+
+                    <div class="cs-card">
+                        <h4>4️⃣ Modul Ajar, Cetak Resmi, &amp; Kode Singkat</h4>
+                        <ul>
+                            <li><strong>Modul Ajar:</strong> Menu <strong>Modul Ajar</strong> → <strong>Unggah Modul Ajar</strong> (PDF) → klik <strong>Ajukan Telaah</strong>.</li>
+                            <li><strong>Cetak 1 Kelas Lengkap:</strong> Klik <strong>Cetak Bundel Lengkap</strong> → <strong>Unduh PDF</strong> atau <strong>Download Excel (.xlsx)</strong>.</li>
+                            <li><strong>5 Kode Absensi:</strong> <code>.</code> Hadir &bull; <code>d</code> Dispen (Hadir) &bull; <code>s</code> Sakit &bull; <code>i</code> Izin &bull; <code>a</code> Alfa.</li>
+                            <li><strong>Label Nilai 0 Murid:</strong> NT = <em>0 • Tidak Menyerahkan Tugas</em> | PH = <em>0 • Tidak Mengikuti Pelajaran (Alpa)</em>.</li>
+                        </ul>
+                    </div>
+
+                    <div class="cs-card cs-full" style="background:#f8fafc;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+                        <span><strong>Alamat Aplikasi:</strong> <code>[URL Aplikasi]</code> &nbsp;|&nbsp; <strong>Kontak Bantuan:</strong> <strong>[Kontak Admin]</strong></span>
+                        <span style="color:#475569;font-size:11.5px;">&copy; 2026 SMP Negeri 2 Lemahabang &bull; v1.0.0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LAMPIRAN B: FAQ -->
+            <section class="chapter" id="lampiran-b">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Lampiran B</span>
+                    <h2>Tanya Jawab Masalah Umum (FAQ)</h2>
+                </div>
+                <table>
+                    <thead>
+                        <tr><th style="width:38%;">Kendala / Pertanyaan</th><th>Solusi Praktis</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Lupa kata sandi login</strong></td><td>Hubungi <strong>[Kontak Admin]</strong> untuk reset sandi melalui <em>Master Guru</em>, lalu ganti kembali di <strong>Profil &amp; TTD Digital</strong>.</td></tr>
+                        <tr><td><strong>Akun sementara dibatasi setelah salah sandi</strong></td><td>Tunggu <strong>60 detik</strong> (batas 5× percobaan gagal), lalu pastikan penulisan Email/NIP &amp; huruf besar-kecil sandi benar.</td></tr>
+                        <tr><td><strong>Tabel terasa terlalu kecil/besar di HP</strong></td><td>Gunakan tombol Zoom <code>− | 100% | +</code> di kanan atas tabel, atau pakai tombol melayang <strong>Mode HP</strong> di Absensi.</td></tr>
+                        <tr><td><strong>Tidak bisa menambah Jurnal di tanggal tertentu</strong></td><td>Aturan sistem: <strong>1 hari maksimal 1 jurnal</strong> per kelas. Klik tombol <strong>Buka &amp; Edit Jurnal Ini</strong> pada kotak peringatan untuk memperbarui jurnal tanggal tersebut.</td></tr>
+                        <tr><td><strong>Angka tidak hadir di Jurnal belum berubah setelah Absensi diedit</strong></td><td>Klik tombol <strong>Sync Absen</strong> pada baris tanggal jurnal tersebut agar angka kehadiran tersinkronisasi ulang.</td></tr>
+                        <tr><td><strong>Tanggal PH ditolak saat mengisi nilai PH baru</strong></td><td>Satu tanggal hanya boleh bernilai di <strong>1 kolom PH</strong>. Isikan nilai susulan pada kolom PH yang sudah memakai tanggal tersebut.</td></tr>
+                        <tr><td><strong>Murid tidak bisa membuka link Sharing Nilai</strong></td><td>Pastikan sakelar <strong>Sharing Nilai Murid</strong> dalam posisi <strong>ON</strong> dan data <strong>NIS / NISN</strong> murid sudah terisi di Master Rombel (hubungi <strong>[Kontak Admin]</strong> bila belum lengkap).</td></tr>
+                        <tr><td><strong>Ada murid baru / salah eja nama murid</strong></td><td>Daftar murid dikelola terpusat oleh Admin agar seragam semua guru — cukup laporkan ke <strong>[Kontak Admin]</strong>.</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- LAMPIRAN C: GLOSARIUM -->
+            <section class="chapter" id="lampiran-c">
+                <div class="chapter-head">
+                    <span class="chapter-pill">Lampiran C</span>
+                    <h2>Kamus Istilah Sederhana (Glosarium)</h2>
+                </div>
+                <ul>
+                    <li><strong>Rombel (Rombongan Belajar):</strong> Kelas resmi sekolah (misal <code>VII-A</code>, <code>VIII-B</code>) yang daftar muridnya diatur terpusat oleh Admin.</li>
+                    <li><strong>Buku Administrasi Kelas:</strong> Buku kerja digital 1 guru untuk 1 kelas × 1 mata pelajaran (Jurnal, Absensi, Nilai).</li>
+                    <li><strong>KKM / KKTP:</strong> Batas nilai minimal ketercapaian tujuan pembelajaran agar murid berstatus <strong>Tuntas</strong>.</li>
+                    <li><strong>PH / NT / STS / SAS / NA:</strong> Penilaian Harian (PH), Nilai Tugas (NT), Sumatif Tengah Semester (STS), Sumatif Akhir Semester (SAS), dan Nilai Akhir (NA).</li>
+                    <li><strong>Dispen (<code>d</code>):</strong> Dispensasi tugas resmi sekolah/lomba — tetap dihitung <strong>Hadir</strong>.</li>
+                    <li><strong>Toleransi S + I:</strong> Batas ketidakhadiran Sakit + Izin per semester yang tetap membuat Nilai Kehadiran otomatis bernilai 100.</li>
+                    <li><strong>Read-Only (Hanya Lihat):</strong> Mode pantau di mana Admin/Wakasek dapat melihat dan mencetak tanpa bisa mengubah isi buku guru.</li>
+                    <li><strong>SSO (Single Sign-On):</strong> Fasilitas masuk terpadu memakai 1 akun yang sama untuk mengakses Portal Guru Website Utama Sekolah.</li>
+                </ul>
+
+                <div class="book-footer">
+                    <span><strong>&copy; 2026 SMP Negeri 2 Lemahabang — Sistem Administrasi Guru Terpadu</strong></span>
+                    <span>Guide Book Portal Guru &bull; Versi <code>v1.0.0</code> (Semantic Versioning)</span>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

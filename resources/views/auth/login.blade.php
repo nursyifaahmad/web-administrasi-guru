@@ -42,6 +42,10 @@
                 <div class="mt-4 text-xs text-slate-400 leading-relaxed">
                     Portal terpadu untuk pencatatan Jurnal Harian KBM, Absensi, dan Pengelolaan Nilai Peserta Didik.
                 </div>
+                <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+                    <span>&copy; {{ date('Y') }} {{ $school->school_name }}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-emerald-300 font-bold font-mono text-[10px]">v{{ config('app.version', '1.0.0') }}</span>
+                </div>
             </div>
         </div>
 

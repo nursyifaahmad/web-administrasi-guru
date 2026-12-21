@@ -17,6 +17,20 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Application Version (Semantic Versioning: MAJOR.MINOR.PATCH)
+    |--------------------------------------------------------------------------
+    |
+    | Versi rilis aplikasi mengikuti standar Semantic Versioning (SemVer):
+    | - MAJOR (X.0.0): Perubahan arsitektur besar / breaking changes.
+    | - MINOR (1.X.0): Penambahan fitur baru yang kompatibel mundur.
+    | - PATCH (1.0.X): Perbaikan bug, penyempurnaan kecil, atau patch keamanan.
+    |
+    */
+
+    'version' => env('APP_VERSION', '1.0.0'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------
     |
