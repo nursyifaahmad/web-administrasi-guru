@@ -1,7 +1,7 @@
 # BUKU PANDUAN ADMINISTRATOR & WAKASEK — PORTAL ADMIN
 ## Sistem Administrasi Guru Terpadu — SMP Negeri 2 Lemahabang
 
-> **Edisi & Versi:** `v1.0.0` (Rilis Resmi Perdana)  
+> **Edisi & Versi:** `v1.1.0`  
 > **Sasaran Pembaca:** Administrator Sistem, Operator Sekolah, dan Wakasek Kurikulum *(termasuk Admin yang merangkap mengajar)*  
 > **Alamat Aplikasi:** `[URL Aplikasi]`  
 > **Kontak Pengelola Sistem:** `[Kontak Admin]`  
@@ -56,7 +56,7 @@ flowchart LR
 
 Masuk di **`[URL Aplikasi]`** memakai Email/NIP dan kata sandi akun Admin. Setelah login, Admin otomatis diarahkan ke **`Dashboard Monitoring`**. Pada sidebar kiri terdapat **2 kelompok menu**:
 
-1. **`Kontrol & Monitoring Admin`** (9 menu pengelolaan pusat):
+1. **`Kontrol & Monitoring Admin`** (10 menu pengelolaan pusat):
    - `Dashboard Monitoring`
    - `Kop Sekolah & Tahun Ajaran`
    - `Mapel & Standar KKM/KKTP`
@@ -66,8 +66,9 @@ Masuk di **`[URL Aplikasi]`** memakai Email/NIP dan kata sandi akun Admin. Setel
    - `Kalender & Hari Libur`
    - `Supervisi Modul Ajar`
    - `Backup & Restore DB`
-2. **`Buku Administrasi Kelas`** (4 menu ruang kerja mengajar):
-   - `Jadwal Hari Ini`, `Jadwal Utama`, `Buku Administrasi Kelas`, dan `Modul Ajar` (khusus berguna bila Admin juga merangkap mengajar, atau untuk supervisi langsung buku guru).
+   - `Panduan Admin`
+2. **`Buku Administrasi Kelas`** (5 menu ruang kerja mengajar):
+   - `Jadwal Hari Ini`, `Jadwal Utama`, `Buku Administrasi Kelas`, `Modul Ajar`, dan `Panduan Guru` (khusus berguna bila Admin juga merangkap mengajar, membaca panduan guru, atau untuk supervisi langsung buku guru).
 
 > **🖼️ [Tempat Screenshot Opsional — Sidebar & Dashboard Monitoring Admin]**  
 > *Saran gambar: Tangkapan layar sidebar 9 menu Admin dan 5 kartu KPI pada Dashboard Monitoring.*
@@ -389,4 +390,4 @@ Apabila akun Admin / Wakasek juga mengampu mata pelajaran di kelas tertentu, sis
 ---
 
 **Kontak Pengelola Sistem:** `[Kontak Admin]`  
-**© 2026 SMP Negeri 2 Lemahabang — Sistem Administrasi Guru Terpadu (`v1.0.0`)**
+**© 2026 SMP Negeri 2 Lemahabang — Sistem Administrasi Guru Terpadu (`v1.1.0`)**

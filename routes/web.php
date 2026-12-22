@@ -13,6 +13,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DailyJournalController;
 use App\Http\Controllers\ExportController;
 use App\Http\Controllers\GradebookController;
+use App\Http\Controllers\GuidebookController;
 use App\Http\Controllers\MasterScheduleController;
 use App\Http\Controllers\SsoIdpController;
 use App\Http\Controllers\StudentGradePortalController;
@@ -142,7 +143,15 @@ Route::middleware(['auth', 'workspace'])->group(function () {
         Route::patch('/modul-ajar/{module}/approve', [TeachingModuleController::class, 'approve'])->name('teaching-modules.approve');
         Route::patch('/modul-ajar/{module}/reject', [TeachingModuleController::class, 'reject'])->name('teaching-modules.reject');
         Route::patch('/modul-ajar/{module}/reset', [TeachingModuleController::class, 'resetStatus'])->name('teaching-modules.reset');
+
+        // Buku Panduan Portal Admin & Wakasek
+        Route::get('/panduan', [GuidebookController::class, 'admin'])->name('guide.admin');
+        Route::get('/panduan/cetak', [GuidebookController::class, 'printAdmin'])->name('guide.admin.print');
     });
+
+    // Buku Panduan Portal Guru (Dapat diakses Guru & Admin)
+    Route::get('/panduan', [GuidebookController::class, 'guru'])->name('guide.guru');
+    Route::get('/panduan/cetak', [GuidebookController::class, 'printGuru'])->name('guide.guru.print');
 
     // Menu Baru: Jadwal Utama (Guru & Admin)
     Route::get('/jadwal-utama', [MasterScheduleController::class, 'index'])->name('schedules.main.index');

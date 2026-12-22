@@ -12,6 +12,17 @@ Proyek ini mengikuti aturan **[Semantic Versioning (SemVer)](https://semver.org/
 
 ---
 
+## [v1.1.0] — 2026-12-22
+
+Penambahan fitur minor baru (*backward-compatible*): **Menu Panduan Terintegrasi di Sidebar Aplikasi**.
+
+### Fitur Baru
+- **Portal Guru (`Panduan Guru` — `/panduan`)**: Menambahkan menu **`Panduan Guru`** langsung di sidebar kiri (*Buku Administrasi Kelas*) agar Bapak/Ibu Guru dapat membaca buku panduan lengkap langsung di dalam aplikasi, mencari topik secara cepat, serta membuka **`Versi Cetak / Simpan PDF`** (`/panduan/cetak`) dengan alamat web, kontak sekolah, dan versi aplikasi yang otomatis tersinkronisasi.
+- **Portal Admin & Wakasek (`Panduan Admin` & `Panduan Guru` — `/admin/panduan` & `/panduan`)**: Menambahkan menu **`Panduan Admin`** pada kelompok sidebar *Kontrol & Monitoring Admin* (diproteksi khusus peran Admin / `403` bagi non-Admin) sekaligus akses **`Panduan Guru`** dan tab perpindahan cepat antar kedua panduan, lengkap dengan tombol cetak buku PDF (`/admin/panduan/cetak`).
+- **Sinkronisasi Dokumentasi**: Memperbarui daftar menu sidebar pada berkas Guide Book (`docs/`) agar tetap 100% sinkron dengan antarmuka aplikasi.
+
+---
+
 ## [v1.0.0] — 2026-12-21
 
 Rilis perdana stabil (**Baseline Release**) Sistem Administrasi Guru Terpadu beserta dokumentasi resmi Portal Guru & Portal Admin/Wakasek.

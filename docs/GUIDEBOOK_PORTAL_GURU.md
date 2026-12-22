@@ -1,7 +1,7 @@
 # BUKU PANDUAN PENGGUNA — PORTAL GURU
 ## Sistem Administrasi Guru Terpadu — SMP Negeri 2 Lemahabang
 
-> **Edisi & Versi:** `v1.0.0` (Rilis Resmi Perdana)  
+> **Edisi & Versi:** `v1.1.0`  
 > **Sasaran Pembaca:** Bapak/Ibu Guru Mata Pelajaran (Pengguna HP maupun Laptop/Komputer)  
 > **Alamat Aplikasi:** `[URL Aplikasi]`  
 > **Bantuan Teknis:** `[Kontak Admin]`  
@@ -94,7 +94,7 @@ Setelah berhasil masuk, Bapak/Ibu otomatis diarahkan ke halaman **Jadwal Hari In
 1. **Menu Samping Kiri (Sidebar)** berwarna gelap:
    - Di **HP**: menu kiri tersembunyi agar layar lega. Ketuk ikon **garis tiga (`☰`)** di pojok kiri atas untuk membukanya, lalu ketuk tanda **`×`** atau area di luar menu untuk menutupnya.
    - Di **Laptop**: terdapat tombol panah kecil di tepi sidebar (dan tombol ikon di kiri atas) untuk **mengecilkan/membesarkan sidebar** agar tabel absensi dan nilai tampil lebih lebar.
-   - Berisi 4 menu utama: **`Jadwal Hari Ini`**, **`Jadwal Utama`**, **`Buku Administrasi Kelas`**, dan **`Modul Ajar`**, ditambah daftar **`Akses Cepat Kelas`** di bagian bawahnya.
+   - Berisi 5 menu utama: **`Jadwal Hari Ini`**, **`Jadwal Utama`**, **`Buku Administrasi Kelas`**, **`Modul Ajar`**, dan **`Panduan Guru`** (membaca panduan ini langsung di dalam aplikasi), ditambah daftar **`Akses Cepat Kelas`** di bagian bawahnya.
 2. **Bar Atas (Topbar)** berwarna putih:
    - **Pemilih Tahun Ajaran & Semester** (kotak hijau muda): memastikan Bapak/Ibu bekerja di semester `(Aktif)`, atau melihat data semester lama `(Arsip)`.
    - **Dropdown Pindah Kelas**: muncul otomatis saat Bapak/Ibu sedang membuka buku salah satu kelas (memudahkan loncat dari satu kelas ke kelas lain dalam 1 klik).
