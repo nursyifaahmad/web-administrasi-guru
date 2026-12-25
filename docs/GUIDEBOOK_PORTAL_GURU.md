@@ -1,17 +1,17 @@
 # BUKU PANDUAN PENGGUNA — PORTAL GURU
-## Sistem Administrasi Guru Terpadu — SMP Negeri 2 Lemahabang
+## JurnalGuru — Sistem Administrasi Guru Terpadu SMP Negeri 2 Lemahabang
 
-> **Edisi & Versi:** `v1.1.0`  
+> **Edisi & Versi:** `v1.1.1`  
 > **Sasaran Pembaca:** Bapak/Ibu Guru Mata Pelajaran (Pengguna HP maupun Laptop/Komputer)  
 > **Alamat Aplikasi:** `[URL Aplikasi]`  
 > **Bantuan Teknis:** `[Kontak Admin]`  
-> **Hak Cipta:** © 2026 SMP Negeri 2 Lemahabang — Sistem Administrasi Guru Terpadu. *Seluruh hak cipta dilindungi.*
+> **Hak Cipta:** © 2026 JurnalGuru — Sistem Administrasi Guru Terpadu • SMP Negeri 2 Lemahabang. *Seluruh hak cipta dilindungi.*
 
 ---
 
 ## Daftar Isi
 
-- [Bagian Pembuka: Kenalan dengan Web Administrasi Guru](#bagian-pembuka-kenalan-dengan-web-administrasi-guru)
+- [Bagian Pembuka: Kenalan dengan JurnalGuru](#bagian-pembuka-kenalan-dengan-jurnalguru)
 - [Bab 1: Langkah Wajib Pertama — Profil Akun & Tanda Tangan Digital](#bab-1-langkah-wajib-pertama--profil-akun--tanda-tangan-digital)
 - [Bab 2: Melihat Jadwal Mengajar (`Jadwal Hari Ini` & `Jadwal Utama`)](#bab-2-melihat-jadwal-mengajar-jadwal-hari-ini--jadwal-utama)
 - [Bab 3: Menyiapkan Buku Administrasi Kelas](#bab-3-menyiapkan-buku-administrasi-kelas)
@@ -43,11 +43,11 @@ flowchart LR
 
 ---
 
-## Bagian Pembuka: Kenalan dengan Web Administrasi Guru
+## Bagian Pembuka: Kenalan dengan JurnalGuru
 
 ### 1. Apa Kegunaan Aplikasi Ini untuk Bapak/Ibu Guru?
 
-**Web Administrasi Guru** adalah buku kerja digital yang menggantikan buku tulis manual untuk tiga administrasi utama mengajar: **Jurnal Harian**, **Absensi Siswa**, dan **Buku Nilai**, ditambah **Jadwal Mengajar**, **Modul Ajar**, serta **Portal Lihat Nilai Murid**.
+**JurnalGuru** (*Sistem Administrasi Guru Terpadu*) adalah buku kerja digital yang menggantikan buku tulis manual untuk tiga administrasi utama mengajar: **Jurnal Harian**, **Absensi Siswa**, dan **Buku Nilai**, ditambah **Jadwal Mengajar**, **Modul Ajar**, serta **Portal Lihat Nilai Murid**.
 
 Keunggulan utamanya bagi Bapak/Ibu Guru:
 - **Bisa dibuka dari HP maupun Laptop** tanpa perlu mengunduh aplikasi berat dari Play Store/App Store.
@@ -64,7 +64,7 @@ Bapak/Ibu cukup membuka browser (**Google Chrome** di HP Android/Laptop, atau **
 >   1. Buka `[URL Aplikasi]` di Chrome.
 >   2. Ketuk ikon **titik tiga (⋮)** di pojok kanan atas layar.
 >   3. Pilih **Tambahkan ke layar utama** (*Add to Home screen*) → ketuk **Tambahkan**.
->   4. Ikon **Administrasi Guru** kini muncul di layar depan HP Bapak/Ibu dan bisa dibuka sekali sentuh.
+>   4. Ikon **JurnalGuru** kini muncul di layar depan HP Bapak/Ibu dan bisa dibuka sekali sentuh.
 > - **iPhone (Safari):**
 >   1. Buka `[URL Aplikasi]` di Safari.
 >   2. Ketuk ikon **Bagikan** (kotak dengan panah ke atas) di bagian bawah layar.
@@ -458,7 +458,7 @@ Lalu pilih salah satu dari **3 tombol hasil**:
 
 > *Catatan: Menu ini otomatis muncul khusus untuk akun **Guru** apabila fitur Single Sign-On (SSO) diaktifkan oleh sekolah.*
 
-Bapak/Ibu Guru cukup menggunakan **1 akun yang sama** (akun Web Administrasi Guru ini) untuk masuk ke **Portal Guru di Website Utama SMP Negeri 2 Lemahabang** (untuk mengelola materi ajar/bank soal di website sekolah) tanpa harus menghafal kata sandi terpisah:
+Bapak/Ibu Guru cukup menggunakan **1 akun yang sama** (akun JurnalGuru ini) untuk masuk ke **Portal Guru di Website Utama SMP Negeri 2 Lemahabang** (untuk mengelola materi ajar/bank soal di website sekolah) tanpa harus menghafal kata sandi terpisah:
 
 1. Klik **Menu Akun** di pojok kanan atas layar.
 2. Klik tautan biru **`Portal Guru Web Sekolah (SSO)`**.
@@ -521,4 +521,4 @@ Bapak/Ibu Guru cukup menggunakan **1 akun yang sama** (akun Web Administrasi Gur
 - **Sinkronisasi:** Penyelarasan data secara otomatis antar menu (misal jadwal Admin masuk ke kelas guru, atau Absensi otomatis mengisi Jurnal Harian).
 - **Read-Only (Hanya Lihat):** Mode pemantauan di mana Admin/Wakasek dapat melihat dan mencetak laporan tanpa bisa mengubah isi catatan/nilai Bapak/Ibu.
 - **PDF & Excel (`.xlsx`):** Format dokumen resmi siap cetak (PDF) dan format lembar tabel yang bisa dibuka di Microsoft Excel (`.xlsx`).
-- **SSO (*Single Sign-On*):** Fitur masuk satu akun terpadu yang menghubungkan akun Web Administrasi Guru dengan Portal Guru di Website Utama Sekolah.
+- **SSO (*Single Sign-On*):** Fitur masuk satu akun terpadu yang menghubungkan akun JurnalGuru dengan Portal Guru di Website Utama Sekolah.

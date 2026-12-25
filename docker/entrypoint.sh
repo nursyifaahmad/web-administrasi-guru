@@ -113,7 +113,7 @@ php artisan view:cache --ansi
 
 chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache 2>/dev/null || true
 chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache 2>/dev/null || true
-chmod -R 777 /var/www/html/storage/app/backups 2>/dev/null || true
+chmod -R 750 /var/www/html/storage/app/backups 2>/dev/null || true
 
 echo "==> Sistem Administrasi Guru siap melayani request!"
 exec "$@"

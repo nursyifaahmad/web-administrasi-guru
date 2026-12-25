@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masuk — Sistem Administrasi Guru</title>
+    <title>Masuk — JurnalGuru</title>
     <!-- Favicon / Logo Tab Browser -->
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=2">
@@ -33,9 +33,12 @@
                 <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold mb-4">
                     <span>Platform Administrasi Akademik Guru</span>
                 </div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
-                    Sistem Administrasi Guru Terpadu
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                    JurnalGuru
                 </h1>
+                <p class="mt-1 text-sm text-emerald-300 font-semibold">
+                    Sistem Administrasi Guru Terpadu
+                </p>
                 <p class="mt-2 text-sm text-slate-300 font-medium">
                     {{ $school->school_name }}
                 </p>
@@ -43,8 +46,8 @@
                     Portal terpadu untuk pencatatan Jurnal Harian KBM, Absensi, dan Pengelolaan Nilai Peserta Didik.
                 </div>
                 <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
-                    <span>&copy; {{ date('Y') }} {{ $school->school_name }}</span>
-                    <span class="px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-emerald-300 font-bold font-mono text-[10px]">v{{ config('app.version', '1.0.0') }}</span>
+                    <span>&copy; {{ date('Y') }} JurnalGuru &mdash; {{ $school->school_name }}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-emerald-300 font-bold font-mono text-[10px]">v{{ config('app.version', '1.1.1') }}</span>
                 </div>
             </div>
         </div>
@@ -57,7 +60,7 @@
             @php
                 $ssoLoginNotice = session('sso_login_notice')
                     ?: (str_contains((string) session('url.intended'), '/sso/authorize')
-                        ? 'Silakan masuk menggunakan akun Administrasi Guru untuk melanjutkan ke Website Utama SMPN 2 Lemahabang.'
+                        ? 'Silakan masuk menggunakan akun Guru (bukan Admin) untuk melanjutkan ke Portal Guru Website Utama SMPN 2 Lemahabang.'
                         : null);
             @endphp
             @if($ssoLoginNotice)

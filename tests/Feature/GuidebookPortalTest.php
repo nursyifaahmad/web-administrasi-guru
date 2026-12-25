@@ -65,7 +65,8 @@ class GuidebookPortalTest extends TestCase
             ->assertSee('Panduan Guru', false)
             ->assertDontSee('Panduan Admin', false)
             ->assertDontSee('Panduan Portal Admin &amp; Wakasek', false)
-            ->assertSee('Guide Book Pengguna Portal Guru', false)
+            ->assertSee('Guide Book JurnalGuru — Pengguna Portal Guru', false)
+            ->assertSee('JurnalGuru', false)
             ->assertSee($version, false)
             ->assertSee('0231-635123', false)
             ->assertDontSee('[URL Aplikasi]', false)
@@ -76,6 +77,7 @@ class GuidebookPortalTest extends TestCase
         $printRes = $this->actingAs($f['guru'])->get(route('guide.guru.print'));
         $printRes->assertOk()
             ->assertSee('Guide Book Portal Guru', false)
+            ->assertSee('JurnalGuru', false)
             ->assertSee($version, false)
             ->assertDontSee('[URL Aplikasi]', false)
             ->assertDontSee('[Kontak Admin]', false)
@@ -98,7 +100,7 @@ class GuidebookPortalTest extends TestCase
             ->assertSee('Panduan Guru', false)
             ->assertSee('Panduan Portal Guru', false)
             ->assertSee('Panduan Portal Admin &amp; Wakasek', false)
-            ->assertSee('Guide Book Administrator &amp; Wakasek Kurikulum', false)
+            ->assertSee('Guide Book JurnalGuru — Administrator &amp; Wakasek Kurikulum', false)
             ->assertSee('Checklist Persiapan Awal Semester', false)
             ->assertSee($version, false)
             ->assertSee('0231-635123', false)
@@ -109,7 +111,7 @@ class GuidebookPortalTest extends TestCase
         // Admin juga dapat membuka Panduan Guru dan melihat tab switcher
         $guruGuide = $this->actingAs($f['admin'])->get(route('guide.guru'));
         $guruGuide->assertOk()
-            ->assertSee('Guide Book Pengguna Portal Guru', false)
+            ->assertSee('Guide Book JurnalGuru — Pengguna Portal Guru', false)
             ->assertSee('Panduan Portal Admin &amp; Wakasek', false)
             ->assertSee($version, false);
 
@@ -117,6 +119,7 @@ class GuidebookPortalTest extends TestCase
         $printAdmin = $this->actingAs($f['admin'])->get(route('admin.guide.admin.print'));
         $printAdmin->assertOk()
             ->assertSee('Guide Book Portal Admin', false)
+            ->assertSee('JurnalGuru', false)
             ->assertSee($version, false)
             ->assertDontSee('[URL Aplikasi]', false)
             ->assertDontSee('[Kontak Admin]', false)

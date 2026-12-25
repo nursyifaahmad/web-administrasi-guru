@@ -14,9 +14,9 @@ COPY postcss.config.js tailwind.config.js vite.config.js ./
 RUN npm run build
 
 # =====================================================================
-# Stage 2: Production Runtime (PHP 8.2-FPM + Nginx + Supervisor)
+# Stage 2: Production Runtime (PHP 8.3-FPM + Nginx + Supervisor)
 # =====================================================================
-FROM php:8.2-fpm-bookworm
+FROM php:8.3-fpm-bookworm
 
 WORKDIR /var/www/html
 
@@ -72,17 +72,21 @@ RUN php artisan package:discover --ansi \
     && mkdir -p storage/app/public storage/app/backups storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
     && chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache \
     && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache \
-    && chmod -R 777 /var/www/html/storage/app/backups
+    && chmod -R 750 /var/www/html/storage/app/backups
 
-# Configure Nginx, PHP-FPM, Supervisor & Entrypoint
+# Configure Nginx, PHP, PHP-FPM pool, Supervisor & Entrypoint
 RUN rm -f /etc/nginx/sites-enabled/default /etc/nginx/sites-available/default
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY docker/php.ini /usr/local/etc/php/conf.d/99-app.ini
+COPY docker/php-fpm-pool.conf /usr/local/etc/php-fpm.d/zz-pool.conf
 COPY docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN sed -i 's/\r$//' /usr/local/bin/entrypoint.sh && chmod +x /usr/local/bin/entrypoint.sh
 
 EXPOSE 80
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=45s --retries=3 \
+    CMD curl -fsS http://127.0.0.1/up || exit 1
 
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]

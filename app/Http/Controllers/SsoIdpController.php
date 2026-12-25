@@ -3,16 +3,23 @@
 namespace App\Http\Controllers;
 
 use App\Models\SsoAuthCode;
+use App\Models\User;
 use App\Services\SsoSignatureService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 
 class SsoIdpController extends Controller
 {
+    private const HANDOFF_REDIRECT_URI = 'idp://handoff';
+
+    private const HANDOFF_STATE = 'handoff';
+
     public function __construct(
         private readonly SsoSignatureService $signatures
     ) {}
@@ -44,7 +51,7 @@ class SsoIdpController extends Controller
             $request->session()->put('url.intended', $request->fullUrl());
             $request->session()->put(
                 'sso_login_notice',
-                'Silakan masuk menggunakan akun Administrasi Guru untuk melanjutkan ke Website Utama SMPN 2 Lemahabang.'
+                'Silakan masuk menggunakan akun Guru (bukan Admin) untuk melanjutkan ke Portal Guru Website Utama SMPN 2 Lemahabang.'
             );
 
             return redirect()
@@ -63,6 +70,19 @@ class SsoIdpController extends Controller
             return redirect()
                 ->route('login')
                 ->withErrors(['login' => 'Akun Anda sedang dinonaktifkan. Hubungi Administrator.'])
+                ->header('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+        }
+
+        // Lapis 1: SSO hanya berlaku untuk akun Guru; akun Admin dipisahkan tanpa mengganggu sesi Admin IdP
+        if (! $user->isGuru()) {
+            $separator = str_contains($redirectUri, '?') ? '&' : '?';
+            $errorCallback = $redirectUri.$separator.http_build_query([
+                'error' => 'role_not_allowed',
+                'state' => $state,
+            ]);
+
+            return redirect()
+                ->away($errorCallback)
                 ->header('Cache-Control', 'no-store, no-cache, must-revalidate, private');
         }
 
@@ -167,6 +187,11 @@ class SsoIdpController extends Controller
                 return ['status' => 403, 'body' => ['error' => 'user_inactive']];
             }
 
+            // Lapis 2: Tolak keras pertukaran kode apabila pemilik akun bukan berstatus Guru
+            if (! $user->isGuru()) {
+                return ['status' => 403, 'body' => ['error' => 'role_not_allowed']];
+            }
+
             return [
                 'status' => 200,
                 'body' => [
@@ -174,7 +199,7 @@ class SsoIdpController extends Controller
                         'id' => $user->id,
                         'name' => $user->name,
                         'email' => $user->email,
-                        'role' => $user->role,
+                        'role' => 'guru',
                         'nip' => $user->nip,
                         'subject' => $user->default_subject,
                         'phone' => $user->phone,
@@ -186,6 +211,259 @@ class SsoIdpController extends Controller
 
         return response()
             ->json($result['body'], $result['status'])
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    }
+
+    public function verifyCredentials(Request $request): JsonResponse
+    {
+        if (! config('sso.enabled')) {
+            return response()->json(['error' => 'sso_disabled'], 404);
+        }
+
+        $rawBody = $request->getContent();
+        $payload = json_decode($rawBody, true);
+        if (! is_array($payload)) {
+            return response()->json(['error' => 'invalid_payload'], 400);
+        }
+
+        $clientId = trim((string) ($payload['client_id'] ?? ''));
+        $identifier = trim((string) ($payload['login'] ?? ''));
+        $password = (string) ($payload['password'] ?? '');
+        $clientIp = trim((string) ($payload['client_ip'] ?? '')) ?: (string) $request->ip();
+
+        $client = $this->resolveClient($clientId);
+        if ($client === null) {
+            return response()->json(['error' => 'invalid_client'], 401);
+        }
+
+        $timestamp = $request->header('X-SSO-Timestamp');
+        $signature = $request->header('X-SSO-Signature');
+        $ttl = (int) config('sso.signature_ttl_seconds', 60);
+
+        if (! $this->signatures->verify($rawBody, $timestamp, $signature, (string) $client['secret'], $ttl)) {
+            return response()->json(['error' => 'invalid_signature'], 401);
+        }
+
+        if ($identifier === '' || $password === '') {
+            return response()->json(['error' => 'invalid_request'], 400);
+        }
+
+        $throttleKey = 'sso-login:'.mb_strtolower($identifier).'|'.$clientIp;
+        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            return response()
+                ->json([
+                    'error' => 'rate_limited',
+                    'retry_after' => RateLimiter::availableIn($throttleKey),
+                ], 429)
+                ->header('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+        }
+
+        $lowerIdentifier = mb_strtolower($identifier);
+        $normalizedNip = (string) preg_replace('/\s+/', '', $identifier);
+
+        $user = User::query()
+            ->where(function ($query) use ($identifier, $lowerIdentifier, $normalizedNip): void {
+                $query->whereRaw('LOWER(email) = ?', [$lowerIdentifier])
+                    ->orWhere('nip', $identifier);
+
+                if ($normalizedNip !== '') {
+                    $query->orWhere(function ($q) use ($normalizedNip): void {
+                        $q->whereNotNull('nip')
+                            ->where('nip', '!=', '')
+                            ->whereRaw("REPLACE(nip, ' ', '') = ?", [$normalizedNip]);
+                    });
+                }
+            })
+            ->first();
+
+        $passwordMatches = $user && Hash::check($password, $user->password);
+
+        if (! $user || ! $passwordMatches) {
+            RateLimiter::hit($throttleKey, 60);
+
+            return response()
+                ->json(['error' => 'invalid_credentials'], 401)
+                ->header('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+        }
+
+        if (! $user->is_active) {
+            return response()
+                ->json(['error' => 'user_inactive'], 403)
+                ->header('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+        }
+
+        // Lapis IdP: SSO / Portal Guru hanya mengizinkan akun Guru (bukan Admin)
+        if (! $user->isGuru()) {
+            return response()
+                ->json(['error' => 'role_not_allowed'], 403)
+                ->header('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+        }
+
+        RateLimiter::clear($throttleKey);
+
+        return response()
+            ->json([
+                'user' => [
+                    'id' => $user->id,
+                    'name' => $user->name,
+                    'email' => $user->email,
+                    'role' => 'guru',
+                    'nip' => $user->nip,
+                    'subject' => $user->default_subject,
+                    'phone' => $user->phone,
+                    'is_active' => (bool) $user->is_active,
+                ],
+            ], 200)
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    }
+
+    public function issueHandoff(Request $request): JsonResponse
+    {
+        if (! config('sso.enabled')) {
+            return response()->json(['error' => 'sso_disabled'], 404);
+        }
+
+        $rawBody = $request->getContent();
+        $payload = json_decode($rawBody, true);
+        if (! is_array($payload)) {
+            return response()->json(['error' => 'invalid_payload'], 400);
+        }
+
+        $clientId = trim((string) ($payload['client_id'] ?? ''));
+        $ssoUserId = isset($payload['sso_user_id']) && is_numeric($payload['sso_user_id'])
+            ? (int) $payload['sso_user_id']
+            : 0;
+
+        $client = $this->resolveClient($clientId);
+        if ($client === null) {
+            return response()->json(['error' => 'invalid_client'], 401);
+        }
+
+        $timestamp = $request->header('X-SSO-Timestamp');
+        $signature = $request->header('X-SSO-Signature');
+        $ttl = (int) config('sso.signature_ttl_seconds', 60);
+
+        if (! $this->signatures->verify($rawBody, $timestamp, $signature, (string) $client['secret'], $ttl)) {
+            return response()->json(['error' => 'invalid_signature'], 401);
+        }
+
+        if ($ssoUserId <= 0) {
+            return response()->json(['error' => 'invalid_request'], 400);
+        }
+
+        $user = User::query()->find($ssoUserId);
+        if (! $user || ! $user->is_active) {
+            return response()->json(['error' => 'user_inactive'], 403);
+        }
+
+        if (! $user->isGuru()) {
+            return response()->json(['error' => 'role_not_allowed'], 403);
+        }
+
+        SsoAuthCode::query()
+            ->where('expires_at', '<', now()->subMinutes(10))
+            ->delete();
+
+        $rawCode = Str::random(64);
+        $handoffTtl = 30;
+
+        SsoAuthCode::query()->create([
+            'code_hash' => hash('sha256', $rawCode),
+            'user_id' => $user->id,
+            'client_id' => $clientId,
+            'redirect_uri' => self::HANDOFF_REDIRECT_URI,
+            'state' => self::HANDOFF_STATE,
+            'expires_at' => now()->addSeconds($handoffTtl),
+            'created_at' => now(),
+        ]);
+
+        return response()
+            ->json([
+                'code' => $rawCode,
+                'expires_in' => $handoffTtl,
+            ], 200)
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    }
+
+    public function consumeHandoff(Request $request): RedirectResponse
+    {
+        if (! config('sso.enabled')) {
+            abort(404);
+        }
+
+        $clientId = trim((string) $request->query('client_id', ''));
+        $code = trim((string) $request->query('code', ''));
+
+        $client = $this->resolveClient($clientId);
+        if ($client === null || $code === '') {
+            return redirect()
+                ->route('login')
+                ->withErrors(['login' => 'Tautan masuk otomatis SSO tidak valid. Silakan masuk secara manual.'])
+                ->header('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+        }
+
+        $result = DB::transaction(function () use ($code, $clientId): array {
+            /** @var SsoAuthCode|null $authCode */
+            $authCode = SsoAuthCode::query()
+                ->where('code_hash', hash('sha256', $code))
+                ->lockForUpdate()
+                ->first();
+
+            if (
+                ! $authCode
+                || $authCode->isUsed()
+                || $authCode->isExpired()
+                || $authCode->client_id !== $clientId
+                || $authCode->redirect_uri !== self::HANDOFF_REDIRECT_URI
+                || $authCode->state !== self::HANDOFF_STATE
+            ) {
+                return ['user' => null, 'error' => 'Tautan masuk otomatis SSO sudah kedaluwarsa atau telah digunakan. Silakan coba lagi.'];
+            }
+
+            $authCode->used_at = now();
+            $authCode->save();
+
+            $user = $authCode->user;
+            if (! $user || ! $user->is_active) {
+                return ['user' => null, 'error' => 'Akun Anda sedang dinonaktifkan. Hubungi Administrator.'];
+            }
+
+            if (! $user->isGuru()) {
+                return ['user' => null, 'error' => 'SSO hanya diperuntukkan bagi akun Guru. Akun Administrator login secara terpisah.'];
+            }
+
+            return ['user' => $user, 'error' => null];
+        });
+
+        /** @var User|null $user */
+        $user = $result['user'];
+        if (! $user) {
+            return redirect()
+                ->route('login')
+                ->withErrors(['login' => (string) $result['error']])
+                ->header('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+        }
+
+        // Lindungi sesi Admin Web Administrasi Guru yang sedang aktif di browser yang sama
+        if (Auth::check() && Auth::user()?->isAdmin()) {
+            return redirect()
+                ->route('admin.dashboard')
+                ->with('warning', 'Anda sedang masuk sebagai Administrator di Web Administrasi Guru. Keluar dari akun Admin terlebih dahulu jika ingin masuk menggunakan akun Guru.')
+                ->header('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+        }
+
+        Auth::login($user, true);
+        $request->session()->regenerate();
+
+        $logoutUri = trim((string) ($client['logout_uri'] ?? ''));
+        if ($logoutUri !== '') {
+            $activeClients = (array) $request->session()->get('sso_active_clients', []);
+            $activeClients[$clientId] = $logoutUri;
+            $request->session()->put('sso_active_clients', $activeClients);
+        }
+
+        return redirect()
+            ->route('schedules.index')
             ->header('Cache-Control', 'no-store, no-cache, must-revalidate, private');
     }
 
@@ -214,9 +492,13 @@ class SsoIdpController extends Controller
             abort(403, 'Tanda tangan logout SSO tidak valid atau sudah kedaluwarsa.');
         }
 
-        Auth::logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+        // Lindungi sesi Admin Web Administrasi Guru agar tidak ikut ter-logout oleh Single Logout Guru
+        $isAdminSession = Auth::check() && Auth::user()?->isAdmin();
+        if (! $isAdminSession) {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+        }
 
         return redirect()
             ->away($postLogoutRedirectUri)

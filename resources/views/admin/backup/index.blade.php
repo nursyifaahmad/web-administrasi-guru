@@ -355,7 +355,7 @@
                 <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 space-y-1">
                     <div class="font-extrabold text-rose-950">PERINGATAN RESIKO:</div>
                     <p class="leading-relaxed">
-                        Data yang ada di dalam file upload akan menimpa database sistem. Pastikan file berasal dari sumber terpercaya (Sistem Administrasi Guru SMPN 2 Lemahabang).
+                        Data yang ada di dalam file upload akan menimpa database sistem. Pastikan file berasal dari sumber terpercaya (JurnalGuru — Sistem Administrasi Guru Terpadu SMPN 2 Lemahabang).
                     </p>
                 </div>
 

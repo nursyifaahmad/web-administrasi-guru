@@ -1,6 +1,6 @@
-# Changelog — Sistem Administrasi Guru Terpadu
+# Changelog — JurnalGuru (Sistem Administrasi Guru Terpadu)
 
-Seluruh perubahan penting pada **Sistem Administrasi Guru Terpadu — SMP Negeri 2 Lemahabang** dicatat pada berkas ini.
+Seluruh perubahan penting pada **JurnalGuru — Sistem Administrasi Guru Terpadu SMP Negeri 2 Lemahabang** dicatat pada berkas ini.
 
 Proyek ini mengikuti aturan **[Semantic Versioning (SemVer)](https://semver.org/)** dengan format **`vMAJOR.MINOR.PATCH`** yang sumber tunggalnya tersimpan pada [`config/app.php`](config/app.php) (`'version'`):
 
@@ -8,7 +8,34 @@ Proyek ini mengikuti aturan **[Semantic Versioning (SemVer)](https://semver.org/
 - **MINOR (`1.X.0`)**: Penambahan fitur baru yang tetap kompatibel dengan versi sebelumnya (*backward-compatible*).
 - **PATCH (`1.0.X`)**: Perbaikan bug (*bugfix*), penyesuaian teks/tampilan ringan, atau perbaikan keamanan/performa tanpa menambah fitur baru.
 
-> **Hak Cipta:** `&copy; 2026 Sistem Administrasi Guru Terpadu — SMP Negeri 2 Lemahabang.`
+> **Hak Cipta:** `&copy; 2026 JurnalGuru — Sistem Administrasi Guru Terpadu • SMP Negeri 2 Lemahabang.`
+
+---
+
+## [v1.1.2] — 2026-12-25
+
+Pembaruan *patch* keamanan & kesiapan produksi Docker (**Docker Compose Unified** di VPS Ubuntu 24.04):
+
+### Perubahan
+- **Upgrade Runtime (`Dockerfile`)**: Menaikkan base image dari `php:8.2-fpm-bookworm` (EOL keamanan 31 Des 2026) ke **`php:8.3-fpm-bookworm`** (didukung hingga 31 Des 2027) serta menambahkan *healthcheck* `/up`.
+- **Hardening Keamanan (`Dockerfile`, `docker/entrypoint.sh`, `.dockerignore`, `docker-compose.yml`, `docker/nginx.conf`)**: Memperketat izin `storage/app/backups` dari `777` menjadi **`750`**, mengikat port lokal `docker-compose.yml` ke `127.0.0.1` agar tidak melewati firewall UFW, mengecualikan `.env.*`, `storage/app/backups/*`, `storage/app/public/*`, dan `database/*.sqlite` dari build context Docker, memblokir eksekusi PHP di `/storage/`, menambahkan `server_tokens off`, serta memindahkan header keamanan ke Nginx Host agar tidak duplikat.
+- **Tuning Performa (`docker/php.ini`, `docker/php-fpm-pool.conf`)**: Meningkatkan OPcache (`192 MB`, `20.000` file) dan menambahkan pool PHP-FPM `pm = ondemand` (`max_children = 10`, idle timeout `30s`) agar hemat RAM saat tidak digunakan.
+
+---
+
+## [v1.1.1] — 2026-12-25
+
+Pembaruan *patch* (penyesuaian *copywriting* & *branding* resmi tanpa perubahan alur/fitur): **Penetapan Nama Resmi `JurnalGuru`**.
+
+### Perubahan
+- **Nama Resmi `JurnalGuru`**: Menjadikan **`JurnalGuru`** (dengan subjudul *Sistem Administrasi Guru Terpadu*) sebagai nama resmi di:
+  - Halaman **Login** (`resources/views/auth/login.blade.php` — judul tab `Masuk — JurnalGuru`, heading utama `JurnalGuru`, dan footer hak cipta).
+  - **Sidebar** (`resources/views/layouts/app.blade.php` — nama aplikasi `JurnalGuru` dan inisial fallback logo `JG`).
+  - **Judul Tab Browser** & fallback header (`@yield('title', 'JurnalGuru') — JurnalGuru | ...`, `student-grades-closed.blade.php`).
+  - **Footer** aplikasi (`© 2026 JurnalGuru — Sistem Administrasi Guru Terpadu • ...`).
+  - **Default `config/app.php`** (`APP_NAME` default `JurnalGuru` dan `version` menjadi `1.1.1`).
+  - **Peringatan Restore Upload** (`resources/views/admin/backup/index.blade.php`).
+  - **Halaman & Kedua Guide Book** (`workspace/guide/index.blade.php`, `docs/README.md`, `docs/GUIDEBOOK_PORTAL_GURU.md/.html`, dan `docs/GUIDEBOOK_PORTAL_ADMIN.md/.html`).
 
 ---
 

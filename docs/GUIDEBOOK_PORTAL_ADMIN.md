@@ -1,11 +1,11 @@
 # BUKU PANDUAN ADMINISTRATOR & WAKASEK — PORTAL ADMIN
-## Sistem Administrasi Guru Terpadu — SMP Negeri 2 Lemahabang
+## JurnalGuru — Sistem Administrasi Guru Terpadu SMP Negeri 2 Lemahabang
 
-> **Edisi & Versi:** `v1.1.0`  
+> **Edisi & Versi:** `v1.1.1`  
 > **Sasaran Pembaca:** Administrator Sistem, Operator Sekolah, dan Wakasek Kurikulum *(termasuk Admin yang merangkap mengajar)*  
 > **Alamat Aplikasi:** `[URL Aplikasi]`  
 > **Kontak Pengelola Sistem:** `[Kontak Admin]`  
-> **Hak Cipta:** © 2026 SMP Negeri 2 Lemahabang — Sistem Administrasi Guru Terpadu. *Seluruh hak cipta dilindungi.*
+> **Hak Cipta:** © 2026 JurnalGuru — Sistem Administrasi Guru Terpadu • SMP Negeri 2 Lemahabang. *Seluruh hak cipta dilindungi.*
 
 ---
 
@@ -324,8 +324,8 @@ Apabila akun Admin / Wakasek juga mengampu mata pelajaran di kelas tertentu, sis
 
 ### 3. Catatan Integrasi Single Sign-On (SSO) dengan Website Utama Sekolah
 
-- Apabila integrasi **SSO** antara Web Administrasi Guru dan Website Utama SMP Negeri 2 Lemahabang diaktifkan, **Data Master Guru** pada aplikasi ini menjadi **sumber akun utama** untuk login guru ke Portal Guru Website Utama Sekolah (email, nama, NIP, mapel, dan status aktif disinkronkan otomatis).
-- Jika Anda menonaktifkan akun seorang guru (`Off` di menu `Master Guru`), guru tersebut otomatis tidak bisa masuk baik ke Web Administrasi Guru maupun lewat SSO ke Website Utama.
+- Apabila integrasi **SSO** antara JurnalGuru dan Website Utama SMP Negeri 2 Lemahabang diaktifkan, **Data Master Guru** pada aplikasi ini menjadi **sumber akun utama** untuk login guru ke Portal Guru Website Utama Sekolah (email, nama, NIP, mapel, dan status aktif disinkronkan otomatis).
+- Jika Anda menonaktifkan akun seorang guru (`Off` di menu `Master Guru`), guru tersebut otomatis tidak bisa masuk baik ke JurnalGuru maupun lewat SSO ke Website Utama.
 - **Pemisahan Akun Admin:** Demi keamanan sistem, akses **SSO khusus diperuntukkan bagi akun Guru**. Akun Admin Website Utama tetap masuk melalui jalur login lokal tersendiri pada panel website utama.
 
 > **🖼️ [Tempat Screenshot Opsional — Halaman Backup & Restore DB]**  
@@ -390,4 +390,4 @@ Apabila akun Admin / Wakasek juga mengampu mata pelajaran di kelas tertentu, sis
 ---
 
 **Kontak Pengelola Sistem:** `[Kontak Admin]`  
-**© 2026 SMP Negeri 2 Lemahabang — Sistem Administrasi Guru Terpadu (`v1.1.0`)**
+**© 2026 JurnalGuru — Sistem Administrasi Guru Terpadu • SMP Negeri 2 Lemahabang (`v1.1.1`)**

@@ -1,7 +1,7 @@
-# Dokumentasi Resmi — Sistem Administrasi Guru Terpadu (`v1.1.0`)
+# Dokumentasi Resmi — JurnalGuru (`v1.1.1`)
 
-**© 2026 SMP Negeri 2 Lemahabang — Sistem Administrasi Guru Terpadu**  
-**Versi Aplikasi & Panduan:** `v1.1.0` *(Mengikuti aturan Semantic Versioning `vMAJOR.MINOR.PATCH`)*
+**© 2026 JurnalGuru — Sistem Administrasi Guru Terpadu • SMP Negeri 2 Lemahabang**  
+**Versi Aplikasi & Panduan:** `v1.1.1` *(Mengikuti aturan Semantic Versioning `vMAJOR.MINOR.PATCH`)*
 
 Folder `docs/` ini berisi **2 Buku Panduan resmi** dalam format **Markdown (`.md`)** (mudah dibaca dan diperbarui) serta **HTML Siap Cetak PDF (`.html`)** (100% bisa dibuka tanpa internet, langsung dicetak menjadi buku PDF profesional, dan **otomatis ditampilkan langsung di dalam aplikasi web** melalui menu sidebar **`Panduan Guru`** serta **`Panduan Admin`**).
 

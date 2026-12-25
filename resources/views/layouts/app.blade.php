@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Sistem Administrasi Guru') — {{ $globalSchool->school_name ?? 'Administrasi Guru' }}</title>
+    <title>@yield('title', 'JurnalGuru') — JurnalGuru | {{ $globalSchool->school_name ?? 'SMP Negeri 2 Lemahabang' }}</title>
     <!-- Favicon / Logo Tab Browser -->
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=2">
@@ -78,12 +78,12 @@
                         <img src="{{ $logoSrc }}" alt="Logo {{ $globalSchool->school_name ?? 'SMPN 2 Lemahabang' }}" class="w-10 h-10 object-contain rounded-xl p-0.5 bg-white/10 shrink-0">
                     @else
                         <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 font-extrabold text-lg shrink-0"
-                             title="Administrasi Guru — {{ $globalSchool->school_name ?? 'Portal Akademik' }}">
-                            AG
+                             title="JurnalGuru — {{ $globalSchool->school_name ?? 'Portal Akademik' }}">
+                            JG
                         </div>
                     @endif
                     <div class="min-w-0" :class="sidebarCollapsed ? 'lg:hidden' : ''">
-                        <div class="text-sm font-bold text-white truncate">Administrasi Guru</div>
+                        <div class="text-sm font-extrabold text-white truncate tracking-tight">JurnalGuru</div>
                         <div class="text-xs text-slate-400 truncate">{{ $globalSchool->school_name ?? 'Portal Akademik' }}</div>
                     </div>
                 </div>
@@ -302,8 +302,8 @@
                                 </svg>
                             </button>
                             <div class="min-w-0 flex-1">
-                                <h1 class="text-sm sm:text-base lg:text-lg font-bold text-slate-900 leading-tight truncate" title="@yield('page_title', 'Dashboard Administrasi Guru')">
-                                    @yield('page_title', 'Dashboard Administrasi Guru')
+                                <h1 class="text-sm sm:text-base lg:text-lg font-bold text-slate-900 leading-tight truncate" title="@yield('page_title', 'Dashboard JurnalGuru')">
+                                    @yield('page_title', 'Dashboard JurnalGuru')
                                 </h1>
                                 @hasSection('page_subtitle')
                                     <p class="text-[11px] sm:text-xs text-slate-500 truncate mt-0.5" title="@yield('page_subtitle')">
@@ -380,11 +380,11 @@
                                             <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                                             <span>Jadwal Utama</span>
                                         </a>
-                                        @if(config('sso.enabled') && config('sso.main_site_url'))
-                                            <a href="{{ config('sso.main_site_url') . '/sso/login?panel=' . (auth()->user()->isAdmin() ? 'admin' : 'guru') }}"
+                                        @if(config('sso.enabled') && config('sso.main_site_url') && auth()->user()->isGuru())
+                                            <a href="{{ config('sso.main_site_url') . '/sso/login' }}"
                                                class="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold text-cyan-700 hover:bg-cyan-50">
                                                 <svg class="w-4 h-4 text-cyan-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                                                <span>{{ auth()->user()->isAdmin() ? 'Panel Admin Web Sekolah' : 'Portal Web Sekolah (SSO)' }}</span>
+                                                <span>Portal Guru Web Sekolah (SSO)</span>
                                             </a>
                                         @endif
                                     </div>
@@ -540,13 +540,13 @@
                                             </svg>
                                             <span>Jadwal Utama Sekolah</span>
                                         </a>
-                                        @if(config('sso.enabled') && config('sso.main_site_url'))
-                                            <a href="{{ config('sso.main_site_url') . '/sso/login?panel=' . (auth()->user()->isAdmin() ? 'admin' : 'guru') }}"
+                                        @if(config('sso.enabled') && config('sso.main_site_url') && auth()->user()->isGuru())
+                                            <a href="{{ config('sso.main_site_url') . '/sso/login' }}"
                                                class="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold text-cyan-700 hover:bg-cyan-50 hover:text-cyan-800 transition">
                                                 <svg class="w-4 h-4 text-cyan-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
                                                 </svg>
-                                                <span>{{ auth()->user()->isAdmin() ? 'Panel Admin Web Sekolah (SSO)' : 'Portal Website Sekolah (SSO)' }}</span>
+                                                <span>Portal Guru Web Sekolah (SSO)</span>
                                             </a>
                                         @endif
                                     </div>
@@ -612,8 +612,8 @@
 
             <footer class="px-6 py-3 border-t border-slate-200 bg-white text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-2">
-                    <span>&copy; {{ date('Y') }} Sistem Administrasi Guru Terpadu — {{ $globalSchool->school_name }}</span>
-                    <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[10px] font-bold font-mono text-slate-700" title="Versi Aplikasi (Semantic Versioning)">v{{ config('app.version', '1.0.0') }}</span>
+                    <span>&copy; {{ date('Y') }} JurnalGuru — Sistem Administrasi Guru Terpadu &bull; {{ $globalSchool->school_name }}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[10px] font-bold font-mono text-slate-700" title="Versi Aplikasi (Semantic Versioning)">v{{ config('app.version', '1.1.1') }}</span>
                 </div>
                 <span>Standar Dokumen Supervisi Akademik (Jurnal Harian • Absensi • Daftar Nilai &amp; KKTP)</span>
             </footer>

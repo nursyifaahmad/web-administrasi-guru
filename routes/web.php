@@ -50,6 +50,15 @@ Route::prefix('sso')->name('sso.idp.')->group(function () {
     Route::post('/exchange', [SsoIdpController::class, 'exchange'])
         ->middleware('throttle:60,1')
         ->name('exchange');
+    Route::post('/verify-credentials', [SsoIdpController::class, 'verifyCredentials'])
+        ->middleware('throttle:30,1')
+        ->name('verify-credentials');
+    Route::post('/handoff', [SsoIdpController::class, 'issueHandoff'])
+        ->middleware('throttle:60,1')
+        ->name('handoff');
+    Route::get('/handoff-login', [SsoIdpController::class, 'consumeHandoff'])
+        ->middleware('throttle:30,1')
+        ->name('handoff-login');
     Route::get('/logout', [SsoIdpController::class, 'logout'])->name('logout');
 });
 

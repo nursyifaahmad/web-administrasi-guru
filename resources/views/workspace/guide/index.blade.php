@@ -83,7 +83,7 @@
                     </span>
                 </div>
                 <h2 class="text-lg sm:text-xl font-extrabold tracking-tight">
-                    {{ $isAdminGuide ? 'Guide Book Administrator & Wakasek Kurikulum' : 'Guide Book Pengguna Portal Guru' }}
+                    {{ $isAdminGuide ? 'Guide Book JurnalGuru — Administrator & Wakasek Kurikulum' : 'Guide Book JurnalGuru — Pengguna Portal Guru' }}
                 </h2>
                 <p class="text-xs text-slate-200/90 max-w-2xl leading-relaxed">
                     {{ $isAdminGuide

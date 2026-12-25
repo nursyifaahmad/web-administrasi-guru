@@ -13,7 +13,9 @@ class ExampleTest extends TestCase
     {
         $response = $this->get('/login');
         $response->assertStatus(200);
+        $response->assertSee('JurnalGuru');
         $response->assertSee('Sistem Administrasi Guru Terpadu');
+        $response->assertSee('v' . config('app.version'));
         $response->assertSee('favicon.svg');
         $response->assertSee('favicon.ico');
     }

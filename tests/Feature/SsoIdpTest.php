@@ -33,7 +33,6 @@ class SsoIdpTest extends TestCase
                     'logout_uri' => 'http://127.0.0.1:8000/sso/logout',
                     'allowed_post_logout_uris' => [
                         'http://127.0.0.1:8000/guru/login',
-                        'http://127.0.0.1:8000/admin/login',
                     ],
                 ],
             ],
@@ -83,10 +82,10 @@ class SsoIdpTest extends TestCase
         $guestRes = $this->get($authorizeUrl);
         $guestRes->assertRedirect(route('login'));
 
-        // 2. Halaman /login menampilkan info banner SSO
+        // 2. Halaman /login menampilkan info banner SSO khusus Guru
         $this->get('/login')
             ->assertStatus(200)
-            ->assertSee('lanjutkan ke Website Utama SMPN 2 Lemahabang');
+            ->assertSee('lanjutkan ke Portal Guru Website Utama SMPN 2 Lemahabang');
 
         // 3. Login sebagai guru mengembalikan ke /sso/authorize (intended URL)
         $loginRes = $this->post('/login', [
@@ -112,6 +111,87 @@ class SsoIdpTest extends TestCase
             'user_id' => $guru->id,
             'client_id' => 'web_utama',
         ]);
+    }
+
+    public function test_admin_account_is_blocked_from_sso_authorize_exchange_and_nav_shortcut(): void
+    {
+        $this->configureSso();
+        $signatures = app(SsoSignatureService::class);
+
+        $admin = User::factory()->create([
+            'name' => 'Admin Sekolah',
+            'email' => 'admin.jurnal@smpn2lemahabang.sch.id',
+            'role' => 'admin',
+            'is_active' => true,
+        ]);
+
+        $guru = User::factory()->create([
+            'name' => 'Guru Aktif',
+            'email' => 'guru.jurnal@smpn2lemahabang.sch.id',
+            'role' => 'guru',
+            'is_active' => true,
+        ]);
+
+        $redirectUri = 'http://127.0.0.1:8000/sso/callback';
+        $state = str_repeat('r', 40);
+
+        // 1. Admin mencoba /sso/authorize -> ditolak dengan error=role_not_allowed, tanpa membuat code & sesi Admin tetap aktif
+        $authRes = $this->actingAs($admin)->get('/sso/authorize?'.http_build_query([
+            'client_id' => 'web_utama',
+            'redirect_uri' => $redirectUri,
+            'state' => $state,
+        ]));
+        $authRes->assertStatus(302);
+        $location = (string) $authRes->headers->get('Location');
+        $this->assertStringStartsWith($redirectUri.'?', $location);
+        parse_str((string) parse_url($location, PHP_URL_QUERY), $query);
+        $this->assertSame('role_not_allowed', $query['error'] ?? null);
+        $this->assertSame($state, $query['state'] ?? null);
+        $this->assertArrayNotHasKey('code', $query);
+        $this->assertSame(0, SsoAuthCode::query()->count());
+        $this->assertEmpty(session('sso_active_clients', []));
+        $this->assertAuthenticatedAs($admin);
+
+        // 2. Lapis 2: Even jika code pernah dibuat untuk akun yang berubah menjadi Admin, /sso/exchange menolak 403
+        $adminRawCode = str_repeat('a', 64);
+        SsoAuthCode::query()->create([
+            'code_hash' => hash('sha256', $adminRawCode),
+            'user_id' => $admin->id,
+            'client_id' => 'web_utama',
+            'redirect_uri' => $redirectUri,
+            'state' => $state,
+            'expires_at' => now()->addSeconds(60),
+            'created_at' => now(),
+        ]);
+
+        $rawBody = json_encode([
+            'client_id' => 'web_utama',
+            'code' => $adminRawCode,
+            'redirect_uri' => $redirectUri,
+        ], JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+        $ts = time();
+
+        $this->call('POST', '/sso/exchange', [], [], [], [
+            'CONTENT_TYPE' => 'application/json',
+            'HTTP_ACCEPT' => 'application/json',
+            'HTTP_X_SSO_TIMESTAMP' => (string) $ts,
+            'HTTP_X_SSO_SIGNATURE' => $signatures->sign($rawBody, $ts, $this->secret),
+        ], $rawBody)
+            ->assertStatus(403)
+            ->assertJson(['error' => 'role_not_allowed']);
+
+        // 3. UI Dropdown profil: Admin tidak melihat tautan SSO, sedangkan Guru melihatnya
+        $this->actingAs($admin)
+            ->get('/admin/dashboard')
+            ->assertStatus(200)
+            ->assertDontSee('Portal Guru Web Sekolah (SSO)')
+            ->assertDontSee('/sso/login');
+
+        $this->actingAs($guru)
+            ->get('/jadwal-mengajar')
+            ->assertStatus(200)
+            ->assertSee('Portal Guru Web Sekolah (SSO)')
+            ->assertSee('http://127.0.0.1:8000/sso/login', false);
     }
 
     public function test_exchange_returns_profile_and_blocks_bad_signature_replay_expired_and_inactive_user(): void
@@ -162,7 +242,7 @@ class SsoIdpTest extends TestCase
             'HTTP_X_SSO_SIGNATURE' => $signatures->sign($rawBody, $staleTs, $this->secret),
         ], $rawBody)->assertStatus(401)->assertJson(['error' => 'invalid_signature']);
 
-        // 3. Exchange valid mengembalikan profil lengkap
+        // 3. Exchange valid mengembalikan profil lengkap guru
         $nowTs = time();
         $validSig = $signatures->sign($rawBody, $nowTs, $this->secret);
         $this->call('POST', '/sso/exchange', [], [], [], [
@@ -257,7 +337,7 @@ class SsoIdpTest extends TestCase
             ->assertRedirect(route('login'));
         $this->assertGuest();
 
-        // 2. Jika sesi pernah melakukan /sso/authorize ke localhost:8000, logout men-chain SLO bertanda tangan ke localhost:8000/sso/logout
+        // 2. Jika sesi Guru pernah melakukan /sso/authorize ke localhost:8000, logout men-chain SLO bertanda tangan ke localhost:8000/sso/logout
         $this->actingAs($guru)->get('/sso/authorize?'.http_build_query([
             'client_id' => 'web_utama',
             'redirect_uri' => 'http://localhost:8000/sso/callback',
@@ -300,5 +380,210 @@ class SsoIdpTest extends TestCase
             ->get($signedUrl)
             ->assertRedirect('http://127.0.0.1:8000/guru/login');
         $this->assertGuest();
+
+        // 5. Endpoint GET /sso/logout TIDAK melogout sesi Admin Web Administrasi Guru
+        $admin = User::factory()->create([
+            'role' => 'admin',
+            'is_active' => true,
+        ]);
+        $this->actingAs($admin)
+            ->get($signedUrl)
+            ->assertRedirect('http://127.0.0.1:8000/guru/login');
+        $this->assertAuthenticatedAs($admin);
+    }
+
+    public function test_verify_credentials_supports_email_and_nip_and_blocks_admin_and_rate_limit(): void
+    {
+        $this->configureSso();
+        $signatures = app(SsoSignatureService::class);
+
+        $guru = User::factory()->create([
+            'name' => 'Ahmad Nursyifa, S.Pd.',
+            'email' => 'guru.direct@smpn2lemahabang.sch.id',
+            'password' => Hash::make('guruPass123'),
+            'role' => 'guru',
+            'nip' => '19880101 201501 1 001',
+            'default_subject' => 'Informatika',
+            'phone' => '08123450000',
+            'is_active' => true,
+        ]);
+
+        $admin = User::factory()->create([
+            'name' => 'Admin Jurnal',
+            'email' => 'admin.direct@smpn2lemahabang.sch.id',
+            'password' => Hash::make('adminPass123'),
+            'role' => 'admin',
+            'is_active' => true,
+        ]);
+
+        $postSigned = function (array $payload, ?string $forcedSig = null) use ($signatures) {
+            $rawBody = json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+            $ts = time();
+
+            return $this->call('POST', '/sso/verify-credentials', [], [], [], [
+                'CONTENT_TYPE' => 'application/json',
+                'HTTP_ACCEPT' => 'application/json',
+                'HTTP_X_SSO_TIMESTAMP' => (string) $ts,
+                'HTTP_X_SSO_SIGNATURE' => $forcedSig ?? $signatures->sign($rawBody, $ts, $this->secret),
+            ], $rawBody);
+        };
+
+        // 1. Signature palsu ditolak 401
+        $postSigned([
+            'client_id' => 'web_utama',
+            'login' => $guru->email,
+            'password' => 'guruPass123',
+            'client_ip' => '10.0.0.1',
+        ], 'invalid-sig')->assertStatus(401)->assertJson(['error' => 'invalid_signature']);
+
+        // 2. Login valid dengan Email (case-insensitive)
+        $postSigned([
+            'client_id' => 'web_utama',
+            'login' => strtoupper($guru->email),
+            'password' => 'guruPass123',
+            'client_ip' => '10.0.0.1',
+        ])->assertStatus(200)->assertJson([
+            'user' => [
+                'id' => $guru->id,
+                'email' => $guru->email,
+                'role' => 'guru',
+                'nip' => '19880101 201501 1 001',
+                'subject' => 'Informatika',
+            ],
+        ]);
+
+        // 3. Login valid dengan NIP tanpa spasi
+        $postSigned([
+            'client_id' => 'web_utama',
+            'login' => '198801012015011001',
+            'password' => 'guruPass123',
+            'client_ip' => '10.0.0.1',
+        ])->assertStatus(200)->assertJsonPath('user.id', $guru->id);
+
+        // 4. Akun Admin dengan password benar tetap ditolak 403 role_not_allowed
+        $postSigned([
+            'client_id' => 'web_utama',
+            'login' => $admin->email,
+            'password' => 'adminPass123',
+            'client_ip' => '10.0.0.2',
+        ])->assertStatus(403)->assertJson(['error' => 'role_not_allowed']);
+
+        // 5. Guru nonaktif ditolak 403 user_inactive
+        $guru->update(['is_active' => false]);
+        $postSigned([
+            'client_id' => 'web_utama',
+            'login' => $guru->email,
+            'password' => 'guruPass123',
+            'client_ip' => '10.0.0.3',
+        ])->assertStatus(403)->assertJson(['error' => 'user_inactive']);
+        $guru->update(['is_active' => true]);
+
+        // 6. Rate limiting setelah 5 kali password salah
+        for ($i = 0; $i < 5; $i++) {
+            $postSigned([
+                'client_id' => 'web_utama',
+                'login' => $guru->email,
+                'password' => 'wrong-password',
+                'client_ip' => '10.0.0.99',
+            ])->assertStatus(401)->assertJson(['error' => 'invalid_credentials']);
+        }
+
+        $postSigned([
+            'client_id' => 'web_utama',
+            'login' => $guru->email,
+            'password' => 'guruPass123',
+            'client_ip' => '10.0.0.99',
+        ])->assertStatus(429)->assertJson(['error' => 'rate_limited']);
+    }
+
+    public function test_handoff_allows_one_time_guru_login_and_protects_admin_and_exchange(): void
+    {
+        $this->configureSso();
+        $signatures = app(SsoSignatureService::class);
+
+        $guru = User::factory()->create([
+            'name' => 'Guru Handoff, S.Pd.',
+            'email' => 'guru.handoff@smpn2lemahabang.sch.id',
+            'role' => 'guru',
+            'is_active' => true,
+        ]);
+
+        $admin = User::factory()->create([
+            'name' => 'Admin Handoff',
+            'email' => 'admin.handoff@smpn2lemahabang.sch.id',
+            'role' => 'admin',
+            'is_active' => true,
+        ]);
+
+        $postHandoff = function (array $payload) use ($signatures) {
+            $rawBody = json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+            $ts = time();
+
+            return $this->call('POST', '/sso/handoff', [], [], [], [
+                'CONTENT_TYPE' => 'application/json',
+                'HTTP_ACCEPT' => 'application/json',
+                'HTTP_X_SSO_TIMESTAMP' => (string) $ts,
+                'HTTP_X_SSO_SIGNATURE' => $signatures->sign($rawBody, $ts, $this->secret),
+            ], $rawBody);
+        };
+
+        // 1. Admin ditolak menerbitkan handoff
+        $postHandoff([
+            'client_id' => 'web_utama',
+            'sso_user_id' => $admin->id,
+        ])->assertStatus(403)->assertJson(['error' => 'role_not_allowed']);
+
+        // 2. Guru berhasil menerbitkan handoff code
+        $handoffRes = $postHandoff([
+            'client_id' => 'web_utama',
+            'sso_user_id' => $guru->id,
+        ])->assertStatus(200);
+        $code = (string) $handoffRes->json('code');
+        $this->assertNotEmpty($code);
+
+        // 3. Handoff code tidak dapat dipakai di /sso/exchange
+        $exchangeBody = json_encode([
+            'client_id' => 'web_utama',
+            'code' => $code,
+            'redirect_uri' => 'http://127.0.0.1:8000/sso/callback',
+        ], JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+        $ts = time();
+        $this->call('POST', '/sso/exchange', [], [], [], [
+            'CONTENT_TYPE' => 'application/json',
+            'HTTP_ACCEPT' => 'application/json',
+            'HTTP_X_SSO_TIMESTAMP' => (string) $ts,
+            'HTTP_X_SSO_SIGNATURE' => $signatures->sign($exchangeBody, $ts, $this->secret),
+        ], $exchangeBody)->assertStatus(400)->assertJson(['error' => 'code_mismatch']);
+
+        // 4. Consume handoff berhasil login guru ke /jadwal-mengajar
+        $this->get('/sso/handoff-login?'.http_build_query([
+            'client_id' => 'web_utama',
+            'code' => $code,
+        ]))->assertRedirect(route('schedules.index'));
+        $this->assertAuthenticatedAs($guru);
+        $this->assertArrayHasKey('web_utama', session('sso_active_clients', []));
+
+        // 5. Replay code yang sama ditolak
+        auth()->logout();
+        $this->get('/sso/handoff-login?'.http_build_query([
+            'client_id' => 'web_utama',
+            'code' => $code,
+        ]))->assertRedirect(route('login'))->assertSessionHasErrors('login');
+        $this->assertGuest();
+
+        // 6. Jika Admin sedang login di IdP, consume handoff TIDAK menimpa sesi Admin
+        $secondCode = (string) $postHandoff([
+            'client_id' => 'web_utama',
+            'sso_user_id' => $guru->id,
+        ])->assertStatus(200)->json('code');
+
+        $this->actingAs($admin)
+            ->get('/sso/handoff-login?'.http_build_query([
+                'client_id' => 'web_utama',
+                'code' => $secondCode,
+            ]))
+            ->assertRedirect(route('admin.dashboard'))
+            ->assertSessionHas('warning');
+        $this->assertAuthenticatedAs($admin);
     }
 }

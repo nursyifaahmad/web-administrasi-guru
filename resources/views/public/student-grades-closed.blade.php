@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Akses Nilai Murid Ditutup — {{ $school->school_name ?? 'Sistem Administrasi Guru' }}</title>
+    <title>Akses Nilai Murid Ditutup — JurnalGuru | {{ $school->school_name ?? 'SMP Negeri 2 Lemahabang' }}</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,7 +46,7 @@
         </div>
 
         <div class="pt-2 border-t border-slate-100 text-[11px] text-slate-400">
-            {{ $school->school_name ?? 'Sistem Administrasi Akademik Guru' }}
+            JurnalGuru &bull; {{ $school->school_name ?? 'Sistem Administrasi Akademik Guru' }}
         </div>
     </div>
 </body>

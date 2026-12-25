@@ -6,7 +6,7 @@ services:
     container_name: administrasi-guru-app
     restart: unless-stopped
     ports:
-      - "${APP_PORT:-4010}:80"
+      - "127.0.0.1:${APP_PORT:-4010}:80"
     volumes:
       - ./.env:/var/www/html/.env
       - ./data/storage:/var/www/html/storage/app/public
