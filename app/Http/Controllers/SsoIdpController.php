@@ -2,7 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AcademicYear;
+use App\Models\ClassStudent;
 use App\Models\SsoAuthCode;
+use App\Models\Subject;
+use App\Models\TeachingClass;
 use App\Models\User;
 use App\Services\SsoSignatureService;
 use Illuminate\Http\JsonResponse;
@@ -381,6 +385,149 @@ class SsoIdpController extends Controller
             ->json([
                 'code' => $rawCode,
                 'expires_in' => $handoffTtl,
+            ], 200)
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    }
+
+    public function teacherRoster(Request $request): JsonResponse
+    {
+        if (! config('sso.enabled')) {
+            return response()->json(['error' => 'sso_disabled'], 404);
+        }
+
+        $rawBody = $request->getContent();
+        $payload = json_decode($rawBody, true);
+        if (! is_array($payload)) {
+            return response()->json(['error' => 'invalid_payload'], 400);
+        }
+
+        $clientId = trim((string) ($payload['client_id'] ?? ''));
+        $ssoUserId = isset($payload['sso_user_id']) && is_numeric($payload['sso_user_id'])
+            ? (int) $payload['sso_user_id']
+            : 0;
+
+        $client = $this->resolveClient($clientId);
+        if ($client === null) {
+            return response()->json(['error' => 'invalid_client'], 401);
+        }
+
+        $timestamp = $request->header('X-SSO-Timestamp');
+        $signature = $request->header('X-SSO-Signature');
+        $ttl = (int) config('sso.signature_ttl_seconds', 60);
+
+        if (! $this->signatures->verify($rawBody, $timestamp, $signature, (string) $client['secret'], $ttl)) {
+            return response()->json(['error' => 'invalid_signature'], 401);
+        }
+
+        if ($ssoUserId <= 0) {
+            return response()->json(['error' => 'invalid_request'], 400);
+        }
+
+        $user = User::query()->find($ssoUserId);
+        if (! $user || ! $user->is_active) {
+            return response()->json(['error' => 'user_inactive'], 403);
+        }
+
+        if (! $user->isGuru()) {
+            return response()->json(['error' => 'role_not_allowed'], 403);
+        }
+
+        $academicYear = AcademicYear::active();
+
+        $teachingClasses = TeachingClass::query()
+            ->with(['schoolClass', 'subject'])
+            ->where('teacher_id', $user->id)
+            ->where('academic_year_id', $academicYear->id)
+            ->where('is_archived', false)
+            ->orderBy('grade_level')
+            ->orderBy('class_name')
+            ->get();
+
+        $classrooms = [];
+        $subjectsMap = [];
+        $schoolClassIds = [];
+
+        foreach ($teachingClasses as $tc) {
+            $schoolClassId = (int) ($tc->school_class_id ?? 0);
+            $grade = trim((string) ($tc->schoolClass?->grade_level ?: $tc->grade_level ?: 'VII'));
+            $className = trim((string) ($tc->schoolClass?->name ?: $tc->class_name ?: ''));
+            $subject = $tc->subject;
+
+            if ($schoolClassId > 0 && $className !== '') {
+                $schoolClassIds[$schoolClassId] = $schoolClassId;
+                $classrooms[] = [
+                    'idp_school_class_id' => $schoolClassId,
+                    'grade' => $grade,
+                    'classroom' => $className,
+                    'idp_subject_id' => $subject ? (int) $subject->id : null,
+                    'subject_name' => $subject?->name,
+                ];
+            }
+
+            if ($subject) {
+                $subjectsMap[(int) $subject->id] = [
+                    'idp_subject_id' => (int) $subject->id,
+                    'code' => trim((string) $subject->code),
+                    'name' => trim((string) $subject->name),
+                ];
+            }
+        }
+
+        // Lengkapi juga dari pemetaan teacher_subjects guru apabila belum tercakup di teaching_classes
+        if (method_exists($user, 'subjects')) {
+            foreach ($user->subjects()->where('subjects.is_active', true)->orderBy('subjects.name')->get() as $subject) {
+                $subjectsMap[(int) $subject->id] = [
+                    'idp_subject_id' => (int) $subject->id,
+                    'code' => trim((string) $subject->code),
+                    'name' => trim((string) $subject->name),
+                ];
+            }
+        }
+
+        if ($subjectsMap === []) {
+            foreach (Subject::query()->where('is_active', true)->orderBy('name')->get() as $subject) {
+                $subjectsMap[(int) $subject->id] = [
+                    'idp_subject_id' => (int) $subject->id,
+                    'code' => trim((string) $subject->code),
+                    'name' => trim((string) $subject->name),
+                ];
+            }
+        }
+
+        $students = [];
+        if ($schoolClassIds !== []) {
+            $studentRows = ClassStudent::query()
+                ->with('schoolClass')
+                ->whereIn('school_class_id', array_values($schoolClassIds))
+                ->where('is_active', true)
+                ->orderBy('school_class_id')
+                ->orderBy('order_number')
+                ->orderBy('full_name')
+                ->get();
+
+            foreach ($studentRows as $student) {
+                $students[] = [
+                    'idp_student_id' => (int) $student->id,
+                    'idp_school_class_id' => (int) $student->school_class_id,
+                    'nis_nisn' => $student->nis_nisn !== null ? trim((string) $student->nis_nisn) : null,
+                    'full_name' => trim((string) $student->full_name),
+                    'grade' => trim((string) ($student->schoolClass?->grade_level ?: 'VII')),
+                    'classroom' => trim((string) ($student->schoolClass?->name ?: '')),
+                    'order_number' => (int) ($student->order_number ?? 1),
+                    'gender' => trim((string) ($student->gender ?: 'L')),
+                ];
+            }
+        }
+
+        return response()
+            ->json([
+                'academic_year' => [
+                    'id' => (int) $academicYear->id,
+                    'label' => $academicYear->full_label,
+                ],
+                'subjects' => array_values($subjectsMap),
+                'classrooms' => $classrooms,
+                'students' => $students,
             ], 200)
             ->header('Cache-Control', 'no-store, no-cache, must-revalidate, private');
     }

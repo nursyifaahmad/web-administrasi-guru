@@ -586,4 +586,179 @@ class SsoIdpTest extends TestCase
             ->assertSessionHas('warning');
         $this->assertAuthenticatedAs($admin);
     }
+
+    public function test_teacher_roster_returns_active_classes_subjects_and_students_for_guru_only(): void
+    {
+        $this->configureSso();
+        $signatures = app(SsoSignatureService::class);
+
+        $admin = User::factory()->create([
+            'name' => 'Admin Jurnal',
+            'email' => 'admin.roster@smpn2lemahabang.sch.id',
+            'role' => 'admin',
+            'is_active' => true,
+        ]);
+
+        $guruA = User::factory()->create([
+            'name' => 'Guru Informatika',
+            'email' => 'guru.a.roster@smpn2lemahabang.sch.id',
+            'role' => 'guru',
+            'is_active' => true,
+        ]);
+
+        $guruB = User::factory()->create([
+            'name' => 'Guru IPS',
+            'email' => 'guru.b.roster@smpn2lemahabang.sch.id',
+            'role' => 'guru',
+            'is_active' => true,
+        ]);
+
+        $activeYear = \App\Models\AcademicYear::create([
+            'year_name' => '2026/2027',
+            'semester' => 'Ganjil',
+            'is_active' => true,
+        ]);
+
+        $oldYear = \App\Models\AcademicYear::create([
+            'year_name' => '2025/2026',
+            'semester' => 'Genap',
+            'is_active' => false,
+        ]);
+
+        $inf = \App\Models\Subject::create([
+            'code' => 'INF',
+            'name' => 'Informatika',
+            'default_kktp' => 75,
+            'is_active' => true,
+        ]);
+
+        $ips = \App\Models\Subject::create([
+            'code' => 'IPS',
+            'name' => 'Ilmu Pengetahuan Sosial',
+            'default_kktp' => 75,
+            'is_active' => true,
+        ]);
+
+        $class7A = \App\Models\SchoolClass::create([
+            'academic_year_id' => $activeYear->id,
+            'grade_level' => 'VII',
+            'name' => 'VII-A',
+            'homeroom_teacher_name' => 'Wali 7A',
+        ]);
+
+        $class8B = \App\Models\SchoolClass::create([
+            'academic_year_id' => $activeYear->id,
+            'grade_level' => 'VIII',
+            'name' => 'VIII-B',
+            'homeroom_teacher_name' => 'Wali 8B',
+        ]);
+
+        $classOld = \App\Models\SchoolClass::create([
+            'academic_year_id' => $oldYear->id,
+            'grade_level' => 'IX',
+            'name' => 'IX-A',
+            'homeroom_teacher_name' => 'Wali 9A',
+        ]);
+
+        // Kelas aktif milik Guru A
+        $tc7A = \App\Models\TeachingClass::create([
+            'teacher_id' => $guruA->id,
+            'academic_year_id' => $activeYear->id,
+            'school_class_id' => $class7A->id,
+            'subject_id' => $inf->id,
+            'grade_level' => 'VII',
+            'class_name' => 'VII-A',
+            'homeroom_teacher_name' => 'Wali 7A',
+            'is_archived' => false,
+        ]);
+
+        // Kelas arsip milik Guru A (tidak boleh ikut)
+        \App\Models\TeachingClass::create([
+            'teacher_id' => $guruA->id,
+            'academic_year_id' => $oldYear->id,
+            'school_class_id' => $classOld->id,
+            'subject_id' => $inf->id,
+            'grade_level' => 'IX',
+            'class_name' => 'IX-A',
+            'homeroom_teacher_name' => 'Wali 9A',
+            'is_archived' => false,
+        ]);
+
+        // Kelas aktif milik Guru B (tidak boleh ikut pada roster Guru A)
+        $tc8B = \App\Models\TeachingClass::create([
+            'teacher_id' => $guruB->id,
+            'academic_year_id' => $activeYear->id,
+            'school_class_id' => $class8B->id,
+            'subject_id' => $ips->id,
+            'grade_level' => 'VIII',
+            'class_name' => 'VIII-B',
+            'homeroom_teacher_name' => 'Wali 8B',
+            'is_archived' => false,
+        ]);
+
+        $studentActive = \App\Models\ClassStudent::create([
+            'school_class_id' => $class7A->id,
+            'teaching_class_id' => $tc7A->id,
+            'order_number' => 1,
+            'nis_nisn' => '262707001 / 0091112223',
+            'full_name' => 'Rizky Pratama',
+            'gender' => 'L',
+            'is_active' => true,
+        ]);
+
+        \App\Models\ClassStudent::create([
+            'school_class_id' => $class7A->id,
+            'teaching_class_id' => $tc7A->id,
+            'order_number' => 2,
+            'nis_nisn' => '0091112224',
+            'full_name' => 'Siswa Keluar',
+            'gender' => 'P',
+            'is_active' => false,
+        ]);
+
+        \App\Models\ClassStudent::create([
+            'school_class_id' => $class8B->id,
+            'teaching_class_id' => $tc8B->id,
+            'order_number' => 1,
+            'nis_nisn' => '0089998887',
+            'full_name' => 'Murid Guru Lain',
+            'gender' => 'P',
+            'is_active' => true,
+        ]);
+
+        $postRoster = function (array $payload, ?string $customSig = null) use ($signatures) {
+            $rawBody = json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+            $ts = time();
+
+            return $this->call('POST', '/sso/teacher-roster', [], [], [], [
+                'CONTENT_TYPE' => 'application/json',
+                'HTTP_ACCEPT' => 'application/json',
+                'HTTP_X_SSO_TIMESTAMP' => (string) $ts,
+                'HTTP_X_SSO_SIGNATURE' => $customSig ?? $signatures->sign($rawBody, $ts, $this->secret),
+            ], $rawBody);
+        };
+
+        // 1. Signature tidak valid ditolak 401
+        $postRoster(['client_id' => 'web_utama', 'sso_user_id' => $guruA->id], 'invalid-sig')
+            ->assertStatus(401)
+            ->assertJson(['error' => 'invalid_signature']);
+
+        // 2. Akun Admin ditolak 403
+        $postRoster(['client_id' => 'web_utama', 'sso_user_id' => $admin->id])
+            ->assertStatus(403)
+            ->assertJson(['error' => 'role_not_allowed']);
+
+        // 3. Guru A hanya menerima kelas ajar aktifnya (VII-A), mapel INF, & siswa aktif VII-A saja
+        $res = $postRoster(['client_id' => 'web_utama', 'sso_user_id' => $guruA->id])
+            ->assertStatus(200)
+            ->assertJsonPath('academic_year.id', $activeYear->id)
+            ->assertJsonCount(1, 'subjects')
+            ->assertJsonPath('subjects.0.code', 'INF')
+            ->assertJsonCount(1, 'classrooms')
+            ->assertJsonPath('classrooms.0.classroom', 'VII-A')
+            ->assertJsonCount(1, 'students')
+            ->assertJsonPath('students.0.idp_student_id', $studentActive->id)
+            ->assertJsonPath('students.0.full_name', 'Rizky Pratama')
+            ->assertJsonPath('students.0.nis_nisn', '262707001 / 0091112223');
+    }
 }

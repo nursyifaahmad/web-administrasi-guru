@@ -56,6 +56,9 @@ Route::prefix('sso')->name('sso.idp.')->group(function () {
     Route::post('/handoff', [SsoIdpController::class, 'issueHandoff'])
         ->middleware('throttle:60,1')
         ->name('handoff');
+    Route::post('/teacher-roster', [SsoIdpController::class, 'teacherRoster'])
+        ->middleware('throttle:60,1')
+        ->name('teacher-roster');
     Route::get('/handoff-login', [SsoIdpController::class, 'consumeHandoff'])
         ->middleware('throttle:30,1')
         ->name('handoff-login');

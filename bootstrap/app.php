@@ -25,6 +25,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'sso/exchange',
             'sso/verify-credentials',
             'sso/handoff',
+            'sso/teacher-roster',
         ]);
         $middleware->alias([
             'admin' => EnsureUserIsAdmin::class,
