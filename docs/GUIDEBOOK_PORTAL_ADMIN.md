@@ -324,9 +324,10 @@ Apabila akun Admin / Wakasek juga mengampu mata pelajaran di kelas tertentu, sis
 
 ### 3. Catatan Integrasi Single Sign-On (SSO) dengan Website Utama Sekolah
 
-- Apabila integrasi **SSO** antara JurnalGuru dan Website Utama SMP Negeri 2 Lemahabang diaktifkan, **Data Master Guru** pada aplikasi ini menjadi **sumber akun utama** untuk login guru ke Portal Guru Website Utama Sekolah (email, nama, NIP, mapel, dan status aktif disinkronkan otomatis).
+- Apabila integrasi **SSO** antara JurnalGuru dan Website Utama SMP Negeri 2 Lemahabang diaktifkan, **Data Master Guru** pada aplikasi ini menjadi **satu-satunya sumber akun resmi (*Single Source of Truth*)** untuk login guru ke Portal Guru Website Utama Sekolah (email, nama, NIP, mapel, dan status aktif disinkronkan otomatis).
+- **Pengelolaan Akun Guru Terpusat di JurnalGuru:** Admin Website Utama **tidak dapat membuat akun berperan Guru**, tidak dapat mereset kata sandi akun Guru yang tertaut SSO, dan **tidak dapat menghapus akun tertaut SSO** dari Website Utama. Seluruh pembuatan akun guru baru, reset kata sandi, penonaktifan (`Off`), hingga penghapusan akun Guru dilakukan terpusat melalui menu **`Master Guru`** pada aplikasi JurnalGuru ini.
 - Jika Anda menonaktifkan akun seorang guru (`Off` di menu `Master Guru`), guru tersebut otomatis tidak bisa masuk baik ke JurnalGuru maupun lewat SSO ke Website Utama.
-- **Pemisahan Akun Admin:** Demi keamanan sistem, akses **SSO khusus diperuntukkan bagi akun Guru**. Akun Admin Website Utama tetap masuk melalui jalur login lokal tersendiri pada panel website utama.
+- **Pemisahan Akun Admin:** Demi keamanan sistem, akses **SSO khusus diperuntukkan bagi akun Guru**. Akun Admin Website Utama bersifat lokal tersendiri pada panel Website Utama (dibatasi maksimal **3 akun Admin Utama Website**) dan login melalui jalur terpisah.
 
 > **🖼️ [Tempat Screenshot Opsional — Halaman Backup & Restore DB]**  
 > *Saran gambar: Tombol Buat Backup Baru Sekarang, daftar file .SQL.GZ dengan badge Otomatis (Pra-Restore), dan modal konfirmasi sandi Admin.*

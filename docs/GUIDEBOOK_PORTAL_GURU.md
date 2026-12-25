@@ -458,12 +458,17 @@ Lalu pilih salah satu dari **3 tombol hasil**:
 
 > *Catatan: Menu ini otomatis muncul khusus untuk akun **Guru** apabila fitur Single Sign-On (SSO) diaktifkan oleh sekolah.*
 
-Bapak/Ibu Guru cukup menggunakan **1 akun yang sama** (akun JurnalGuru ini) untuk masuk ke **Portal Guru di Website Utama SMP Negeri 2 Lemahabang** (untuk mengelola materi ajar/bank soal di website sekolah) tanpa harus menghafal kata sandi terpisah:
+Bapak/Ibu Guru cukup menggunakan **1 akun yang sama** (akun JurnalGuru ini) untuk masuk ke **Portal Guru di Website Utama SMP Negeri 2 Lemahabang** (untuk mengelola materi ajar/modul PDF dan CBT di website sekolah) tanpa harus menghafal kata sandi terpisah. Tersedia **2 cara masuk yang saling terhubung**:
 
-1. Klik **Menu Akun** di pojok kanan atas layar.
-2. Klik tautan biru **`Portal Guru Web Sekolah (SSO)`**.
-3. Bapak/Ibu langsung diarahkan dan otomatis masuk ke Portal Guru Website Utama Sekolah tanpa perlu mengetik email/sandi lagi.
-4. Saat selesai menggunakan kedua aplikasi, cukup klik **`Keluar (Logout)`** — sistem otomatis mengamankan keluar secara terpadu (**Single Logout**).
+- **Cara A — Masuk 1 Klik dari Dalam JurnalGuru:**
+  1. Klik **Menu Akun** di pojok kanan atas layar.
+  2. Klik tautan biru **`Portal Guru Web Sekolah (SSO)`**.
+  3. Bapak/Ibu langsung diarahkan dan otomatis masuk ke Portal Guru Website Utama Sekolah tanpa perlu mengetik email/sandi lagi.
+- **Cara B — Masuk Langsung dari Website Utama Sekolah:**
+  1. Buka Website Utama Sekolah → klik **`Portal Guru`** → pilih **`Login Portal Web Utama`**.
+  2. Ketik **Email atau NIP** beserta **kata sandi akun JurnalGuru** langsung pada halaman login Website Utama (`/guru/login`) → klik **`Masuk`**.
+  3. Setelah berada di Portal Guru Website Utama, Bapak/Ibu juga dapat berpindah ke JurnalGuru tanpa login ulang melalui menu sidebar **`Web Administrasi Guru`**.
+- **Keluar Terpadu (*Single Logout*):** Saat selesai menggunakan kedua aplikasi, cukup klik **`Keluar (Logout)`** — sistem otomatis mengamankan keluar secara terpadu. Jika ingin mengganti kata sandi, cukup ubah satu kali di menu **`Profil & TTD Digital`** JurnalGuru.
 
 ---
 
