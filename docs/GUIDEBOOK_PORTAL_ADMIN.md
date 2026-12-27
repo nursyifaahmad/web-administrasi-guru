@@ -1,7 +1,7 @@
 # BUKU PANDUAN ADMINISTRATOR & WAKASEK — PORTAL ADMIN
 ## JurnalGuru — Sistem Administrasi Guru Terpadu SMP Negeri 2 Lemahabang
 
-> **Edisi & Versi:** `v1.3.0`  
+> **Edisi & Versi:** `v1.4.0`  
 > **Sasaran Pembaca:** Administrator Sistem, Operator Sekolah, dan Wakasek Kurikulum *(termasuk Admin yang merangkap mengajar)*  
 > **Alamat Aplikasi:** `[URL Aplikasi]`  
 > **Kontak Pengelola Sistem:** `[Kontak Admin]`  
@@ -99,6 +99,7 @@ Langkah paling awal agar seluruh dokumen cetak PDF & Excel seluruh guru memiliki
 
 Pada kolom kanan (**Tambah Periode Tahun Ajaran & Semester**):
 1. Isi **`Tahun Ajaran *`** (misal `2026/2027`), pilih **`Semester *`** (`Ganjil` / `Genap`), serta **`Tanggal Mulai`** dan **`Tanggal Selesai`** (opsional), lalu simpan untuk menambahkan periode baru.
+   - **💡 Pewarisan Rombel Otomatis:** Saat membuat **Semester `Genap`** pada Tahun Ajaran yang sama, seluruh **rombel & peserta didik** dari Semester **`Ganjil`** otomatis disalin (arsip `Ganjil` tetap aman & beku). Jika ada rombel `Genap` yang terlanjur kosong (`0 Murid`), gunakan tombol 1-klik **`Salin Rombel & Murid dari Ganjil`** di menu **Master Rombel** atau perintah `php artisan rombel:sync-semester`. Saat membuat **Semester `Ganjil` baru** (periode tahun ajaran baru), rombel dimulai kosong.
 2. Pada daftar periode di bawahnya:
    - Klik **`Aktifkan`** untuk menjadikan periode tersebut sebagai semester aktif seluruh sekolah.
    - Klik **`Hapus`** jika ada periode salah input yang ingin dihapus.
@@ -391,4 +392,4 @@ Apabila akun Admin / Wakasek juga mengampu mata pelajaran di kelas tertentu, sis
 ---
 
 **Kontak Pengelola Sistem:** `[Kontak Admin]`  
-**© 2026 JurnalGuru — Sistem Administrasi Guru Terpadu • SMP Negeri 2 Lemahabang (`v1.3.0`)**
+**© 2026 JurnalGuru — Sistem Administrasi Guru Terpadu • SMP Negeri 2 Lemahabang (`v1.4.0`)**

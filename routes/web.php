@@ -97,6 +97,7 @@ Route::middleware(['auth', 'workspace'])->group(function () {
         // Master Rombongan Belajar (Rombel) & Peserta Didik
         Route::get('/rombel', [SchoolClassController::class, 'index'])->name('classes.index');
         Route::post('/rombel', [SchoolClassController::class, 'store'])->name('classes.store');
+        Route::post('/rombel/salin-dari-ganjil', [SchoolClassController::class, 'syncFromOddSemester'])->name('classes.sync-odd');
         Route::get('/rombel/{schoolClass}', [SchoolClassController::class, 'show'])->name('classes.show');
         Route::put('/rombel/{schoolClass}', [SchoolClassController::class, 'update'])->name('classes.update');
         Route::delete('/rombel/{schoolClass}', [SchoolClassController::class, 'destroy'])->name('classes.destroy');

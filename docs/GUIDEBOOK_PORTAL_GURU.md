@@ -1,7 +1,7 @@
 # BUKU PANDUAN PENGGUNA — PORTAL GURU
 ## JurnalGuru — Sistem Administrasi Guru Terpadu SMP Negeri 2 Lemahabang
 
-> **Edisi & Versi:** `v1.3.0`  
+> **Edisi & Versi:** `v1.4.0`  
 > **Sasaran Pembaca:** Bapak/Ibu Guru Mata Pelajaran (Pengguna HP maupun Laptop/Komputer)  
 > **Alamat Aplikasi:** `[URL Aplikasi]`  
 > **Bantuan Teknis:** `[Kontak Admin]`  

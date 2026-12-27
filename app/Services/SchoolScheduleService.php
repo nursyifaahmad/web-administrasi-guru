@@ -682,6 +682,9 @@ CSV;
                         'homeroom_teacher_name' => '-',
                     ]
                 );
+                if ($sc->wasRecentlyCreated) {
+                    app(SemesterRombelCarryoverService::class)->copyStudentsIfEmptyForClass($sc);
+                }
                 $schoolClassesMap[$cName] = $sc;
                 $schoolClassesMap[$formattedName] = $sc;
             }
@@ -1302,6 +1305,7 @@ CSV;
                         'name' => $formattedName,
                         'homeroom_teacher_name' => $wkUser->name,
                     ]);
+                    app(SemesterRombelCarryoverService::class)->copyStudentsIfEmptyForClass($sc);
                 }
 
                 $sc->applyHomeroomTeacher($wkUser);
@@ -2791,6 +2795,9 @@ CSV;
                             'homeroom_teacher_nip' => $alloc['homeroom_teacher_nip'] !== '-' ? $alloc['homeroom_teacher_nip'] : null,
                         ]
                     );
+                    if ($schoolClass->wasRecentlyCreated) {
+                        app(SemesterRombelCarryoverService::class)->copyStudentsIfEmptyForClass($schoolClass);
+                    }
                 }
 
                 $cls = TeachingClass::query()->create([
@@ -3714,6 +3721,9 @@ CSV;
                             'homeroom_teacher_name' => '-',
                         ]
                     );
+                    if ($sc->wasRecentlyCreated) {
+                        app(SemesterRombelCarryoverService::class)->copyStudentsIfEmptyForClass($sc);
+                    }
                 }
 
                 $schoolClassesMap[$cCode] = $sc;

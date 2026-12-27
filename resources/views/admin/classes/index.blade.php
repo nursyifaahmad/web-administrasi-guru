@@ -27,6 +27,38 @@
         </button>
     </div>
 
+    {{-- Banner Pemulihan / Salin Rombel & Murid dari Semester Ganjil TA yang sama --}}
+    @if(!empty($carryoverStatus['available']) && !empty($carryoverStatus['source_year']))
+        <div class="rounded-2xl bg-amber-50 border border-amber-300 p-4 text-xs text-amber-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+            <div class="flex items-start gap-3">
+                <div class="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0 mt-0.5 font-extrabold">!</div>
+                <div class="space-y-0.5">
+                    <div class="font-extrabold text-sm text-amber-950">Salin Data Rombel &amp; Murid dari Semester Ganjil</div>
+                    <p class="text-amber-900/90 leading-relaxed">
+                        Pada <strong>{{ $selectedAcademicYear->full_label }}</strong> terdapat
+                        @if($carryoverStatus['missing_class_count'] > 0)
+                            <strong>{{ $carryoverStatus['missing_class_count'] }} rombel belum ada</strong>
+                        @endif
+                        @if($carryoverStatus['missing_class_count'] > 0 && $carryoverStatus['empty_class_count'] > 0)
+                            dan
+                        @endif
+                        @if($carryoverStatus['empty_class_count'] > 0)
+                            <strong>{{ $carryoverStatus['empty_class_count'] }} rombel masih 0 Murid</strong>
+                        @endif
+                        , sementara <strong>{{ $carryoverStatus['source_year']->full_label }}</strong> memiliki <strong>{{ $carryoverStatus['copyable_student_count'] }} peserta didik</strong> siap disalin (arsip Ganjil tetap aman &amp; rombel yang sudah terisi tidak ditimpa).
+                    </p>
+                </div>
+            </div>
+            <form method="POST" action="{{ route('admin.classes.sync-odd') }}" class="shrink-0"
+                  onsubmit="return confirm('Salin rombel & {{ $carryoverStatus['copyable_student_count'] }} peserta didik dari {{ $carryoverStatus['source_year']->full_label }} ke {{ $selectedAcademicYear->full_label }}?\n\nArsip Semester Ganjil tetap aman dan rombel Genap yang sudah memiliki murid tidak akan ditimpa.')">
+                @csrf
+                <button type="submit" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold shadow-2xs transition cursor-pointer whitespace-nowrap">
+                    Salin Rombel &amp; Murid dari Ganjil
+                </button>
+            </form>
+        </div>
+    @endif
+
     {{-- Banner Informasi Hak Akses & Sinkronisasi --}}
     <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 text-xs text-indigo-950 flex items-start gap-3 shadow-2xs">
         <div class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5 font-bold">i</div>

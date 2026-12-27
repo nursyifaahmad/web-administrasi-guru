@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Services\ExcelExportImportService;
 use App\Services\GradeCalculationService;
 use App\Services\SchoolScheduleService;
+use App\Services\SemesterRombelCarryoverService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -20,7 +21,7 @@ use Illuminate\View\View;
 
 class SchoolClassController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request, SemesterRombelCarryoverService $carryoverService): View
     {
         $academicYear = $this->resolveAcademicYear($request);
         $school = SchoolSetting::current();
@@ -56,11 +57,33 @@ class SchoolClassController extends Controller
             'classes' => $classes,
             'gradeLevels' => $school->gradeLevels(),
             'masterTeachers' => $masterTeachers,
+            'carryoverStatus' => $carryoverService->inspectStatus($academicYear),
             'filters' => [
                 'q' => $search,
                 'grade_level' => $gradeFilter,
             ],
         ]);
+    }
+
+    public function syncFromOddSemester(Request $request, SemesterRombelCarryoverService $carryoverService): RedirectResponse
+    {
+        $academicYear = $this->resolveAcademicYear($request);
+        $result = $carryoverService->carryOver($academicYear, false, true);
+
+        if (! $result['source_year']) {
+            return back()->withErrors([
+                'carryover' => 'Fitur ini hanya berlaku untuk Semester Genap yang memiliki Semester Ganjil pada Tahun Ajaran yang sama.',
+            ]);
+        }
+
+        if ($result['created_classes'] === 0 && $result['copied_students'] === 0) {
+            return back()->with('status', "Seluruh rombel pada {$academicYear->full_label} sudah terisi. Tidak ada data baru yang perlu disalin dari {$result['source_year']}.");
+        }
+
+        return back()->with(
+            'success',
+            "Berhasil menyalin {$result['created_classes']} rombel baru dan {$result['copied_students']} peserta didik dari {$result['source_year']} ke {$academicYear->full_label}. (Rombel yang sudah terisi tetap aman & tidak ditimpa.)"
+        );
     }
 
     public function store(Request $request): RedirectResponse

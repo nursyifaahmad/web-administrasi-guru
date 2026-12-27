@@ -240,7 +240,9 @@
     <div class="xl:col-span-5 space-y-5">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-6 text-xs">
             <h2 class="text-sm font-bold text-slate-900 mb-1">Tambah Periode Tahun Ajaran & Semester</h2>
-            <p class="text-slate-500 mb-4">Setiap pergantian semester, arsip semester sebelumnya tetap tersimpan aman.</p>
+            <p class="text-slate-500 mb-4 leading-relaxed">
+                Membuat Semester <strong>Genap</strong> pada Tahun Ajaran yang sama otomatis menyalin rombel &amp; seluruh murid dari Semester <strong>Ganjil</strong> (arsip Ganjil tetap aman). Membuat Semester <strong>Ganjil baru</strong> akan dimulai kosong sebagai periode baru.
+            </p>
 
             <form method="POST" action="{{ route('admin.settings.years.store') }}" class="space-y-3">
                 @csrf

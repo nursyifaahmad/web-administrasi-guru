@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\AcademicYear;
 use App\Models\SchoolSetting;
+use App\Services\SemesterRombelCarryoverService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -101,7 +102,7 @@ class SchoolAndYearController extends Controller
         return back()->with('success', 'Profil Sekolah, Kop Surat Resmi, & Data Kepala Sekolah berhasil disimpan.');
     }
 
-    public function storeAcademicYear(Request $request): RedirectResponse
+    public function storeAcademicYear(Request $request, SemesterRombelCarryoverService $carryoverService): RedirectResponse
     {
         $validated = $request->validate([
             'year_name' => ['required', 'string', 'max:30'],
@@ -120,7 +121,9 @@ class SchoolAndYearController extends Controller
             return back()->withErrors(['year_name' => 'Tahun Ajaran dan Semester tersebut sudah terdaftar.']);
         }
 
-        DB::transaction(function () use ($validated, $request) {
+        $carryoverSummary = null;
+
+        DB::transaction(function () use ($validated, $request, $carryoverService, &$carryoverSummary) {
             $setActive = $request->boolean('set_active');
             if ($setActive) {
                 AcademicYear::query()->update(['is_active' => false]);
@@ -134,12 +137,23 @@ class SchoolAndYearController extends Controller
                 'is_active' => $setActive,
             ]);
 
+            if ($created->semester === 'Genap') {
+                $carryoverSummary = $carryoverService->carryOver($created, false, true);
+            }
+
             if ($setActive) {
                 $request->session()->put('selected_academic_year_id', $created->id);
             }
         });
 
-        return back()->with('success', 'Tahun Ajaran & Semester baru berhasil ditambahkan.');
+        $message = 'Tahun Ajaran & Semester baru berhasil ditambahkan.';
+        if ($carryoverSummary && ($carryoverSummary['created_classes'] > 0 || $carryoverSummary['copied_students'] > 0)) {
+            $message .= " {$carryoverSummary['created_classes']} rombel & {$carryoverSummary['copied_students']} peserta didik otomatis disalin dari {$carryoverSummary['source_year']}.";
+        } elseif ($validated['semester'] === 'Ganjil') {
+            $message .= ' Periode Semester Ganjil baru dimulai kosong (tanpa menyalin rombel periode sebelumnya).';
+        }
+
+        return back()->with('success', $message);
     }
 
     public function activateAcademicYear(Request $request, AcademicYear $academicYear): RedirectResponse

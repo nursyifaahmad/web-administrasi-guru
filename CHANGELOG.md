@@ -12,6 +12,18 @@ Proyek ini mengikuti aturan **[Semantic Versioning (SemVer)](https://semver.org/
 
 ---
 
+## [v1.4.0] — 2026-12-27
+
+Penambahan fitur minor baru (*backward-compatible*): **Pewarisan Otomatis Rombel & Peserta Didik (`Ganjil` → `Genap`) dalam Satu Periode Tahun Ajaran**.
+
+### Fitur Baru
+- **Service Pewarisan Semester (`SemesterRombelCarryoverService`)**: Saat membuat **Semester Genap** pada Tahun Ajaran (`year_name`) yang sama, seluruh rombel (`school_classes`: tingkat, nama rombel, wali kelas, NIP, TTD) beserta seluruh peserta didik (`class_students`: `order_number`, `nisn`, `nis`, `nis_nisn`, `full_name`, `gender`, `is_active`) otomatis disalin dari Semester Ganjil. Arsip Semester Ganjil tetap beku & aman bila ada perubahan murid di Genap.
+- **Periode Baru Dimulai Bersih**: Membuat **Semester Ganjil baru** (mis. `2027/2028`) tidak menyalin rombel/murid periode sebelumnya sehingga dimulai kosong.
+- **Pemulihan 1-Klik & Integrasi Jadwal**: Menambahkan banner & tombol **`Salin Rombel & Murid dari Ganjil`** (`POST /admin/rombel/salin-dari-ganjil`) di halaman **Master Rombel Admin** bila ditemukan rombel hilang atau `0 Murid` pada Semester Genap (idempoten, tidak menimpa rombel yang sudah terisi), integrasi otomatis di `SchoolScheduleService` saat rombel baru dibuat di Genap, serta command Artisan idempoten **`php artisan rombel:sync-semester`** (`--year`, `--dry-run`).
+- **Sinkronisasi Versi & Pengujian**: Memperbarui cache Service Worker (`jurnalguru-static-v1.4.0`), Guide Book `docs/` ke `v1.4.0`, dan menambahkan `tests/Feature/SemesterRombelCarryoverTest.php`.
+
+---
+
 ## [v1.3.0] — 2026-12-27
 
 Penambahan fitur minor baru (*backward-compatible*): **Kolom Terpisah `NISN` & `NIS` Peserta Didik + Sinkronisasi Excel Multi-Sheet**.
