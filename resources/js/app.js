@@ -109,5 +109,148 @@ window.createSpreadsheetZoom = function (storageKey = 'ag_spreadsheet_zoom') {
     };
 };
 
+window.initJurnalGuruPwa = function () {
+    const pathname = window.location.pathname || '/';
+    const isStudentPortal = pathname === '/nilai-murid' || pathname.startsWith('/nilai-murid/');
+    const pwaMeta = document.querySelector('meta[name="jurnalguru-pwa"][content="1"]');
+
+    const state = {
+        deferredPrompt: null,
+        isStandalone: false,
+        isIos: false,
+        canPrompt: false,
+    };
+
+    const detectStandalone = () => {
+        try {
+            return (
+                window.matchMedia('(display-mode: standalone)').matches ||
+                window.navigator.standalone === true
+            );
+        } catch (_) {
+            return false;
+        }
+    };
+
+    const detectIos = () => {
+        const ua = window.navigator.userAgent || '';
+        return (
+            /iPad|iPhone|iPod/.test(ua) ||
+            (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1)
+        );
+    };
+
+    const emitState = () => {
+        state.isStandalone = detectStandalone();
+        state.isIos = detectIos();
+        state.canPrompt = Boolean(state.deferredPrompt);
+        window.__jgPwaState = {
+            isStandalone: state.isStandalone,
+            isIos: state.isIos,
+            canPrompt: state.canPrompt,
+        };
+        window.dispatchEvent(new CustomEvent('pwa-state-change', { detail: window.__jgPwaState }));
+    };
+
+    window.triggerJurnalGuruInstall = async function () {
+        if (state.isStandalone) {
+            return;
+        }
+
+        if (state.deferredPrompt) {
+            const promptEvent = state.deferredPrompt;
+            state.deferredPrompt = null;
+            emitState();
+            try {
+                promptEvent.prompt();
+                await promptEvent.userChoice;
+            } catch (_) {}
+            emitState();
+            return;
+        }
+
+        window.dispatchEvent(
+            new CustomEvent('open-pwa-install-guide', {
+                detail: { isIos: state.isIos },
+            })
+        );
+    };
+
+    window.createPwaInstallWidget = function () {
+        const initial = window.__jgPwaState || {
+            isStandalone: detectStandalone(),
+            isIos: detectIos(),
+            canPrompt: false,
+        };
+        return {
+            isStandalone: initial.isStandalone,
+            isIos: initial.isIos,
+            canPrompt: initial.canPrompt,
+            init() {
+                const sync = (e) => {
+                    const detail = e && e.detail ? e.detail : window.__jgPwaState;
+                    if (!detail) return;
+                    this.isStandalone = Boolean(detail.isStandalone);
+                    this.isIos = Boolean(detail.isIos);
+                    this.canPrompt = Boolean(detail.canPrompt);
+                };
+                window.addEventListener('pwa-state-change', sync);
+                sync();
+            },
+            install() {
+                if (typeof window.triggerJurnalGuruInstall === 'function') {
+                    window.triggerJurnalGuruInstall();
+                }
+            },
+        };
+    };
+
+    // Jangan pernah mendaftarkan Service Worker atau prompt PWA di Portal Nilai Murid
+    if (isStudentPortal || !pwaMeta) {
+        return;
+    }
+
+    emitState();
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        state.deferredPrompt = e;
+        emitState();
+    });
+
+    window.addEventListener('appinstalled', () => {
+        state.deferredPrompt = null;
+        state.isStandalone = true;
+        window.__jgPwaState = {
+            isStandalone: true,
+            isIos: state.isIos,
+            canPrompt: false,
+        };
+        window.dispatchEvent(new CustomEvent('pwa-state-change', { detail: window.__jgPwaState }));
+    });
+
+    try {
+        const displayMedia = window.matchMedia('(display-mode: standalone)');
+        if (typeof displayMedia.addEventListener === 'function') {
+            displayMedia.addEventListener('change', emitState);
+        }
+    } catch (_) {}
+
+    const isSecure =
+        window.isSecureContext ||
+        window.location.hostname === 'localhost' ||
+        window.location.hostname === '127.0.0.1';
+
+    if ('serviceWorker' in navigator && isSecure) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker
+                .register('/sw.js', { scope: '/' })
+                .catch(() => {});
+        });
+    }
+};
+
+window.initJurnalGuruPwa();
+
 window.Alpine = Alpine;
 Alpine.start();

@@ -3,13 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="jurnalguru-pwa" content="1">
+    <meta name="theme-color" content="#064e3b">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="JurnalGuru">
     <title>Masuk — JurnalGuru</title>
-    <!-- Favicon / Logo Tab Browser -->
-    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=2">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}?v=2">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=2">
-    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=2">
+    <!-- Manifest PWA & Favicon / Logo Tab Browser -->
+    <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=3">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=3">
+    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -47,7 +54,7 @@
                 </div>
                 <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
                     <span>&copy; {{ date('Y') }} JurnalGuru &mdash; {{ $school->school_name }}</span>
-                    <span class="px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-emerald-300 font-bold font-mono text-[10px]">v{{ config('app.version', '1.1.1') }}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-emerald-300 font-bold font-mono text-[10px]">v{{ config('app.version', '1.2.0') }}</span>
                 </div>
             </div>
         </div>
@@ -116,7 +123,23 @@
                     Masuk Sekarang
                 </button>
             </form>
+
+            <div x-data="window.createPwaInstallWidget()" x-show="!isStandalone" x-cloak class="mt-4 pt-4 border-t border-slate-100">
+                <button type="button"
+                        @click="install()"
+                        class="w-full py-2.5 px-4 rounded-xl border border-emerald-200 bg-emerald-50/80 hover:bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer">
+                    <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                    <span>Install Aplikasi JurnalGuru</span>
+                </button>
+                <p class="mt-1.5 text-center text-[11px] text-slate-400">
+                    Pasang ke Layar Utama HP atau Laptop agar lebih cepat &amp; praktis dibuka.
+                </p>
+            </div>
         </div>
     </div>
+
+    @include('partials.pwa-install-modal')
 </body>
 </html>

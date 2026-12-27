@@ -12,6 +12,19 @@ Proyek ini mengikuti aturan **[Semantic Versioning (SemVer)](https://semver.org/
 
 ---
 
+## [v1.2.0] — 2026-12-27
+
+Penambahan fitur minor baru (*backward-compatible*): **Progressive Web App (PWA) JurnalGuru & Pembaruan Ikon Monogram `JG`**.
+
+### Fitur Baru
+- **Install Aplikasi ke Layar Utama (Android, iPhone/iPad & Desktop)**: Menambahkan `public/manifest.webmanifest` (`display: standalone`, pintasan *Jadwal Hari Ini*, *Buku Kelas*, dan *Panduan Guru*), tombol **`Install Aplikasi JurnalGuru`** pada halaman `/login` dan Menu Akun (Mobile & Desktop — otomatis tersembunyi saat sudah terinstal), serta modal panduan manual otomatis untuk **iPhone/iPad Safari** dan fallback Android/Desktop.
+- **Service Worker Aman & Halaman Offline Ramah**: Menambahkan `public/sw.js` (`jurnalguru-static-v1.2.0`) dengan strategi *stale-while-revalidate* khusus aset statis dan fallback `public/offline.html` saat koneksi terputus. Seluruh halaman sensitif/dinamis (HTML terautentikasi, `/nilai-murid/*`, `/sso/*`, `/login`, `/logout`, `/admin/backup/*`, `/livewire`, dan seluruh ekspor/download/cetak) tetap **network-only** dan tidak pernah di-cache. Portal Nilai Mandiri Murid (`/nilai-murid/*`) tidak mendaftarkan Service Worker.
+- **Aset Ikon & Favicon Monogram `JG` (Opsi B)**: Menambahkan `public/icons/icon-192.png`, `public/icons/icon-512.png`, dan `public/icons/icon-maskable-512.png` serta memperbarui `public/favicon.svg`, `public/apple-touch-icon.png`, `public/favicon-32x32.png`, `public/favicon-16x16.png`, dan `public/favicon.ico` dari monogram lama `AG` ke **`JG`** bernuansa emerald gelap.
+- **Konfigurasi Cache Nginx (`docker/nginx.conf`)**: Menambahkan header khusus untuk `/sw.js` (`Cache-Control: no-cache, no-store, must-revalidate`, `Service-Worker-Allowed: /`) dan `/manifest.webmanifest` (`application/manifest+json`, `no-cache`).
+- **Sinkronisasi Guide Book & Pengujian**: Memperbarui versi seluruh dokumentasi `docs/` ke `v1.2.0` beserta panduan instalasi PWA satu klik, serta menambahkan `tests/Feature/PwaSupportTest.php`.
+
+---
+
 ## [v1.1.2] — 2026-12-25
 
 Pembaruan *patch* keamanan & kesiapan produksi Docker (**Docker Compose Unified** di VPS Ubuntu 24.04):

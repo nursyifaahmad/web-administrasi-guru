@@ -4,13 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="jurnalguru-pwa" content="1">
+    <meta name="theme-color" content="#064e3b">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="JurnalGuru">
     <title>@yield('title', 'JurnalGuru') — JurnalGuru | {{ $globalSchool->school_name ?? 'SMP Negeri 2 Lemahabang' }}</title>
-    <!-- Favicon / Logo Tab Browser -->
-    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=2">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}?v=2">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=2">
-    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=2">
+    <!-- Manifest PWA & Favicon / Logo Tab Browser -->
+    <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=3">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=3">
+    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -388,7 +395,17 @@
                                             </a>
                                         @endif
                                     </div>
-                                    <div class="p-1.5">
+                                    <div class="p-1.5 space-y-1">
+                                        <div x-data="window.createPwaInstallWidget()" x-show="!isStandalone" x-cloak>
+                                            <button type="button"
+                                                    @click="userMenuOpen = false; install()"
+                                                    class="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50/80 hover:bg-emerald-100 transition cursor-pointer">
+                                                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+                                                </svg>
+                                                <span>Install Aplikasi JurnalGuru</span>
+                                            </button>
+                                        </div>
                                         <form method="POST" action="{{ route('logout') }}">
                                             @csrf
                                             <button type="submit" class="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 transition cursor-pointer">
@@ -550,7 +567,17 @@
                                             </a>
                                         @endif
                                     </div>
-                                    <div class="p-1.5">
+                                    <div class="p-1.5 space-y-1">
+                                        <div x-data="window.createPwaInstallWidget()" x-show="!isStandalone" x-cloak>
+                                            <button type="button"
+                                                    @click="userMenuOpen = false; install()"
+                                                    class="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50/80 hover:bg-emerald-100 hover:text-emerald-800 transition cursor-pointer">
+                                                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+                                                </svg>
+                                                <span>Install Aplikasi JurnalGuru</span>
+                                            </button>
+                                        </div>
                                         <form method="POST" action="{{ route('logout') }}">
                                             @csrf
                                             <button type="submit"
@@ -613,7 +640,7 @@
             <footer class="px-6 py-3 border-t border-slate-200 bg-white text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-2">
                     <span>&copy; {{ date('Y') }} JurnalGuru — Sistem Administrasi Guru Terpadu &bull; {{ $globalSchool->school_name }}</span>
-                    <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[10px] font-bold font-mono text-slate-700" title="Versi Aplikasi (Semantic Versioning)">v{{ config('app.version', '1.1.1') }}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[10px] font-bold font-mono text-slate-700" title="Versi Aplikasi (Semantic Versioning)">v{{ config('app.version', '1.2.0') }}</span>
                 </div>
                 <span>Standar Dokumen Supervisi Akademik (Jurnal Harian • Absensi • Daftar Nilai &amp; KKTP)</span>
             </footer>
@@ -691,6 +718,7 @@
             }
         }, true);
     </script>
+    @include('partials.pwa-install-modal')
     @stack('scripts')
 </body>
 </html>

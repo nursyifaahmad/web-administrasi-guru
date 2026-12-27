@@ -1,7 +1,7 @@
 # BUKU PANDUAN PENGGUNA — PORTAL GURU
 ## JurnalGuru — Sistem Administrasi Guru Terpadu SMP Negeri 2 Lemahabang
 
-> **Edisi & Versi:** `v1.1.1`  
+> **Edisi & Versi:** `v1.2.0`  
 > **Sasaran Pembaca:** Bapak/Ibu Guru Mata Pelajaran (Pengguna HP maupun Laptop/Komputer)  
 > **Alamat Aplikasi:** `[URL Aplikasi]`  
 > **Bantuan Teknis:** `[Kontak Admin]`  
@@ -59,16 +59,14 @@ Keunggulan utamanya bagi Bapak/Ibu Guru:
 
 Bapak/Ibu cukup membuka browser (**Google Chrome** di HP Android/Laptop, atau **Safari** di iPhone), lalu ketik alamat: **`[URL Aplikasi]`**.
 
-> **📱 Tips Khusus Pengguna HP — Pasang Pintasan Agar Seperti Aplikasi Biasa:**
-> - **HP Android (Google Chrome):**
->   1. Buka `[URL Aplikasi]` di Chrome.
->   2. Ketuk ikon **titik tiga (⋮)** di pojok kanan atas layar.
->   3. Pilih **Tambahkan ke layar utama** (*Add to Home screen*) → ketuk **Tambahkan**.
->   4. Ikon **JurnalGuru** kini muncul di layar depan HP Bapak/Ibu dan bisa dibuka sekali sentuh.
-> - **iPhone (Safari):**
->   1. Buka `[URL Aplikasi]` di Safari.
->   2. Ketuk ikon **Bagikan** (kotak dengan panah ke atas) di bagian bawah layar.
->   3. Geser ke bawah, pilih **Tambah ke Layar Utama** (*Add to Home Screen*) → ketuk **Tambah**.
+> **📱 Tips Khusus Pengguna HP & Laptop — Install Sebagai Aplikasi (PWA):**
+> Kini **JurnalGuru** sudah mendukung instalasi langsung ke Layar Utama HP maupun Laptop sehingga terbuka layar penuh layaknya aplikasi resmi:
+> - **Cara Cepat (1 Klik):** Klik tombol **`Install Aplikasi JurnalGuru`** yang tersedia di halaman **Login** atau di dalam **Menu Akun** (pojok kanan atas layar, tepat di atas tombol `Keluar (Logout)`). *(Tombol otomatis tersembunyi bila aplikasi sudah terinstal.)*
+> - **HP Android / Laptop (Google Chrome / Edge):** Saat muncul kotak konfirmasi instalasi, ketuk **Install / Tambahkan**. Jika kotak otomatis belum muncul, ketuk ikon **titik tiga (⋮)** di pojok kanan atas → pilih **Install aplikasi** atau **Tambahkan ke layar utama**.
+> - **iPhone / iPad (Safari):** Saat menekan tombol **`Install Aplikasi JurnalGuru`**, layar akan menampilkan panduan otomatis 3 langkah:
+>   1. Ketuk ikon **Bagikan** (kotak dengan panah ke atas) di bagian bawah/atas Safari.
+>   2. Geser ke bawah, pilih **Tambah ke Layar Utama** (*Add to Home Screen*).
+>   3. Ketuk **Tambah**. Ikon **`JG` JurnalGuru** kini muncul di layar utama perangkat Bapak/Ibu.
 
 ### 3. Cara Masuk (Login) dan Keluar (Logout)
 
