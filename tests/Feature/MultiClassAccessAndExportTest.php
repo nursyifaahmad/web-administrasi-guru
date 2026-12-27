@@ -255,7 +255,7 @@ class MultiClassAccessAndExportTest extends TestCase
         $tplRows = $loadedTpl->getActiveSheet()->toArray();
         @unlink($verifyTpl);
 
-        $this->assertSame(['No', 'NIS / NISN', 'Nama Lengkap', 'Jenis Kelamin (L/P)'], $tplRows[0]);
+        $this->assertSame(['No', 'NISN', 'NIS', 'Nama Lengkap', 'Jenis Kelamin (L/P)'], $tplRows[0]);
 
         $this->actingAs($admin)->post(route('admin.classes.students.store', $schoolClass), [
             'order_number' => 1,

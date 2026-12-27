@@ -18,6 +18,8 @@ class ExampleTest extends TestCase
         $response->assertSee('v' . config('app.version'));
         $response->assertSee('favicon.svg');
         $response->assertSee('favicon.ico');
+        $response->assertSee('showPassword', false);
+        $response->assertSee('Sembunyikan kata sandi', false);
     }
 
     public function test_authenticated_page_renders_custom_favicon(): void

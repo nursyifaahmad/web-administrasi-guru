@@ -1,7 +1,7 @@
 # BUKU PANDUAN ADMINISTRATOR & WAKASEK — PORTAL ADMIN
 ## JurnalGuru — Sistem Administrasi Guru Terpadu SMP Negeri 2 Lemahabang
 
-> **Edisi & Versi:** `v1.2.0`  
+> **Edisi & Versi:** `v1.3.0`  
 > **Sasaran Pembaca:** Administrator Sistem, Operator Sekolah, dan Wakasek Kurikulum *(termasuk Admin yang merangkap mengajar)*  
 > **Alamat Aplikasi:** `[URL Aplikasi]`  
 > **Kontak Pengelola Sistem:** `[Kontak Admin]`  
@@ -172,11 +172,11 @@ Satu daftar murid di Rombel otomatis dipakai bersama oleh **seluruh guru mata pe
 
 Klik kartu Rombel (misal `VII-A`) untuk membuka halaman **`Kelola Rombel`**. Tersedia 5 aksi praktis:
 1. **Cara Paling Cepat (Massal) — Import Excel:**
-   - Klik **`Unduh Template`** → isi daftar murid beserta kolom **NIS / NISN** dan jenis kelamin (`L`/`P`) di Microsoft Excel → klik **`Import Excel Murid`** → unggah file.
+   - Klik **`Unduh Template`** → isi daftar murid dengan format **5 kolom** (`No | NISN | NIS | Nama Lengkap | L/P`; kolom NISN/NIS otomatis bertipe *Text* agar angka `0` di depan tidak hilang; format lama 4 kolom tetap didukung) → klik **`Import Excel Murid`** → unggah file.
 2. **Tambah Satuan:** Klik **`+ Tambah Murid`** untuk menambahkan murid baru/pindahan.
 3. **Merapikan Urutan Absen:** Klik **`Urut Abjad A-Z`** agar nomor urut absen seluruh murid tersusun alfabetis rapi seketika.
-4. **Edit Data & Melengkapi NIS / NISN:** Klik **`Edit`** pada baris murid.
-   - **💡 Penting untuk Portal Nilai Murid:** Pastikan kolom **`NIS / NISN`** terisi lengkap dan tidak ganda dalam satu rombel agar murid dapat melihat nilainya secara mandiri saat guru mengaktifkan *Sharing Nilai Murid*.
+4. **Edit Data & Melengkapi NISN / NIS:** Klik **`Edit`** pada baris murid.
+   - **💡 Penting untuk Portal Nilai Murid:** Pastikan kolom **`NISN`** dan/atau **`NIS`** terisi lengkap dan tidak ganda dalam satu rombel agar murid dapat melihat nilainya secara mandiri saat guru mengaktifkan *Sharing Nilai Murid*. *(Admin juga dapat melakukan sinkronisasi massal dari file absen multi-sheet lewat perintah `php artisan students:sync-nisn`.)*
 5. **Hapus Murid:** Hapus satu per satu atau centang beberapa murid untuk hapus massal.
 
 > **🖼️ [Tempat Screenshot Opsional — Halaman Kelola Rombel & Import Excel Murid]**  
@@ -391,4 +391,4 @@ Apabila akun Admin / Wakasek juga mengampu mata pelajaran di kelas tertentu, sis
 ---
 
 **Kontak Pengelola Sistem:** `[Kontak Admin]`  
-**© 2026 JurnalGuru — Sistem Administrasi Guru Terpadu • SMP Negeri 2 Lemahabang (`v1.2.0`)**
+**© 2026 JurnalGuru — Sistem Administrasi Guru Terpadu • SMP Negeri 2 Lemahabang (`v1.3.0`)**

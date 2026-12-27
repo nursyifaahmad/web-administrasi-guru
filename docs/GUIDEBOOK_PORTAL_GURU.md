@@ -1,7 +1,7 @@
 # BUKU PANDUAN PENGGUNA — PORTAL GURU
 ## JurnalGuru — Sistem Administrasi Guru Terpadu SMP Negeri 2 Lemahabang
 
-> **Edisi & Versi:** `v1.2.0`  
+> **Edisi & Versi:** `v1.3.0`  
 > **Sasaran Pembaca:** Bapak/Ibu Guru Mata Pelajaran (Pengguna HP maupun Laptop/Komputer)  
 > **Alamat Aplikasi:** `[URL Aplikasi]`  
 > **Bantuan Teknis:** `[Kontak Admin]`  
@@ -112,7 +112,7 @@ Setelah berhasil masuk, Bapak/Ibu otomatis diarahkan ke halaman **Jadwal Hari In
 3. Periksa kembali data diri Bapak/Ibu:
    - **Nama Lengkap & Gelar** *(muncul persis di semua dokumen PDF/Excel)*
    - **NIP / NUPTK**
-   - **Email**
+   - **Email** *(terkunci — hanya dapat diubah oleh Administrator melalui menu Master Guru)*
    - **Nomor Telepon / WhatsApp**
    - **Mata Pelajaran / Jabatan Utama**
 4. Geser ke bagian **Tanda Tangan / Paraf Digital**, lalu pilih salah satu dari **2 cara termudah**:

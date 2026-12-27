@@ -12,6 +12,31 @@ Proyek ini mengikuti aturan **[Semantic Versioning (SemVer)](https://semver.org/
 
 ---
 
+## [v1.3.0] — 2026-12-27
+
+Penambahan fitur minor baru (*backward-compatible*): **Kolom Terpisah `NISN` & `NIS` Peserta Didik + Sinkronisasi Excel Multi-Sheet**.
+
+### Fitur Baru
+- **Skema & Model `ClassStudent` (`nisn` & `nis` terpisah)**: Menambahkan migrasi kolom `nisn` (`VARCHAR 20`, indexed) dan `nis` (`VARCHAR 30`, indexed) beserta *backfill* otomatis dari `nis_nisn` lama. Helper model (`normalizeNisn`, `normalizeNis`, `composeNisNisn`, `parseCombinedNisNisn`) otomatis melakukan *zero-pad* `'0'` untuk NISN 9 digit berawalan `10–14` dan menjaga kolom `nis_nisn` tetap sinkron agar Portal Nilai Mandiri Murid kompatibel mundur.
+- **Command Artisan Idempoten (`students:sync-nisn`)**: Menambahkan `StudentNisnImportService` dan `php artisan students:sync-nisn {file}` (`--year`, `--semester`, `--dry-run`, `--no-pad`) untuk menyinkronkan data dari file absen Excel multi-sheet (format kolom terpisah Kelas 7 & gabungan Kelas 8/9), lengkap dengan laporan per rombel, deteksi duplikat NISN/NIS, dan zero-pad 10 digit.
+- **Admin Master Rombel & Template/Import Excel 5 Kolom**: Menampilkan kolom **`NISN`** dan **`NIS`** terpisah pada tabel `/admin/rombel/{id}`, modal Tambah/Edit Murid, serta Template Excel resmi 5 kolom (`No | NISN | NIS | Nama Lengkap | Jenis Kelamin (L/P)`) dengan format sel Text (`@`). Import Excel mendukung format baru 5 kolom maupun format lama 4 kolom.
+- **Portal Nilai Mandiri Murid (`StudentGradeShareService`)**: Pencarian dan hitungan murid belum memiliki identitas kini memeriksa `nisn`, `nis`, dan `nis_nisn` sekaligus.
+- **Sinkronisasi Versi & Pengujian**: Memperbarui cache Service Worker (`jurnalguru-static-v1.3.0`), seluruh Guide Book `docs/` ke `v1.3.0`, dan menambahkan `tests/Feature/StudentNisnManagementTest.php`.
+
+---
+
+## [v1.2.1] — 2026-12-27
+
+Pembaruan *patch* keamanan & hak akses akun: **Penguncian Kolom Email pada Profil Guru**.
+
+### Perubahan
+- **Pembatasan Perubahan Email Guru (`AuthController::updateProfile`, `resources/views/profile/edit.blade.php`)**: Kolom **Email** pada halaman **`Profil & Tanda Tangan Digital`** kini dikunci (`Terkunci` / `disabled`) untuk akun **`guru`** dan diabaikan secara penuh di sisi server saat menyimpan profil, sehingga email guru hanya dapat diubah oleh **Administrator** melalui menu *Master Guru*. Akun **`admin`** tetap dapat mengubah email secara normal.
+- **Tombol Lihat / Sembunyikan Kata Sandi (`resources/views/auth/login.blade.php`, `resources/views/profile/edit.blade.php`)**: Menambahkan tombol ikon mata (*hide/unhide password*) pada input kata sandi di halaman **Login** dan ubah kata sandi pada halaman **Profil**.
+- **Perbaikan Layout Halaman Profil (`resources/views/profile/edit.blade.php`)**: Mengubah wadah sempit `max-w-3xl` menjadi grid penuh 2 kolom responsif (`xl:col-span-8` form profil + `xl:col-span-4` kartu ringkasan akun, pratinjau blok TTD dokumen resmi, dan catatan keamanan akun) sehingga tidak ada ruang kosong di sisi kanan pada layar desktop.
+- **Sinkronisasi Versi & Dokumentasi**: Memperbarui cache Service Worker (`jurnalguru-static-v1.2.1`), versi pada seluruh berkas Guide Book `docs/` ke `v1.2.1`, menambahkan catatan bahwa email guru hanya bisa diubah Admin, serta menambahkan pengujian di `tests/Feature/DatabaseAndAuthSecurityTest.php`.
+
+---
+
 ## [v1.2.0] — 2026-12-27
 
 Penambahan fitur minor baru (*backward-compatible*): **Progressive Web App (PWA) JurnalGuru & Pembaruan Ikon Monogram `JG`**.

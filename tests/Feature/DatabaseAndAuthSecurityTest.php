@@ -254,4 +254,55 @@ class DatabaseAndAuthSecurityTest extends TestCase
         ]);
         $shortPassRes->assertSessionHasErrors('password');
     }
+
+    public function test_guru_cannot_change_email_from_profile_while_admin_can(): void
+    {
+        $guru = User::query()->create([
+            'name' => 'Guru Email Terkunci',
+            'email' => 'guru.asli@smpn2lemahabang.sch.id',
+            'role' => 'guru',
+            'password' => bcrypt('SecretPass123!'),
+            'is_active' => true,
+        ]);
+
+        $admin = User::query()->create([
+            'name' => 'Admin Sekolah',
+            'email' => 'admin.awal@smpn2lemahabang.sch.id',
+            'role' => 'admin',
+            'password' => bcrypt('SecretPass123!'),
+            'is_active' => true,
+        ]);
+
+        // Halaman profil guru mengunci input email (tanpa name="email").
+        $guruPage = $this->actingAs($guru)->get(route('profile.edit'));
+        $guruPage->assertOk()
+            ->assertSee('Terkunci', false)
+            ->assertSee('Email hanya dapat diubah oleh Administrator melalui menu Master Guru.', false)
+            ->assertDontSee('name="email"', false);
+
+        // Permintaan PUT profil guru dengan email berbeda wajib diabaikan di sisi server.
+        $guruUpdate = $this->actingAs($guru)->put(route('profile.update'), [
+            'name' => 'Guru Email Diubah Nama',
+            'email' => 'guru.hacked@example.com',
+            'phone' => '081234567890',
+        ]);
+        $guruUpdate->assertSessionHasNoErrors();
+        $guru->refresh();
+        $this->assertSame('guru.asli@smpn2lemahabang.sch.id', $guru->email);
+        $this->assertSame('Guru Email Diubah Nama', $guru->name);
+        $this->assertSame('081234567890', $guru->phone);
+
+        // Admin tetap bisa melihat input email aktif dan mengubah emailnya sendiri.
+        $adminPage = $this->actingAs($admin)->get(route('profile.edit'));
+        $adminPage->assertOk()
+            ->assertSee('name="email"', false)
+            ->assertDontSee('Email hanya dapat diubah oleh Administrator melalui menu Master Guru.', false);
+
+        $adminUpdate = $this->actingAs($admin)->put(route('profile.update'), [
+            'name' => $admin->name,
+            'email' => 'admin.baru@smpn2lemahabang.sch.id',
+        ]);
+        $adminUpdate->assertSessionHasNoErrors();
+        $this->assertSame('admin.baru@smpn2lemahabang.sch.id', $admin->fresh()->email);
+    }
 }

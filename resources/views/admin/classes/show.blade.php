@@ -139,7 +139,8 @@
                                        title="Pilih Semua Murid">
                             </th>
                             <th class="px-3 py-3 w-14 text-center">No</th>
-                            <th class="px-3 py-3 w-28">NIS / NISN</th>
+                            <th class="px-3 py-3 w-28">NISN</th>
+                            <th class="px-3 py-3 w-28">NIS</th>
                             <th class="px-4 py-3">Nama Lengkap</th>
                             <th class="px-3 py-3 w-20 text-center">L / P</th>
                             <th class="px-4 py-3 w-36 text-right">Aksi</th>
@@ -147,6 +148,15 @@
                     </thead>
                     <tbody class="divide-y divide-slate-100">
                         @forelse($students as $st)
+                            @php
+                                $displayNisn = $st->nisn;
+                                $displayNis = $st->nis;
+                                if ($displayNisn === null && $displayNis === null && ! empty($st->nis_nisn)) {
+                                    $parsedId = \App\Models\ClassStudent::parseCombinedNisNisn($st->nis_nisn);
+                                    $displayNisn = $parsedId['nisn'];
+                                    $displayNis = $parsedId['nis'];
+                                }
+                            @endphp
                             <tr class="hover:bg-slate-50/70 transition" :class="selectedStudents.includes({{ $st->id }}) ? 'bg-rose-50/40' : ''">
                                 <td class="px-3 py-2.5 text-center">
                                     <input type="checkbox"
@@ -156,7 +166,8 @@
                                            class="rounded border-slate-300 text-rose-600 focus:ring-rose-500 cursor-pointer w-4 h-4">
                                 </td>
                                 <td class="px-3 py-2.5 text-center font-bold text-slate-700">{{ $st->order_number }}</td>
-                                <td class="px-3 py-2.5 font-mono text-slate-600">{{ $st->nis_nisn ?: '-' }}</td>
+                                <td class="px-3 py-2.5 font-mono {{ $displayNisn ? 'text-slate-700 font-semibold' : 'text-amber-600 italic' }}">{{ $displayNisn ?: '-' }}</td>
+                                <td class="px-3 py-2.5 font-mono text-slate-600">{{ $displayNis ?: '-' }}</td>
                                 <td class="px-4 py-2.5 font-bold text-slate-900">{{ $st->full_name }}</td>
                                 <td class="px-3 py-2.5 text-center">
                                     <span class="px-2 py-0.5 rounded-full font-bold text-[11px] {{ $st->gender === 'P' ? 'bg-pink-50 text-pink-700' : 'bg-sky-50 text-sky-700' }}">
@@ -168,6 +179,8 @@
                                         <button type="button"
                                                 @click="editStudent = @js([
                                                     'order_number' => $st->order_number,
+                                                    'nisn' => $displayNisn,
+                                                    'nis' => $displayNis,
                                                     'nis_nisn' => $st->nis_nisn,
                                                     'full_name' => $st->full_name,
                                                     'gender' => $st->gender,
@@ -189,7 +202,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="px-5 py-10 text-center text-slate-500">
+                                <td colspan="7" class="px-5 py-10 text-center text-slate-500">
                                     Belum ada peserta didik di Rombel ini. Klik <strong>+ Tambah Murid</strong> atau <strong>Import Excel Murid</strong>.
                                 </td>
                             </tr>
@@ -295,15 +308,20 @@
             </div>
             <form method="POST" action="{{ route('admin.classes.students.store', $schoolClass) }}" class="p-5 space-y-3.5 text-xs">
                 @csrf
-                <div class="grid grid-cols-3 gap-2.5">
+                <div class="grid grid-cols-5 gap-2.5">
                     <div>
-                        <label class="block font-bold text-slate-700 mb-1">No. Urut</label>
+                        <label class="block font-bold text-slate-700 mb-1">No.</label>
                         <input type="number" name="order_number" value="{{ $students->count() + 1 }}" min="1"
-                               class="w-full rounded-xl border border-slate-300 px-3 py-2 text-center font-bold">
+                               class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-center font-bold">
                     </div>
                     <div class="col-span-2">
-                        <label class="block font-bold text-slate-700 mb-1">NIS / NISN</label>
-                        <input type="text" name="nis_nisn" placeholder="0098123456"
+                        <label class="block font-bold text-slate-700 mb-1">NISN (10 Digit)</label>
+                        <input type="text" name="nisn" placeholder="0137909837" maxlength="20"
+                               class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono">
+                    </div>
+                    <div class="col-span-2">
+                        <label class="block font-bold text-slate-700 mb-1">NIS</label>
+                        <input type="text" name="nis" placeholder="262707015" maxlength="30"
                                class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono">
                     </div>
                 </div>
@@ -338,15 +356,20 @@
                 <form method="POST" :action="editStudent.update_url" class="p-5 space-y-3.5 text-xs">
                     @csrf
                     @method('PUT')
-                    <div class="grid grid-cols-3 gap-2.5">
+                    <div class="grid grid-cols-5 gap-2.5">
                         <div>
-                            <label class="block font-bold text-slate-700 mb-1">No. Urut *</label>
+                            <label class="block font-bold text-slate-700 mb-1">No. *</label>
                             <input type="number" name="order_number" x-model="editStudent.order_number" required min="1"
-                                   class="w-full rounded-xl border border-slate-300 px-3 py-2 text-center font-bold">
+                                   class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-center font-bold">
                         </div>
                         <div class="col-span-2">
-                            <label class="block font-bold text-slate-700 mb-1">NIS / NISN</label>
-                            <input type="text" name="nis_nisn" x-model="editStudent.nis_nisn"
+                            <label class="block font-bold text-slate-700 mb-1">NISN (10 Digit)</label>
+                            <input type="text" name="nisn" x-model="editStudent.nisn" placeholder="0137909837" maxlength="20"
+                                   class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block font-bold text-slate-700 mb-1">NIS</label>
+                            <input type="text" name="nis" x-model="editStudent.nis" placeholder="262707015" maxlength="30"
                                    class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono">
                         </div>
                     </div>
@@ -381,7 +404,7 @@
             <form method="POST" action="{{ route('admin.classes.students.import', $schoolClass) }}" enctype="multipart/form-data" class="p-5 space-y-4 text-xs">
                 @csrf
                 <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 flex items-center justify-between gap-2">
-                    <span>Gunakan template resmi untuk format NISN, nama, dan L/P:</span>
+                    <span>Template resmi <strong>5 kolom</strong> (<code>No | NISN | NIS | Nama Lengkap | L/P</code>). Format lama 4 kolom tetap didukung:</span>
                     <a href="{{ route('admin.classes.students.template', $schoolClass) }}" data-skip-dirty-guard="1"
                        class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-bold hover:bg-indigo-700 shrink-0">
                         Unduh Template

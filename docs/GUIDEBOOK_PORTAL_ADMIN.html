@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Buku Panduan Portal Admin &amp; Wakasek — JurnalGuru (v1.2.0) | SMP Negeri 2 Lemahabang</title>
+    <title>Buku Panduan Portal Admin &amp; Wakasek — JurnalGuru (v1.3.0) | SMP Negeri 2 Lemahabang</title>
     <style>
         :root {
             --ink: #0f172a;
@@ -421,7 +421,7 @@
         <section class="cover">
             <div class="cover-badge-row">
                 <div class="cover-school">🏫 SMP Negeri 2 Lemahabang</div>
-                <div class="cover-version">Versi Web v1.2.0</div>
+                <div class="cover-version">Versi Web v1.3.0</div>
             </div>
 
             <div class="cover-main">
@@ -440,7 +440,7 @@
                     </div>
                     <div class="cover-meta-item">
                         <strong>Edisi &amp; Versi Sistem</strong>
-                        v1.2.0 (Pembaruan Resmi — SemVer)
+                        v1.3.0 (Pembaruan Resmi — SemVer)
                     </div>
                     <div class="cover-meta-item">
                         <strong>Alamat Website Aplikasi</strong>
@@ -453,7 +453,7 @@
                 </div>
                 <div class="cover-footer">
                     <span>&copy; 2026 JurnalGuru — Sistem Administrasi Guru Terpadu &bull; SMP Negeri 2 Lemahabang.</span>
-                    <span>Dokumen Resmi Portal Admin &bull; v1.2.0</span>
+                    <span>Dokumen Resmi Portal Admin &bull; v1.3.0</span>
                 </div>
             </div>
         </section>
@@ -582,15 +582,15 @@
                     <li>Buka menu <span class="ui-btn">Master Rombel &amp; Murid</span> → klik <span class="ui-btn ui-btn-emerald">Tambah Rombel Baru</span> → pilih tingkat, isi nama rombel (misal <code>VII-A</code>), dan pilih <strong>Wali Kelas</strong> dari Master Guru.</li>
                     <li>Klik kartu rombel untuk membuka halaman <strong>Kelola Rombel</strong>, lalu isi daftar peserta didik:
                         <ul>
-                            <li><strong>Massal (Tercepat):</strong> Klik <span class="ui-btn">Unduh Template</span> → isi data murid di Excel → klik <span class="ui-btn ui-btn-emerald">Import Excel Murid</span>.</li>
+                            <li><strong>Massal (Tercepat):</strong> Klik <span class="ui-btn">Unduh Template</span> → isi data murid pada template <strong>5 kolom</strong> (<code>No | NISN | NIS | Nama Lengkap | L/P</code>; format lama 4 kolom tetap didukung) → klik <span class="ui-btn ui-btn-emerald">Import Excel Murid</span>.</li>
                             <li><strong>Satuan:</strong> Klik <span class="ui-btn ui-btn-emerald">+ Tambah Murid</span>.</li>
                             <li><strong>Rapikan Urutan:</strong> Klik <span class="ui-btn">Urut Abjad A-Z</span> agar nomor absen langsung urut alfabetis.</li>
                         </ul>
                     </li>
                 </ol>
                 <div class="callout callout-tip">
-                    <div class="callout-title">💡 Wajib Perhatikan Kelengkapan NIS / NISN</div>
-                    Pastikan kolom <strong>NIS / NISN</strong> setiap murid terisi lengkap dan tidak ganda dalam satu rombel agar seluruh murid bisa mengakses nilai masing-masing saat guru menyalakan fitur <em>Sharing Nilai Murid</em>.
+                    <div class="callout-title">💡 Wajib Perhatikan Kelengkapan NISN &amp; NIS</div>
+                    Pastikan kolom <strong>NISN</strong> dan/atau <strong>NIS</strong> setiap murid terisi lengkap (sel bertipe <em>Text</em> agar nol di depan tidak hilang) dan tidak ganda dalam satu rombel agar seluruh murid bisa mengakses nilai masing-masing saat guru menyalakan fitur <em>Sharing Nilai Murid</em>. Sinkronisasi massal dari file absen multi-sheet juga tersedia lewat <code>php artisan students:sync-nisn</code>.
                 </div>
             </section>
 
@@ -735,7 +735,7 @@
                         <h2>Checklist Persiapan Awal Semester (Urutan 1 s.d. 6)</h2>
                     </div>
                     <div style="font-size:12px;font-weight:700;text-align:right;">
-                        SMP Negeri 2 Lemahabang<br>JurnalGuru Portal Admin v1.2.0
+                        SMP Negeri 2 Lemahabang<br>JurnalGuru Portal Admin v1.3.0
                     </div>
                 </div>
 
@@ -751,7 +751,7 @@
 
                 <div style="margin-top:14px;padding:12px 15px;border-radius:10px;background:#f8fafc;border:1px solid #cbd5e1;font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
                     <span><strong>URL Aplikasi:</strong> <code>[URL Aplikasi]</code> &nbsp;|&nbsp; <strong>Kontak Admin:</strong> <strong>[Kontak Admin]</strong></span>
-                    <span style="color:#475569;">&copy; 2026 JurnalGuru &bull; SMP Negeri 2 Lemahabang &bull; v1.2.0</span>
+                    <span style="color:#475569;">&copy; 2026 JurnalGuru &bull; SMP Negeri 2 Lemahabang &bull; v1.3.0</span>
                 </div>
             </section>
 
@@ -800,7 +800,7 @@
 
                 <div class="book-footer">
                     <span><strong>&copy; 2026 JurnalGuru — Sistem Administrasi Guru Terpadu &bull; SMP Negeri 2 Lemahabang</strong></span>
-                    <span>Guide Book Portal Admin &amp; Wakasek &bull; Versi <code>v1.2.0</code> (Semantic Versioning)</span>
+                    <span>Guide Book Portal Admin &amp; Wakasek &bull; Versi <code>v1.3.0</code> (Semantic Versioning)</span>
                 </div>
             </section>
         </div>

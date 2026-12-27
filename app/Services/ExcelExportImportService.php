@@ -14,11 +14,13 @@ use App\Support\IndonesianDate;
 use App\Support\SignatureImageHelper;
 use Illuminate\Support\Facades\DB;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
+use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Style\Fill;
+use PhpOffice\PhpSpreadsheet\Style\NumberFormat;
 use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\PageSetup;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
@@ -1050,42 +1052,7 @@ class ExcelExportImportService
      */
     public function downloadStudentTemplate(TeachingClass $teachingClass): StreamedResponse
     {
-        $spreadsheet = new Spreadsheet();
-        $sheet = $spreadsheet->getActiveSheet();
-        $sheet->setTitle('Template Daftar Murid');
-
-        $headers = ['No', 'NIS / NISN', 'Nama Lengkap', 'Jenis Kelamin (L/P)'];
-        foreach ($headers as $i => $h) {
-            $sheet->setCellValue($this->cell($i + 1, 1), $h);
-        }
-        $this->styleTableHeader($sheet, 'A1:D1');
-
-        $sheet->getColumnDimension('A')->setWidth(6);
-        $sheet->getColumnDimension('B')->setWidth(18);
-        $sheet->getColumnDimension('C')->setWidth(34);
-        $sheet->getColumnDimension('D')->setWidth(20);
-
-        $students = $teachingClass->activeStudents()->get();
-        if ($students->isNotEmpty()) {
-            foreach ($students as $idx => $st) {
-                $r = $idx + 2;
-                $sheet->setCellValue("A{$r}", $idx + 1);
-                $sheet->setCellValue("B{$r}", $st->nis_nisn);
-                $sheet->setCellValue("C{$r}", $st->full_name);
-                $sheet->setCellValue("D{$r}", $st->gender);
-            }
-        } else {
-            $sheet->setCellValue('A2', 1);
-            $sheet->setCellValue('B2', '009812001');
-            $sheet->setCellValue('C2', 'Ahmad Fauzan Pratama');
-            $sheet->setCellValue('D2', 'L');
-
-            $sheet->setCellValue('A3', 2);
-            $sheet->setCellValue('B3', '009812002');
-            $sheet->setCellValue('C3', 'Siti Aisyah Putri');
-            $sheet->setCellValue('D3', 'P');
-        }
-
+        $spreadsheet = $this->buildStudentTemplateSpreadsheet($teachingClass->activeStudents()->get());
         $safeClass = preg_replace('/[^A-Za-z0-9\-_]/', '_', $teachingClass->class_name);
 
         return $this->streamSpreadsheet($spreadsheet, "Template_Murid_{$safeClass}.xlsx");
@@ -1093,56 +1060,14 @@ class ExcelExportImportService
 
     /**
      * Import Daftar Murid dari file Excel (.xlsx / .xls / .csv).
+     * Mendukung format baru 5 kolom (No | NISN | NIS | Nama Lengkap | L/P)
+     * maupun format lama 4 kolom (No | NIS / NISN | Nama Lengkap | L/P).
      */
     public function importStudents(TeachingClass $teachingClass, string $filePath, bool $replaceExisting = false): int
     {
-        $spreadsheet = IOFactory::load($filePath);
-        $rows = $spreadsheet->getActiveSheet()->toArray(null, true, true, false);
-
-        $imported = 0;
-
-        DB::transaction(function () use ($teachingClass, $rows, $replaceExisting, &$imported) {
-            if ($replaceExisting) {
-                $teachingClass->students()->delete();
-            }
-
-            $nextOrder = (int) ($teachingClass->students()->max('order_number') ?? 0);
-
-            foreach ($rows as $idx => $row) {
-                if ($idx === 0) {
-                    continue; // Header baris 1
-                }
-
-                $fullName = trim((string) ($row[2] ?? ''));
-                if ($fullName === '' || strtolower($fullName) === 'nama lengkap') {
-                    continue;
-                }
-
-                $orderNo = is_numeric($row[0] ?? null) ? (int) $row[0] : (++$nextOrder);
-                $nisNisn = trim((string) ($row[1] ?? '')) ?: null;
-                $col3 = strtoupper(trim((string) ($row[3] ?? '')));
-                $col4 = strtoupper(trim((string) ($row[4] ?? '')));
-                if (str_starts_with($col3, 'L') || str_starts_with($col3, 'P')) {
-                    $gender = str_starts_with($col3, 'P') ? 'P' : 'L';
-                } elseif (str_starts_with($col4, 'L') || str_starts_with($col4, 'P')) {
-                    $gender = str_starts_with($col4, 'P') ? 'P' : 'L';
-                } else {
-                    $gender = 'L';
-                }
-
-                ClassStudent::query()->create([
-                    'school_class_id' => $teachingClass->school_class_id,
-                    'order_number' => $orderNo,
-                    'nis_nisn' => $nisNisn,
-                    'full_name' => $fullName,
-                    'gender' => $gender,
-                    'is_active' => true,
-                ]);
-                $imported++;
-            }
-        });
-
-        return $imported;
+        return $this->importStudentRows($filePath, $replaceExisting, $teachingClass->students(), [
+            'school_class_id' => $teachingClass->school_class_id,
+        ]);
     }
 
     /**
@@ -1150,42 +1075,7 @@ class ExcelExportImportService
      */
     public function downloadStudentTemplateForSchoolClass(SchoolClass $schoolClass): StreamedResponse
     {
-        $spreadsheet = new Spreadsheet();
-        $sheet = $spreadsheet->getActiveSheet();
-        $sheet->setTitle('Template Daftar Murid');
-
-        $headers = ['No', 'NIS / NISN', 'Nama Lengkap', 'Jenis Kelamin (L/P)'];
-        foreach ($headers as $i => $h) {
-            $sheet->setCellValue($this->cell($i + 1, 1), $h);
-        }
-        $this->styleTableHeader($sheet, 'A1:D1');
-
-        $sheet->getColumnDimension('A')->setWidth(6);
-        $sheet->getColumnDimension('B')->setWidth(18);
-        $sheet->getColumnDimension('C')->setWidth(34);
-        $sheet->getColumnDimension('D')->setWidth(20);
-
-        $students = $schoolClass->activeStudents()->get();
-        if ($students->isNotEmpty()) {
-            foreach ($students as $idx => $st) {
-                $r = $idx + 2;
-                $sheet->setCellValue("A{$r}", $idx + 1);
-                $sheet->setCellValue("B{$r}", $st->nis_nisn);
-                $sheet->setCellValue("C{$r}", $st->full_name);
-                $sheet->setCellValue("D{$r}", $st->gender);
-            }
-        } else {
-            $sheet->setCellValue('A2', 1);
-            $sheet->setCellValue('B2', '009812001');
-            $sheet->setCellValue('C2', 'Ahmad Fauzan Pratama');
-            $sheet->setCellValue('D2', 'L');
-
-            $sheet->setCellValue('A3', 2);
-            $sheet->setCellValue('B3', '009812002');
-            $sheet->setCellValue('C3', 'Siti Aisyah Putri');
-            $sheet->setCellValue('D3', 'P');
-        }
-
+        $spreadsheet = $this->buildStudentTemplateSpreadsheet($schoolClass->activeStudents()->get());
         $safeClass = preg_replace('/[^A-Za-z0-9\-_]/', '_', $schoolClass->name);
 
         return $this->streamSpreadsheet($spreadsheet, "Template_Murid_Rombel_{$safeClass}.xlsx");
@@ -1193,51 +1083,162 @@ class ExcelExportImportService
 
     /**
      * Import Daftar Murid dari file Excel (.xlsx / .xls / .csv) untuk Master Rombel (Admin).
+     * Mendukung format baru 5 kolom (No | NISN | NIS | Nama Lengkap | L/P)
+     * maupun format lama 4 kolom (No | NIS / NISN | Nama Lengkap | L/P).
      */
     public function importStudentsForSchoolClass(SchoolClass $schoolClass, string $filePath, bool $replaceExisting = false): int
     {
+        return $this->importStudentRows($filePath, $replaceExisting, $schoolClass->students(), [
+            'school_class_id' => $schoolClass->id,
+        ]);
+    }
+
+    /**
+     * @param  \Illuminate\Support\Collection<int, ClassStudent>  $students
+     */
+    protected function buildStudentTemplateSpreadsheet($students): Spreadsheet
+    {
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+        $sheet->setTitle('Template Daftar Murid');
+
+        $headers = ['No', 'NISN', 'NIS', 'Nama Lengkap', 'Jenis Kelamin (L/P)'];
+        foreach ($headers as $i => $h) {
+            $sheet->setCellValue($this->cell($i + 1, 1), $h);
+        }
+        $this->styleTableHeader($sheet, 'A1:E1');
+
+        $sheet->getColumnDimension('A')->setWidth(6);
+        $sheet->getColumnDimension('B')->setWidth(18);
+        $sheet->getColumnDimension('C')->setWidth(16);
+        $sheet->getColumnDimension('D')->setWidth(34);
+        $sheet->getColumnDimension('E')->setWidth(20);
+
+        // Format kolom NISN & NIS sebagai Text (@) agar nol di depan tidak hilang di Excel
+        $lastFormatRow = max(50, $students->count() + 10);
+        $sheet->getStyle("B2:C{$lastFormatRow}")->getNumberFormat()->setFormatCode(NumberFormat::FORMAT_TEXT);
+
+        if ($students->isNotEmpty()) {
+            foreach ($students as $idx => $st) {
+                $r = $idx + 2;
+                $nisn = $st->nisn;
+                $nis = $st->nis;
+                if ($nisn === null && $nis === null && ! empty($st->nis_nisn)) {
+                    $parsed = ClassStudent::parseCombinedNisNisn($st->nis_nisn);
+                    $nisn = $parsed['nisn'];
+                    $nis = $parsed['nis'];
+                }
+
+                $sheet->setCellValue("A{$r}", $idx + 1);
+                $sheet->setCellValueExplicit("B{$r}", (string) ($nisn ?? ''), DataType::TYPE_STRING);
+                $sheet->setCellValueExplicit("C{$r}", (string) ($nis ?? ''), DataType::TYPE_STRING);
+                $sheet->setCellValue("D{$r}", $st->full_name);
+                $sheet->setCellValue("E{$r}", $st->gender);
+            }
+        } else {
+            $sheet->setCellValue('A2', 1);
+            $sheet->setCellValueExplicit('B2', '0137909837', DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit('C2', '262707015', DataType::TYPE_STRING);
+            $sheet->setCellValue('D2', 'Ahmad Fauzan Pratama');
+            $sheet->setCellValue('E2', 'L');
+
+            $sheet->setCellValue('A3', 2);
+            $sheet->setCellValueExplicit('B3', '0131920440', DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit('C3', '262707019', DataType::TYPE_STRING);
+            $sheet->setCellValue('D3', 'Siti Aisyah Putri');
+            $sheet->setCellValue('E3', 'P');
+        }
+
+        return $spreadsheet;
+    }
+
+    /**
+     * @param  \Illuminate\Database\Eloquent\Relations\HasMany<ClassStudent, *>  $relation
+     * @param  array<string, mixed>  $baseAttributes
+     */
+    protected function importStudentRows(string $filePath, bool $replaceExisting, $relation, array $baseAttributes): int
+    {
         $spreadsheet = IOFactory::load($filePath);
-        $rows = $spreadsheet->getActiveSheet()->toArray(null, true, true, false);
+        $sheet = $spreadsheet->getActiveSheet();
+        $maxRow = $sheet->getHighestDataRow();
+        $maxCol = max(5, Coordinate::columnIndexFromString($sheet->getHighestDataColumn()));
+
+        $rows = [];
+        for ($r = 1; $r <= $maxRow; $r++) {
+            $vals = [];
+            for ($c = 1; $c <= $maxCol; $c++) {
+                $colL = Coordinate::stringFromColumnIndex($c);
+                $raw = $sheet->getCell($colL.$r)->getValue();
+                $vals[] = (is_float($raw) || is_int($raw)) ? sprintf('%.0f', $raw) : trim((string) $raw);
+            }
+            $rows[] = $vals;
+        }
+
+        $header = array_map(static fn (string $h): string => mb_strtoupper(trim($h)), $rows[0] ?? []);
+        $isFiveColumn = isset($header[1], $header[2])
+            && str_contains($header[1], 'NISN')
+            && str_contains($header[2], 'NIS')
+            && ! str_contains($header[1], '/');
 
         $imported = 0;
 
-        DB::transaction(function () use ($schoolClass, $rows, $replaceExisting, &$imported) {
+        DB::transaction(function () use ($relation, $baseAttributes, $rows, $replaceExisting, $isFiveColumn, &$imported) {
             if ($replaceExisting) {
-                $schoolClass->students()->delete();
+                $relation->delete();
             }
 
-            $nextOrder = (int) ($schoolClass->students()->max('order_number') ?? 0);
+            $nextOrder = (int) ($relation->max('order_number') ?? 0);
 
             foreach ($rows as $idx => $row) {
                 if ($idx === 0) {
                     continue; // Header baris 1
                 }
 
-                $fullName = trim((string) ($row[2] ?? ''));
-                if ($fullName === '' || strtolower($fullName) === 'nama lengkap') {
-                    continue;
-                }
+                if ($isFiveColumn) {
+                    $fullName = trim((string) ($row[3] ?? ''));
+                    if ($fullName === '' || strtolower($fullName) === 'nama lengkap') {
+                        continue;
+                    }
 
-                $orderNo = is_numeric($row[0] ?? null) ? (int) $row[0] : (++$nextOrder);
-                $nisNisn = trim((string) ($row[1] ?? '')) ?: null;
-                $col3 = strtoupper(trim((string) ($row[3] ?? '')));
-                $col4 = strtoupper(trim((string) ($row[4] ?? '')));
-                if (str_starts_with($col3, 'L') || str_starts_with($col3, 'P')) {
-                    $gender = str_starts_with($col3, 'P') ? 'P' : 'L';
-                } elseif (str_starts_with($col4, 'L') || str_starts_with($col4, 'P')) {
-                    $gender = str_starts_with($col4, 'P') ? 'P' : 'L';
+                    $orderNo = is_numeric($row[0] ?? null) ? (int) $row[0] : (++$nextOrder);
+                    $nisn = ClassStudent::normalizeNisn($row[1] ?? null);
+                    $nis = ClassStudent::normalizeNis($row[2] ?? null);
+                    $rawGender = strtoupper(trim((string) ($row[4] ?? '')));
+                    $gender = str_starts_with($rawGender, 'P') ? 'P' : 'L';
+                    $combined = ClassStudent::composeNisNisn($nis, $nisn, null);
                 } else {
-                    $gender = 'L';
+                    $fullName = trim((string) ($row[2] ?? ''));
+                    if ($fullName === '' || strtolower($fullName) === 'nama lengkap') {
+                        continue;
+                    }
+
+                    $orderNo = is_numeric($row[0] ?? null) ? (int) $row[0] : (++$nextOrder);
+                    $rawCombined = trim((string) ($row[1] ?? '')) ?: null;
+                    $parsed = ClassStudent::parseCombinedNisNisn($rawCombined);
+                    $nisn = $parsed['nisn'];
+                    $nis = $parsed['nis'];
+                    $combined = ClassStudent::composeNisNisn($nis, $nisn, $rawCombined);
+
+                    $col3 = strtoupper(trim((string) ($row[3] ?? '')));
+                    $col4 = strtoupper(trim((string) ($row[4] ?? '')));
+                    if (str_starts_with($col3, 'L') || str_starts_with($col3, 'P')) {
+                        $gender = str_starts_with($col3, 'P') ? 'P' : 'L';
+                    } elseif (str_starts_with($col4, 'L') || str_starts_with($col4, 'P')) {
+                        $gender = str_starts_with($col4, 'P') ? 'P' : 'L';
+                    } else {
+                        $gender = 'L';
+                    }
                 }
 
-                ClassStudent::query()->create([
-                    'school_class_id' => $schoolClass->id,
+                ClassStudent::query()->create(array_merge($baseAttributes, [
                     'order_number' => $orderNo,
-                    'nis_nisn' => $nisNisn,
+                    'nisn' => $nisn,
+                    'nis' => $nis,
+                    'nis_nisn' => $combined,
                     'full_name' => $fullName,
                     'gender' => $gender,
                     'is_active' => true,
-                ]);
+                ]));
                 $imported++;
             }
         });

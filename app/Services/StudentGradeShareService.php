@@ -54,24 +54,35 @@ class StudentGradeShareService
         }
 
         $candidates = $teachingClass->activeStudents()
-            ->whereNotNull('nis_nisn')
+            ->where(function ($q) {
+                $q->whereNotNull('nisn')
+                    ->orWhereNotNull('nis')
+                    ->orWhereNotNull('nis_nisn');
+            })
             ->get();
 
         $matches = $candidates->filter(function (ClassStudent $student) use ($trimmedInput, $normalizedInput) {
-            $stored = trim((string) $student->nis_nisn);
-            if ($stored === '') {
+            $values = array_values(array_filter([
+                trim((string) ($student->nisn ?? '')),
+                trim((string) ($student->nis ?? '')),
+                trim((string) ($student->nis_nisn ?? '')),
+            ], static fn (string $v): bool => $v !== ''));
+
+            if (empty($values)) {
                 return false;
             }
 
-            if (strcasecmp($stored, $trimmedInput) === 0) {
-                return true;
+            foreach ($values as $stored) {
+                if (strcasecmp($stored, $trimmedInput) === 0) {
+                    return true;
+                }
+
+                if (mb_strlen($normalizedInput) >= 4 && in_array($normalizedInput, $this->extractCandidateTokens($stored), true)) {
+                    return true;
+                }
             }
 
-            if (mb_strlen($normalizedInput) < 4) {
-                return false;
-            }
-
-            return in_array($normalizedInput, $this->extractCandidateTokens($stored), true);
+            return false;
         })->values();
 
         if ($matches->count() === 1) {
@@ -232,8 +243,13 @@ class StudentGradeShareService
             ->whereIn('school_class_id', $ids)
             ->where('is_active', true)
             ->where(function ($q) {
-                $q->whereNull('nis_nisn')
-                    ->orWhereRaw("TRIM(nis_nisn) = ''");
+                $q->where(function ($q2) {
+                    $q2->whereNull('nisn')->orWhereRaw("TRIM(nisn) = ''");
+                })->where(function ($q2) {
+                    $q2->whereNull('nis')->orWhereRaw("TRIM(nis) = ''");
+                })->where(function ($q2) {
+                    $q2->whereNull('nis_nisn')->orWhereRaw("TRIM(nis_nisn) = ''");
+                });
             })
             ->selectRaw('school_class_id, COUNT(*) as missing_count')
             ->groupBy('school_class_id')

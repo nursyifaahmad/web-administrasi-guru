@@ -500,18 +500,29 @@ class TeachingClassController extends Controller
 
         $validated = $request->validate([
             'order_number' => ['nullable', 'integer', 'min:1'],
+            'nisn' => ['nullable', 'string', 'max:20'],
+            'nis' => ['nullable', 'string', 'max:30'],
             'nis_nisn' => ['nullable', 'string', 'max:40'],
             'full_name' => ['required', 'string', 'max:180'],
             'gender' => ['required', Rule::in(['L', 'P'])],
         ]);
 
         $nextOrder = $validated['order_number'] ?? (((int) $teachingClass->students()->max('order_number')) + 1);
+        $nisn = ClassStudent::normalizeNisn($validated['nisn'] ?? null);
+        $nis = ClassStudent::normalizeNis($validated['nis'] ?? null);
+        if ($nisn === null && $nis === null && ! empty($validated['nis_nisn'])) {
+            $parsed = ClassStudent::parseCombinedNisNisn($validated['nis_nisn']);
+            $nisn = $parsed['nisn'];
+            $nis = $parsed['nis'];
+        }
 
         $student = $teachingClass->students()->create([
             'school_class_id' => $teachingClass->school_class_id,
             'teaching_class_id' => $teachingClass->id,
             'order_number' => $nextOrder,
-            'nis_nisn' => $validated['nis_nisn'] ?? null,
+            'nisn' => $nisn,
+            'nis' => $nis,
+            'nis_nisn' => ClassStudent::composeNisNisn($nis, $nisn, $validated['nis_nisn'] ?? null),
             'full_name' => trim($validated['full_name']),
             'gender' => $validated['gender'],
             'is_active' => true,
@@ -540,14 +551,30 @@ class TeachingClassController extends Controller
 
         $validated = $request->validate([
             'order_number' => ['required', 'integer', 'min:1'],
+            'nisn' => ['nullable', 'string', 'max:20'],
+            'nis' => ['nullable', 'string', 'max:30'],
             'nis_nisn' => ['nullable', 'string', 'max:40'],
             'full_name' => ['required', 'string', 'max:180'],
             'gender' => ['required', Rule::in(['L', 'P'])],
         ]);
 
+        $hasSeparateFields = $request->exists('nisn') || $request->exists('nis');
+        if ($hasSeparateFields) {
+            $nisn = ClassStudent::normalizeNisn($validated['nisn'] ?? null);
+            $nis = ClassStudent::normalizeNis($validated['nis'] ?? null);
+            $combined = ClassStudent::composeNisNisn($nis, $nisn, null);
+        } else {
+            $parsed = ClassStudent::parseCombinedNisNisn($validated['nis_nisn'] ?? null);
+            $nisn = $parsed['nisn'];
+            $nis = $parsed['nis'];
+            $combined = ClassStudent::composeNisNisn($nis, $nisn, $validated['nis_nisn'] ?? null);
+        }
+
         $student->update([
             'order_number' => (int) $validated['order_number'],
-            'nis_nisn' => $validated['nis_nisn'] ?? null,
+            'nisn' => $nisn,
+            'nis' => $nis,
+            'nis_nisn' => $combined,
             'full_name' => trim($validated['full_name']),
             'gender' => $validated['gender'],
         ]);

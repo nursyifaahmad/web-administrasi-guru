@@ -135,10 +135,10 @@ class AuthController extends Controller
     public function updateProfile(Request $request): RedirectResponse
     {
         $user = $request->user();
+        $isAdmin = $user->isAdmin();
 
-        $validated = $request->validate([
+        $rules = [
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'nip' => ['nullable', 'string', 'max:40'],
             'phone' => ['nullable', 'string', 'max:30'],
             'default_subject' => ['nullable', 'string', 'max:120'],
@@ -146,7 +146,14 @@ class AuthController extends Controller
             'signature_data' => ['nullable', 'string'],
             'signature_file' => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp', 'max:2048'],
             'clear_signature' => ['nullable', 'boolean'],
-        ]);
+        ];
+
+        // Email akun guru hanya boleh diubah oleh Administrator (Master Guru).
+        if ($isAdmin) {
+            $rules['email'] = ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)];
+        }
+
+        $validated = $request->validate($rules);
 
         $signature = $user->signature_data;
         if ($request->boolean('clear_signature')) {
@@ -159,12 +166,15 @@ class AuthController extends Controller
 
         $payload = [
             'name' => $validated['name'],
-            'email' => $validated['email'],
             'nip' => $validated['nip'] ?? null,
             'phone' => $validated['phone'] ?? null,
             'default_subject' => $validated['default_subject'] ?? null,
             'signature_data' => $signature,
         ];
+
+        if ($isAdmin) {
+            $payload['email'] = $validated['email'];
+        }
 
         if (! empty($validated['password'])) {
             $payload['password'] = $validated['password'];
