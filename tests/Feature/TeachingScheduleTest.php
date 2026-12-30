@@ -146,21 +146,21 @@ class TeachingScheduleTest extends TestCase
         $res->assertOk();
         $res->assertSee('Jadwal Mengajar Mingguan (Senin–Sabtu)');
         $res->assertSee($guru->name);
-        $res->assertSee('SENIN');
-        $res->assertSee('SELASA');
-        $res->assertSee('RABU');
-        $res->assertSee('KAMIS');
-        $res->assertSee('JUMAT');
-        $res->assertSee('SABTU');
+        $res->assertSee('Senin');
+        $res->assertSee('Selasa');
+        $res->assertSee('Rabu');
+        $res->assertSee('Kamis');
+        $res->assertSee('Jumat');
+        $res->assertSee('Sabtu');
         $res->assertSee('Kelas VII-E');
         $res->assertSee('Kelas VIII-A');
         $res->assertSee('Cetak Jadwal Mingguan');
-        // Pastikan kartu header lama sudah dihapus & grid 6 kolom disembunyikan saat cetak
+        // Pastikan kartu header lama & grid 6 kolom web sudah dihapus
         $res->assertDontSee('Buka Jadwal Utama');
         $res->assertDontSee('>Guru Pengampu<', false);
+        $res->assertDontSee('Pemetaan Jadwal KBM Mingguan');
         $res->assertSee('print-kop-table', false);
         $res->assertSee('print-schedule-sheet', false);
-        $res->assertSee('class="space-y-3 print:hidden"', false);
         $res->assertSee('class="space-y-5 print:hidden"', false);
         $res->assertDontSee('address_line1', false);
 
@@ -291,7 +291,8 @@ class TeachingScheduleTest extends TestCase
         $scheduleRes = $this->actingAs($guru)->get(route('schedules.index'));
         $scheduleRes->assertOk();
         $scheduleRes->assertSee('Kelas VII-D');
-        $scheduleRes->assertSee('Murid: <span class="font-bold text-slate-700">38</span> orang', false);
+        $this->assertSame(38, $scheduleRes->viewData('scheduledByDay')[3]->firstWhere('id', $cls7d->id)->activeStudents->count());
+        $this->assertSame(39, $scheduleRes->viewData('totalStudents'));
 
         // 2. Uji tampilan Daftar Kelas Guru: withCount activeStudents harus bernilai 38
         $classesRes = $this->actingAs($guru)->get(route('classes.index'));

@@ -129,107 +129,6 @@
         </div>
     </div>
 
-    {{-- Grid Jadwal Mingguan Utama: 6 Kolom (Senin s/d Sabtu) --}}
-    <div class="space-y-3 print:hidden">
-        <div class="flex items-center justify-between text-xs font-bold text-slate-700 px-1 print:hidden">
-            <span class="flex items-center gap-1.5">
-                <span>🗓️ Pemetaan Jadwal KBM Mingguan (Senin s/d Sabtu)</span>
-            </span>
-            <span class="text-slate-400 font-normal text-[11px]">
-                * Klik pada kartu kelas untuk langsung membuka jurnal, absensi, atau nilai
-            </span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5 items-start">
-            @foreach($daysMap as $dayNum => $dayName)
-                @php
-                    $isToday = ($dayNum === $todayDayOfWeek);
-                    $dayClasses = $scheduledByDay[$dayNum] ?? collect();
-                @endphp
-
-                <div class="rounded-2xl border transition overflow-hidden flex flex-col {{ $isToday ? 'border-emerald-400 ring-2 ring-emerald-300/60 bg-emerald-50/20 shadow-xs' : 'border-slate-200 bg-slate-50/60' }}">
-                    {{-- Header Kolom Hari --}}
-                    <div class="p-3 border-b flex items-center justify-between {{ $isToday ? 'bg-emerald-600 text-white border-emerald-500' : 'bg-slate-800 text-slate-100 border-slate-700' }}">
-                        <div class="flex items-center gap-2">
-                            <span class="font-black text-xs uppercase tracking-wider">{{ strtoupper($dayName) }}</span>
-                            @if($isToday)
-                                <span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-[9px] uppercase tracking-tight">
-                                    Hari Ini
-                                </span>
-                            @endif
-                        </div>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full {{ $isToday ? 'bg-white/20 text-white' : 'bg-slate-700 text-slate-300' }}">
-                            {{ $dayClasses->count() }} Kelas
-                        </span>
-                    </div>
-
-                    {{-- Isi Kartu Kelas pada Hari Tersebut --}}
-                    <div class="p-2.5 space-y-2.5 flex-1 min-h-[70px] md:min-h-[160px]">
-                        @forelse($dayClasses as $cls)
-                            <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-2xs hover:border-emerald-300 hover:shadow-xs transition space-y-2 group">
-                                <div class="flex items-start justify-between gap-1.5">
-                                    <div>
-                                        <div class="flex items-center gap-1.5">
-                                            <span class="text-xs font-black text-slate-900 group-hover:text-emerald-700 transition">
-                                                Kelas {{ $cls->class_name }}
-                                            </span>
-                                            <span class="px-1.5 py-0.2 rounded text-[9.5px] font-bold uppercase {{ $cls->grade_level === 'VII' ? 'bg-sky-100 text-sky-800' : ($cls->grade_level === 'VIII' ? 'bg-indigo-100 text-indigo-800' : 'bg-purple-100 text-purple-800') }}">
-                                                {{ $cls->grade_level }}
-                                            </span>
-                                        </div>
-                                        <div class="text-[11px] font-semibold text-slate-600 mt-0.5 truncate" title="{{ $cls->subject->name ?? '-' }}">
-                                            {{ $cls->subject->name ?? '-' }}
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {{-- Keterangan Jam Pelajaran --}}
-                                <div class="px-2 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-[10.5px] font-bold flex items-center gap-1.5">
-                                    <svg class="w-3 h-3 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                                    <span class="truncate">{{ $cls->scheduleForDay($dayNum) ?: 'Jam KBM Reguler' }}</span>
-                                </div>
-
-                                {{-- Wali Kelas & Murid --}}
-                                <div class="text-[10px] text-slate-500 space-y-0.5">
-                                    <div class="truncate" title="Wali Kelas: {{ $cls->homeroom_teacher_name }}">
-                                        WK: <span class="font-medium text-slate-700">{{ $cls->homeroom_teacher_name ?: '-' }}</span>
-                                    </div>
-                                    <div>
-                                        Murid: <span class="font-bold text-slate-700">{{ $cls->activeStudents->count() }}</span> orang
-                                    </div>
-                                </div>
-
-                                {{-- Tombol Cepat Aksi Guru --}}
-                                <div class="pt-1.5 border-t border-slate-100 grid grid-cols-3 gap-1 text-[10.5px]">
-                                    <a href="{{ route('journals.index', $cls) }}"
-                                       title="Buka Jurnal Harian"
-                                       class="py-1 text-center rounded-lg bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 font-bold transition">
-                                        Jurnal
-                                    </a>
-                                    <a href="{{ route('attendances.index', $cls) }}"
-                                       title="Buka Absensi"
-                                       class="py-1 text-center rounded-lg bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 font-bold transition">
-                                        Absen
-                                    </a>
-                                    <a href="{{ route('grades.index', $cls) }}"
-                                       title="Buka Nilai"
-                                       class="py-1 text-center rounded-lg bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 font-bold transition">
-                                        Nilai
-                                    </a>
-                                </div>
-                            </div>
-                        @empty
-                            <div class="h-16 md:h-28 rounded-xl border border-dashed border-slate-200 flex flex-col items-center justify-center p-2 text-center text-slate-400">
-                                <span class="text-xs">Kosong</span>
-                                <span class="text-[10px] text-slate-400 mt-0.5">Tidak ada jadwal KBM</span>
-                            </div>
-                        @endforelse
-                    </div>
-                </div>
-            @endforeach
-        </div>
-    </div>
-
     {{-- Peringatan Kelas yang Belum Diatur Hari Mengajarnya (Jika Ada) --}}
     @if($unscheduledClasses->isNotEmpty())
         <div class="bg-amber-50 rounded-2xl border border-amber-200 p-4 md:p-5 text-xs text-amber-900 space-y-2 print:hidden">
@@ -242,7 +141,7 @@
                         Terdapat {{ $unscheduledClasses->count() }} Kelas yang Belum Diatur Hari Mengajarnya:
                     </h4>
                     <p class="text-amber-800 leading-relaxed">
-                        Kelas di bawah ini belum memiliki pemetaan hari mengajar dari Portal Admin sehingga belum tampil pada kolom hari di atas. Silakan hubungi Admin Sekolah untuk sinkronisasi jadwal, atau hapus buku yang tidak terpakai melalui halaman <a href="{{ route('classes.index') }}" class="font-bold underline hover:text-amber-950">Buku Administrasi Kelas</a>:
+                        Kelas di bawah ini belum memiliki pemetaan hari mengajar dari Portal Admin sehingga belum tampil pada jadwal KBM mingguan. Silakan hubungi Admin Sekolah untuk sinkronisasi jadwal, atau hapus buku yang tidak terpakai melalui halaman <a href="{{ route('classes.index') }}" class="font-bold underline hover:text-amber-950">Buku Administrasi Kelas</a>:
                     </p>
                     <div class="flex flex-wrap gap-2 pt-1">
                         @foreach($unscheduledClasses as $uCls)

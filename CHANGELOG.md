@@ -12,6 +12,16 @@ Proyek ini mengikuti aturan **[Semantic Versioning (SemVer)](https://semver.org/
 
 ---
 
+## [v1.4.2] — 2026-12-30
+
+Pembaruan *patch* perapian antarmuka: **Penghapusan Grid Duplikat `Pemetaan Jadwal KBM Mingguan` dari Halaman `Jadwal Hari Ini`**.
+
+### Perubahan
+- **Ringkas Halaman `Jadwal Hari Ini` (`resources/views/workspace/schedule/index.blade.php`)**: Menghapus grid 6 kolom kartu `Pemetaan Jadwal KBM Mingguan (Senin s/d Sabtu)` karena jadwal mingguan lengkap sudah tersedia di menu **`Jadwal Utama`**. Banner **`JADWAL KBM HARI INI`**, 3 kartu statistik ringkas, peringatan kelas belum berjadwal, serta **cetak resmi 1 tabel Senin–Sabtu lengkap dengan Kop Surat 2 logo** tetap dipertahankan.
+- **Sinkronisasi Versi & Pengujian**: Memperbarui cache Service Worker (`jurnalguru-static-v1.4.2`), Guide Book `docs/` ke `v1.4.2`, dan assertion di `tests/Feature/TeachingScheduleTest.php`.
+
+---
+
 ## [v1.4.1] — 2026-12-30
 
 Pembaruan *patch* tata letak antarmuka & perbaikan hasil cetak: **Perapian Header `Jadwal Hari Ini` & Cetak Jadwal Mingguan 1 Tabel + Kop Surat Resmi**.
