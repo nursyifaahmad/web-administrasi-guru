@@ -144,7 +144,7 @@ class TeachingScheduleTest extends TestCase
         $res = $this->actingAs($guru)->get(route('schedules.index'));
 
         $res->assertOk();
-        $res->assertSee('Jadwal Mengajar Mingguan (Senin–Sabtu)');
+        $res->assertSee('Dashboard');
         $res->assertSee($guru->name);
         $res->assertSee('Senin');
         $res->assertSee('Selasa');
@@ -242,7 +242,8 @@ class TeachingScheduleTest extends TestCase
 
         $res->assertOk();
         $res->assertSee(route('schedules.index'));
-        $res->assertSee('Jadwal Hari Ini');
+        $res->assertSee('Dashboard');
+        $res->assertDontSee('Jadwal Hari Ini');
     }
 
     public function test_teaching_schedule_and_classes_list_eager_load_students_added_via_admin_rombel(): void

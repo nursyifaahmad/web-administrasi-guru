@@ -1,7 +1,7 @@
 # BUKU PANDUAN PENGGUNA — PORTAL GURU
 ## JurnalGuru — Sistem Administrasi Guru Terpadu SMP Negeri 2 Lemahabang
 
-> **Edisi & Versi:** `v1.4.2`  
+> **Edisi & Versi:** `v1.5.0`  
 > **Sasaran Pembaca:** Bapak/Ibu Guru Mata Pelajaran (Pengguna HP maupun Laptop/Komputer)  
 > **Alamat Aplikasi:** `[URL Aplikasi]`  
 > **Bantuan Teknis:** `[Kontak Admin]`  
@@ -13,7 +13,7 @@
 
 - [Bagian Pembuka: Kenalan dengan JurnalGuru](#bagian-pembuka-kenalan-dengan-jurnalguru)
 - [Bab 1: Langkah Wajib Pertama — Profil Akun & Tanda Tangan Digital](#bab-1-langkah-wajib-pertama--profil-akun--tanda-tangan-digital)
-- [Bab 2: Melihat Jadwal Mengajar (`Jadwal Hari Ini` & `Jadwal Utama`)](#bab-2-melihat-jadwal-mengajar-jadwal-hari-ini--jadwal-utama)
+- [Bab 2: Melihat Dashboard & Jadwal Mengajar (`Dashboard` & `Jadwal Utama`)](#bab-2-melihat-dashboard--jadwal-mengajar-dashboard--jadwal-utama)
 - [Bab 3: Menyiapkan Buku Administrasi Kelas](#bab-3-menyiapkan-buku-administrasi-kelas)
 - [Bab 4: Mengisi Absensi Peserta Didik (`Menu 2: Absensi`)](#bab-4-mengisi-absensi-peserta-didik-menu-2-absensi)
 - [Bab 5: Mengisi Jurnal Harian KBM (`Menu 1: Jurnal Harian`)](#bab-5-mengisi-jurnal-harian-kbm-menu-1-jurnal-harian)
@@ -87,12 +87,12 @@ Bapak/Ibu cukup membuka browser (**Google Chrome** di HP Android/Laptop, atau **
 
 ### 4. Mengenal Bagian Layar Utama
 
-Setelah berhasil masuk, Bapak/Ibu otomatis diarahkan ke halaman **Jadwal Hari Ini**. Kenali dua bagian utama layar:
+Setelah berhasil masuk, Bapak/Ibu otomatis diarahkan ke halaman **Dashboard**. Kenali dua bagian utama layar:
 
 1. **Menu Samping Kiri (Sidebar)** berwarna gelap:
    - Di **HP**: menu kiri tersembunyi agar layar lega. Ketuk ikon **garis tiga (`☰`)** di pojok kiri atas untuk membukanya, lalu ketuk tanda **`×`** atau area di luar menu untuk menutupnya.
    - Di **Laptop**: terdapat tombol panah kecil di tepi sidebar (dan tombol ikon di kiri atas) untuk **mengecilkan/membesarkan sidebar** agar tabel absensi dan nilai tampil lebih lebar.
-   - Berisi 5 menu utama: **`Jadwal Hari Ini`**, **`Jadwal Utama`**, **`Buku Administrasi Kelas`**, **`Modul Ajar`**, dan **`Panduan Guru`** (membaca panduan ini langsung di dalam aplikasi), ditambah daftar **`Akses Cepat Kelas`** di bagian bawahnya.
+   - Berisi 5 menu utama: **`Dashboard`**, **`Jadwal Utama`**, **`Buku Administrasi Kelas`**, **`Modul Ajar`**, dan **`Panduan Guru`** (membaca panduan ini langsung di dalam aplikasi), ditambah daftar **`Akses Cepat Kelas`** di bagian bawahnya.
 2. **Bar Atas (Topbar)** berwarna putih:
    - **Pemilih Tahun Ajaran & Semester** (kotak hijau muda): memastikan Bapak/Ibu bekerja di semester `(Aktif)`, atau melihat data semester lama `(Arsip)`.
    - **Dropdown Pindah Kelas**: muncul otomatis saat Bapak/Ibu sedang membuka buku salah satu kelas (memudahkan loncat dari satu kelas ke kelas lain dalam 1 klik).
@@ -127,12 +127,14 @@ Setelah berhasil masuk, Bapak/Ibu otomatis diarahkan ke halaman **Jadwal Hari In
 
 ---
 
-## Bab 2: Melihat Jadwal Mengajar (`Jadwal Hari Ini` & `Jadwal Utama`)
+## Bab 2: Melihat Dashboard & Jadwal Mengajar (`Dashboard` & `Jadwal Utama`)
 
-### 1. Menu `Jadwal Hari Ini`
+### 1. Menu `Dashboard`
 
 Menu ini adalah beranda harian Bapak/Ibu setiap kali membuka aplikasi:
-- **Kartu Jadwal Hari Ini** di bagian atas: langsung menunjukkan kelas apa saja yang Bapak/Ibu ajar hari ini beserta tombol pintas masuk ke **Jurnal**, **Absensi**, dan **Nilai** kelas tersebut, diikuti 3 kartu statistik ringkas *(untuk melihat pemetaan lengkap Senin–Sabtu, buka menu **`Jadwal Utama`**)*.
+- **Kartu Jadwal Hari Ini** di bagian atas: langsung menunjukkan kelas apa saja yang Bapak/Ibu ajar hari ini beserta tombol pintas masuk ke **Jurnal**, **Absensi**, dan **Nilai** kelas tersebut, diikuti 4 kartu statistik ringkas (`Total Kelas Diampu`, `Total Peserta Didik`, `Jurnal / Absen Terlewat`, dan `Rata-Rata Nilai Kelas`).
+- **Panel Jurnal & Absensi Belum Diisi (Tanggal Terlewat)**: menampilkan tanggal KBM yang sudah lewat tanpa catatan Jurnal Harian atau Absensi *(mengecualikan hari ini, Minggu, hari non-KBM, dan hari libur sekolah; maks. 30 hari terakhir)* dengan chip tanggal yang langsung menuju bulan terkait.
+- **Panel Rata-Rata Nilai Setiap Kelas**: menampilkan Nilai Akhir (NA), KKTP, serta jumlah Tuntas/Remedial tiap kelas (tampil **`Belum Dinilai`** bila seluruh nilai masih kosong). *(Untuk melihat pemetaan jadwal lengkap Senin–Sabtu, buka menu **`Jadwal Utama`**.)*
 - **Cetak Jadwal Pribadi**: klik tombol **`Cetak Jadwal Mingguan`** di sebelah status **`Ada X Kelas Mengajar Hari Ini`** untuk mencetak jadwal mengajar pribadi dalam 1 tabel rapi lengkap dengan Kop Surat resmi sekolah.
 
 > **ℹ️ Catatan:** Jika di bagian bawah muncul kotak kuning berisi kelas yang belum terpetakan harinya, artinya jadwal kelas tersebut belum disinkronkan dari Master Jadwal Admin atau buku kelas tidak terpakai (dapat dihapus melalui menu `Buku Administrasi Kelas`).
@@ -146,8 +148,8 @@ Buka menu **`Jadwal Utama`** di sidebar kiri untuk melihat jadwal tingkat sekola
    - **Cara tahu siapa pemilik kode guru di tabel:** cukup **klik atau ketuk (tap) kode guru** di dalam sel jadwal — jendela informasi akan langsung menampilkan nama lengkap guru, mata pelajaran, wali kelas, dan hari piketnya!
 3. **Tab `Guru Piket & Wali Kelas`**: menampilkan daftar **Jadwal Guru Piket Harian (Senin s.d. Sabtu)** serta **Daftar Wali Kelas** seluruh rombel yang selalu mutakhir sesuai data Admin.
 
-> **🖼️ [Tempat Screenshot Opsional — Jadwal Hari Ini & Jadwal Utama]**  
-> *Saran gambar: Tangkapan layar kartu Jadwal Hari Ini dan tampilan 3 tab pada Jadwal Utama.*
+> **🖼️ [Tempat Screenshot Opsional — Dashboard & Jadwal Utama]**  
+> *Saran gambar: Tangkapan layar kartu Dashboard dan tampilan 3 tab pada Jadwal Utama.*
 
 ---
 
@@ -202,7 +204,7 @@ Jika Bapak/Ibu ingin membuat satu kelas saja (atau kelas tambahan di luar jadwal
 
 ### 1. Membuka Absensi & Mengenal 5 Kode Singkat
 
-1. Buka kelas dari **`Jadwal Hari Ini`** atau **`Buku Administrasi Kelas`**, lalu pilih tab **`2. Absensi`**.
+1. Buka kelas dari **`Dashboard`** atau **`Buku Administrasi Kelas`**, lalu pilih tab **`2. Absensi`**.
 2. Pilih bulan yang diinginkan pada dropdown pemilih bulan di atas tabel.
 3. Gunakan **5 kode huruf/tanda** yang sangat sederhana:
 
@@ -480,7 +482,7 @@ Bapak/Ibu Guru cukup menggunakan **1 akun yang sama** (akun JurnalGuru ini) untu
 4. Buka **`3. Nilai`** → klik **`Atur Persentase Rumus NA`** → atur bobot (total 100%) & toleransi S+I → centang **`Salin Rumus ke Kelas Lainnya`** → **`Simpan Rumus & Hitung Ulang NA`**.
 
 ### B. Rutinitas Setiap Kali Mengajar (Hanya ±2 Menit!)
-1. Buka **`Jadwal Hari Ini`** → pilih kelas yang sedang diajar → klik **`Absensi`**.
+1. Buka **`Dashboard`** → pilih kelas yang sedang diajar → klik **`Absensi`**.
 2. Klik **angka tanggal** di atas tabel → pilih **`Set Semua Hadir (.)`** → ubah yang tidak hadir saja (`d` Dispen, `s` Sakit, `i` Izin, `a` Alfa). *(Di HP: pakai tombol melayang **`Mode HP`**!)*
 3. Klik **`Simpan Absensi (Ctrl+S)`**.
 4. Pindah ke tab **`1. Jurnal Harian`** → klik **`+ Tambah Jurnal Harian`** → pilih tanggal *(jumlah hadir & jam otomatis terisi!)* → isi Materi → **`Simpan Jurnal`**.

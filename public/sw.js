@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jurnalguru-static-v1.4.2';
+const CACHE_NAME = 'jurnalguru-static-v1.5.0';
 const OFFLINE_URL = '/offline.html';
 
 const PRECACHE_URLS = [

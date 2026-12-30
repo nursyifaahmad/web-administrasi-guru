@@ -39,7 +39,7 @@ class GuidebookController extends Controller
             'guideType' => $type,
             'isAdminGuide' => $isAdminGuide,
             'guideContentHtml' => $contentHtml,
-            'appVersion' => (string) config('app.version', '1.4.2'),
+            'appVersion' => (string) config('app.version', '1.5.0'),
             'printUrl' => $isAdminGuide
                 ? route('admin.guide.admin.print')
                 : route('guide.guru.print'),
@@ -82,7 +82,7 @@ class GuidebookController extends Controller
         $adminContact = 'Admin / Operator '.$schoolName
             .(! empty($contactParts) ? ' ('.implode(' / ', $contactParts).')' : '');
 
-        $version = 'v'.ltrim((string) config('app.version', '1.4.2'), 'vV');
+        $version = 'v'.ltrim((string) config('app.version', '1.5.0'), 'vV');
 
         $replacements = [
             '[URL Aplikasi]' => e($appUrl),

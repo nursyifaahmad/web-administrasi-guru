@@ -1,7 +1,7 @@
 # BUKU PANDUAN ADMINISTRATOR & WAKASEK — PORTAL ADMIN
 ## JurnalGuru — Sistem Administrasi Guru Terpadu SMP Negeri 2 Lemahabang
 
-> **Edisi & Versi:** `v1.4.2`  
+> **Edisi & Versi:** `v1.5.0`  
 > **Sasaran Pembaca:** Administrator Sistem, Operator Sekolah, dan Wakasek Kurikulum *(termasuk Admin yang merangkap mengajar)*  
 > **Alamat Aplikasi:** `[URL Aplikasi]`  
 > **Kontak Pengelola Sistem:** `[Kontak Admin]`  
@@ -68,7 +68,7 @@ Masuk di **`[URL Aplikasi]`** memakai Email/NIP dan kata sandi akun Admin. Setel
    - `Backup & Restore DB`
    - `Panduan Admin`
 2. **`Buku Administrasi Kelas`** (5 menu ruang kerja mengajar):
-   - `Jadwal Hari Ini`, `Jadwal Utama`, `Buku Administrasi Kelas`, `Modul Ajar`, dan `Panduan Guru` (khusus berguna bila Admin juga merangkap mengajar, membaca panduan guru, atau untuk supervisi langsung buku guru).
+   - `Dashboard`, `Jadwal Utama`, `Buku Administrasi Kelas`, `Modul Ajar`, dan `Panduan Guru` (khusus berguna bila Admin juga merangkap mengajar, membaca panduan guru, atau untuk supervisi langsung buku guru).
 
 > **🖼️ [Tempat Screenshot Opsional — Sidebar & Dashboard Monitoring Admin]**  
 > *Saran gambar: Tangkapan layar sidebar 9 menu Admin dan 5 kartu KPI pada Dashboard Monitoring.*
@@ -392,4 +392,4 @@ Apabila akun Admin / Wakasek juga mengampu mata pelajaran di kelas tertentu, sis
 ---
 
 **Kontak Pengelola Sistem:** `[Kontak Admin]`  
-**© 2026 JurnalGuru — Sistem Administrasi Guru Terpadu • SMP Negeri 2 Lemahabang (`v1.4.2`)**
+**© 2026 JurnalGuru — Sistem Administrasi Guru Terpadu • SMP Negeri 2 Lemahabang (`v1.5.0`)**

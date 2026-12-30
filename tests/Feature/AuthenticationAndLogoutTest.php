@@ -118,10 +118,10 @@ class AuthenticationAndLogoutTest extends TestCase
         $showLoginGuruResponse = $this->actingAs($guru)->get(route('login'));
         $showLoginGuruResponse->assertRedirect(route('schedules.index'));
 
-        // 4. Pastikan halaman schedules.index dapat dibuka guru dan memuat menu Jadwal Hari Ini
+        // 4. Pastikan halaman schedules.index dapat dibuka guru dan memuat menu Dashboard
         $scheduleView = $this->actingAs($guru)->get(route('schedules.index'));
         $scheduleView->assertOk();
-        $scheduleView->assertSee('Jadwal Hari Ini');
+        $scheduleView->assertSee('Dashboard');
         $scheduleView->assertSee('Jadwal KBM Hari Ini');
 
         // 5. Uji Admin tetap dialihkan ke admin.dashboard

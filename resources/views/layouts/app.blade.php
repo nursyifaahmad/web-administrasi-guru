@@ -191,11 +191,11 @@
                     </div>
                     <div class="space-y-1">
                         <a href="{{ route('schedules.index') }}"
-                           title="Jadwal Hari Ini"
+                           title="Dashboard"
                            :class="sidebarCollapsed ? 'lg:justify-center lg:px-2' : 'px-3'"
                            class="flex items-center gap-3 py-2.5 rounded-xl text-sm font-medium transition {{ request()->routeIs('schedules.index') ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                            <span :class="sidebarCollapsed ? 'lg:hidden' : ''">Jadwal Hari Ini</span>
+                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zM14 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"/></svg>
+                            <span :class="sidebarCollapsed ? 'lg:hidden' : ''">Dashboard</span>
                         </a>
                         <a href="{{ route('schedules.main.index') }}"
                            title="Jadwal Utama Sekolah (Jadwal Saya & Matriks 21 Rombel)"
@@ -640,7 +640,7 @@
             <footer class="px-6 py-3 border-t border-slate-200 bg-white text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2 print:hidden">
                 <div class="flex flex-wrap items-center gap-2">
                     <span>&copy; {{ date('Y') }} JurnalGuru — Sistem Administrasi Guru Terpadu &bull; {{ $globalSchool->school_name }}</span>
-                    <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[10px] font-bold font-mono text-slate-700" title="Versi Aplikasi (Semantic Versioning)">v{{ config('app.version', '1.4.2') }}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[10px] font-bold font-mono text-slate-700" title="Versi Aplikasi (Semantic Versioning)">v{{ config('app.version', '1.5.0') }}</span>
                 </div>
                 <span>Standar Dokumen Supervisi Akademik (Jurnal Harian • Absensi • Daftar Nilai &amp; KKTP)</span>
             </footer>

@@ -31,8 +31,8 @@
   ],
   "shortcuts": [
     {
-      "name": "Jadwal Hari Ini",
-      "short_name": "Jadwal",
+      "name": "Dashboard",
+      "short_name": "Dashboard",
       "url": "/jadwal-mengajar"
     },
     {

@@ -6,6 +6,7 @@ use App\Models\AcademicYear;
 use App\Models\SchoolSetting;
 use App\Models\TeachingClass;
 use App\Models\User;
+use App\Services\TeacherDashboardService;
 use App\Support\IndonesianDate;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -14,9 +15,9 @@ use Illuminate\View\View;
 class TeachingScheduleController extends Controller
 {
     /**
-     * Menampilkan Jadwal Mengajar Mingguan (Senin–Sabtu) untuk guru.
+     * Menampilkan Dashboard Guru (Jadwal Hari Ini, Jurnal/Absensi Terlewat, Rata-Rata Nilai Kelas, & Cetak Jadwal Mingguan).
      */
-    public function index(Request $request): View
+    public function index(Request $request, TeacherDashboardService $dashboardService): View
     {
         $currentUser = $request->user();
 
@@ -94,6 +95,7 @@ class TeachingScheduleController extends Controller
             : collect();
 
         $school = SchoolSetting::current();
+        $insights = $dashboardService->buildInsights($classes, $academicYear, $today);
 
         return view('workspace.schedule.index', [
             'teacher' => $targetTeacher,
@@ -110,6 +112,10 @@ class TeachingScheduleController extends Controller
             'totalStudents' => $totalStudents,
             'allTeachers' => $allTeachers,
             'school' => $school,
+            'missingSummary' => $insights['missing_summary'],
+            'classOverdueList' => $insights['class_overdue_list'],
+            'classGradeSummaries' => $insights['class_grade_summaries'],
+            'overallAverage' => $insights['overall_average'],
         ]);
     }
 }

@@ -12,6 +12,18 @@ Proyek ini mengikuti aturan **[Semantic Versioning (SemVer)](https://semver.org/
 
 ---
 
+## [v1.5.0] — 2026-12-30
+
+Penambahan fitur minor baru (*backward-compatible*): **Transformasi Menu `Jadwal Hari Ini` menjadi `Dashboard` Guru**.
+
+### Fitur Baru
+- **Perubahan Nama Menu `Jadwal Hari Ini` → `Dashboard`**: Memperbarui label menu sidebar (`resources/views/layouts/app.blade.php`), shortcut PWA (`public/manifest.webmanifest`), dan judul halaman *(URL `/jadwal-mengajar` & route name `schedules.index` tetap sama demi kompatibilitas mundur)*.
+- **Monitoring Jurnal & Absensi Terlewat (`TeacherDashboardService`)**: Menampilkan daftar kelas dan chip tanggal KBM yang sudah lewat (`< hari ini`) tanpa catatan Jurnal Harian atau Absensi (3 query batch anti N+1, rentang dari `start_date` semester / entri pertama / awal bulan maks. 30 hari terakhir; otomatis mengecualikan Minggu, hari non-KBM, dan hari libur sekolah `SchoolEvent is_holiday = true`), lengkap dengan tautan langsung ke bulan terkait.
+- **Ringkasan Rata-Rata Nilai Setiap Kelas**: Menampilkan tabel `Kelas & Mapel`, `KKTP`, `Rata-Rata NA` (memakai `GradeCalculationService::buildGradebookData()` agar 100% identik dengan halaman *3. Nilai*), status `Tuntas / Remedial`, badge **`Belum Dinilai`** bila seluruh komponen nilai kosong, serta tombol cepat menuju buku nilai.
+- **Sinkronisasi Versi & Pengujian**: Memperbarui cache Service Worker (`jurnalguru-static-v1.5.0`), Guide Book `docs/` ke `v1.5.0`, memperbarui assertion label menu di `AuthenticationAndLogoutTest` & `TeachingScheduleTest`, serta menambahkan `tests/Feature/TeacherDashboardTest.php`.
+
+---
+
 ## [v1.4.2] — 2026-12-30
 
 Pembaruan *patch* perapian antarmuka: **Penghapusan Grid Duplikat `Pemetaan Jadwal KBM Mingguan` dari Halaman `Jadwal Hari Ini`**.
