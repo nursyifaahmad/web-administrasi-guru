@@ -54,7 +54,7 @@
                 </div>
                 <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
                     <span>&copy; {{ date('Y') }} JurnalGuru &mdash; {{ $school->school_name }}</span>
-                    <span class="px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-emerald-300 font-bold font-mono text-[10px]">v{{ config('app.version', '1.5.0') }}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-emerald-300 font-bold font-mono text-[10px]">v{{ config('app.version', '1.6.0') }}</span>
                 </div>
             </div>
         </div>
@@ -63,6 +63,19 @@
         <div class="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-center">
             <h2 class="text-xl font-extrabold text-slate-900">Masuk ke Akun Anda</h2>
             <p class="text-xs text-slate-500 mt-1">Gunakan Email atau NIP yang terdaftar oleh Administrator.</p>
+
+            @if(\App\Models\MaintenanceSetting::isActive())
+                @php
+                    $mtLogin = \App\Models\MaintenanceSetting::resolvedState();
+                @endphp
+                <div class="mt-4 rounded-xl bg-rose-50 border border-rose-300 px-3.5 py-2.5 text-xs text-rose-900 font-semibold flex items-start gap-2">
+                    <span class="shrink-0">🔧</span>
+                    <span>
+                        <strong>Mode Maintenance Aktif:</strong> {{ $mtLogin['title'] }}.
+                        Akses Guru &amp; Murid sedang dikunci sementara — halaman ini hanya menerima login <strong>Administrator</strong>.
+                    </span>
+                </div>
+            @endif
 
             @php
                 $ssoLoginNotice = session('sso_login_notice')

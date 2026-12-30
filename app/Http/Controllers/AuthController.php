@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\AcademicYear;
+use App\Models\MaintenanceSetting;
 use App\Models\SchoolSetting;
 use App\Models\User;
 use App\Services\SsoSignatureService;
@@ -68,6 +69,14 @@ class AuthController extends Controller
         if (! $user->is_active) {
             return back()->withInput($request->only('login'))->withErrors([
                 'login' => 'Akun Anda sedang dinonaktifkan. Hubungi Administrator.',
+            ]);
+        }
+
+        if (MaintenanceSetting::isActive() && ! $user->isAdmin()) {
+            $mt = MaintenanceSetting::resolvedState();
+
+            return back()->withInput($request->only('login'))->withErrors([
+                'login' => 'Sistem sedang dalam pemeliharaan (maintenance): ' . $mt['title'] . '. Hanya Administrator yang dapat masuk untuk sementara waktu.',
             ]);
         }
 

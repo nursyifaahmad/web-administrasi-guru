@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\CheckMaintenanceMode;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use App\Http\Middleware\SecurityHeadersMiddleware;
 use App\Http\Middleware\ShareWorkspaceContext;
@@ -19,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trustProxies(at: '*');
         $middleware->web(append: [
             SecurityHeadersMiddleware::class,
+            CheckMaintenanceMode::class,
         ]);
         $middleware->validateCsrfTokens(except: [
             'logout',

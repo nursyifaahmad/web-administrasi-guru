@@ -12,6 +12,22 @@ Proyek ini mengikuti aturan **[Semantic Versioning (SemVer)](https://semver.org/
 
 ---
 
+## [v1.6.0] — 2026-12-30
+
+Penambahan fitur minor baru (*backward-compatible*): **Menu Log Update, Menu Pengaduan & Saran Guru (+ Notifikasi Bot Telegram), dan Mode Maintenance Web di Portal Admin**.
+
+### Fitur Baru
+- **Menu `Log Update` Otomatis (`ChangelogService`, `UpdateLogController`, `/log-update`)**: Membaca dan mem-parse `CHANGELOG.md` secara otomatis menjadi linimasa rilis modern lengkap dengan badge versi aktif (`v1.6.0`), lencana jenis kenaikan SemVer (`Rilis Besar`, `Fitur Baru`, `Perbaikan / Patch`), badge `TERBARU`, filter kategori, dan pencarian kata kunci.
+- **Menu `Pengaduan & Saran` Guru + Notifikasi Bot Telegram Real-Time (`FeedbackReportController`, `Admin\FeedbackManagementController`, `TelegramNotificationService`)**:
+  - **Guru (`/pengaduan`)**: Formulir laporan bug & saran fitur lengkap dengan kategori, tingkat urgensi, menu/area terkait, unggahan screenshot bukti (maks. 4 MB, terproteksi hanya pemilik & Admin), kode tiket otomatis (`JG-YYYYMMDD-XXX`), serta riwayat status dan balasan resmi Admin.
+  - **Admin (`/admin/pengaduan`)**: Panel manajemen tiket dengan badge jumlah laporan `Baru` di sidebar, ubah status & kirim tanggapan ke guru, kirim ulang notifikasi ke Telegram, serta tab **Pengaturan Bot Telegram** (Bot Token terenkripsi + fallback `.env`, Chat ID, Topic/Thread ID, dan tombol **`Uji Kirim Pesan Telegram`**). Setiap pesan Telegram berlabel **`[WEB ADMINISTRASI GURU]`** disertai foto lampiran (`sendPhoto`) bila ada.
+- **Mode Maintenance Web Anti-Lockout Admin (`Admin\MaintenanceModeController`, `MaintenanceSetting`, `CheckMaintenanceMode`, `maintenance.blade.php`)**:
+  - Menu **`Mode Maintenance`** (`/admin/maintenance`) di sidebar Admin dengan badge merah `AKTIF` dan banner pengingat di puncak layar saat menyala.
+  - Saat aktif, seluruh akses Guru, Portal Lihat Nilai Murid (`/nilai-murid/*`), dan endpoint SSO terkunci menampilkan halaman informasi pemeliharaan resmi **HTTP 503** (atau JSON 503 untuk back-channel SSO), sementara **Administrator tetap dapat login di `/login` dan mengakses seluruh panel Admin** (percobaan login baru dengan akun Guru otomatis ditolak dengan pemberitahuan maintenance).
+- **Sinkronisasi Versi, PWA & Pengujian**: Memperbarui cache Service Worker (`jurnalguru-static-v1.6.0`), `.env.example`, Guide Book `docs/` ke `v1.6.0`, serta menambahkan `tests/Feature/FeedbackUpdateLogAndMaintenanceTest.php`.
+
+---
+
 ## [v1.5.0] — 2026-12-30
 
 Penambahan fitur minor baru (*backward-compatible*): **Transformasi Menu `Jadwal Hari Ini` menjadi `Dashboard` Guru**.

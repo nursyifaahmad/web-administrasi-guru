@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\DatabaseBackupController;
+use App\Http\Controllers\Admin\FeedbackManagementController;
 use App\Http\Controllers\Admin\KktpSubjectController;
+use App\Http\Controllers\Admin\MaintenanceModeController;
 use App\Http\Controllers\Admin\SchoolAndYearController;
 use App\Http\Controllers\Admin\SchoolClassController;
 use App\Http\Controllers\Admin\SchoolEventController;
@@ -12,6 +14,7 @@ use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DailyJournalController;
 use App\Http\Controllers\ExportController;
+use App\Http\Controllers\FeedbackReportController;
 use App\Http\Controllers\GradebookController;
 use App\Http\Controllers\GuidebookController;
 use App\Http\Controllers\MasterScheduleController;
@@ -20,6 +23,7 @@ use App\Http\Controllers\StudentGradePortalController;
 use App\Http\Controllers\TeachingClassController;
 use App\Http\Controllers\TeachingModuleController;
 use App\Http\Controllers\TeachingScheduleController;
+use App\Http\Controllers\UpdateLogController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -160,11 +164,33 @@ Route::middleware(['auth', 'workspace'])->group(function () {
         // Buku Panduan Portal Admin & Wakasek
         Route::get('/panduan', [GuidebookController::class, 'admin'])->name('guide.admin');
         Route::get('/panduan/cetak', [GuidebookController::class, 'printAdmin'])->name('guide.admin.print');
+
+        // Pengaduan Guru & Pengaturan Bot Telegram
+        Route::get('/pengaduan', [FeedbackManagementController::class, 'index'])->name('feedback.index');
+        Route::patch('/pengaduan/{feedbackReport}', [FeedbackManagementController::class, 'update'])->name('feedback.update');
+        Route::post('/pengaduan/{feedbackReport}/resend-telegram', [FeedbackManagementController::class, 'resendTelegram'])->name('feedback.resend-telegram');
+        Route::put('/pengaduan/telegram-settings', [FeedbackManagementController::class, 'updateTelegramSettings'])->name('feedback.telegram.update');
+        Route::delete('/pengaduan/telegram-settings/token', [FeedbackManagementController::class, 'clearTelegramToken'])->name('feedback.telegram.clear-token');
+        Route::post('/pengaduan/telegram-settings/test', [FeedbackManagementController::class, 'testTelegram'])->name('feedback.telegram.test');
+        Route::put('/pengaduan/telegram-settings/test', [FeedbackManagementController::class, 'testTelegram']);
+
+        // Mode Maintenance Web (Kunci Akses Guru & Murid — Anti-Lockout Admin)
+        Route::get('/maintenance', [MaintenanceModeController::class, 'index'])->name('maintenance.index');
+        Route::put('/maintenance', [MaintenanceModeController::class, 'update'])->name('maintenance.update');
     });
 
     // Buku Panduan Portal Guru (Dapat diakses Guru & Admin)
     Route::get('/panduan', [GuidebookController::class, 'guru'])->name('guide.guru');
     Route::get('/panduan/cetak', [GuidebookController::class, 'printGuru'])->name('guide.guru.print');
+
+    // Menu Log Update & Pengaduan / Saran Guru
+    Route::get('/log-update', [UpdateLogController::class, 'index'])->name('update-logs.index');
+    Route::get('/pengaduan', [FeedbackReportController::class, 'index'])->name('feedback.index');
+    Route::post('/pengaduan', [FeedbackReportController::class, 'store'])
+        ->middleware('throttle:10,1')
+        ->name('feedback.store');
+    Route::get('/pengaduan/{feedbackReport}/lampiran', [FeedbackReportController::class, 'screenshot'])
+        ->name('feedback.screenshot');
 
     // Menu Baru: Jadwal Utama (Guru & Admin)
     Route::get('/jadwal-utama', [MasterScheduleController::class, 'index'])->name('schedules.main.index');

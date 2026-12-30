@@ -177,6 +177,41 @@
                             <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                             <span :class="sidebarCollapsed ? 'lg:hidden' : ''">Panduan Admin</span>
                         </a>
+                        @php
+                            $newFeedbackBadge = 0;
+                            $isMaintenanceOn = \App\Models\MaintenanceSetting::isActive();
+                            try {
+                                if (\Illuminate\Support\Facades\Schema::hasTable('feedback_reports')) {
+                                    $newFeedbackBadge = \App\Models\FeedbackReport::query()->where('status', 'new')->count();
+                                }
+                            } catch (\Throwable) {
+                                $newFeedbackBadge = 0;
+                            }
+                        @endphp
+                        <a href="{{ route('admin.feedback.index') }}"
+                           title="Pengaduan Guru &amp; Bot Telegram"
+                           :class="sidebarCollapsed ? 'lg:justify-center lg:px-2' : 'px-3'"
+                           class="flex items-center justify-between gap-2 py-2.5 rounded-xl text-sm font-medium transition {{ request()->routeIs('admin.feedback.*') ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                            <span class="flex items-center gap-3 min-w-0">
+                                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                                <span class="truncate" :class="sidebarCollapsed ? 'lg:hidden' : ''">Pengaduan &amp; Telegram</span>
+                            </span>
+                            @if($newFeedbackBadge > 0)
+                                <span :class="sidebarCollapsed ? 'lg:hidden' : ''" class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500 text-white shrink-0">{{ $newFeedbackBadge }}</span>
+                            @endif
+                        </a>
+                        <a href="{{ route('admin.maintenance.index') }}"
+                           title="Mode Maintenance Web"
+                           :class="sidebarCollapsed ? 'lg:justify-center lg:px-2' : 'px-3'"
+                           class="flex items-center justify-between gap-2 py-2.5 rounded-xl text-sm font-medium transition {{ request()->routeIs('admin.maintenance.*') ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                            <span class="flex items-center gap-3 min-w-0">
+                                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                <span class="truncate" :class="sidebarCollapsed ? 'lg:hidden' : ''">Mode Maintenance</span>
+                            </span>
+                            @if($isMaintenanceOn)
+                                <span :class="sidebarCollapsed ? 'lg:hidden' : ''" class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white shrink-0">AKTIF</span>
+                            @endif
+                        </a>
                        
                        
                     </div>
@@ -224,6 +259,23 @@
                            class="flex items-center gap-3 py-2.5 rounded-xl text-sm font-medium transition {{ request()->routeIs('guide.guru*') ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                             <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                             <span :class="sidebarCollapsed ? 'lg:hidden' : ''">Panduan Guru</span>
+                        </a>
+                        <a href="{{ route('update-logs.index') }}"
+                           title="Log Update &amp; Catatan Rilis"
+                           :class="sidebarCollapsed ? 'lg:justify-center lg:px-2' : 'px-3'"
+                           class="flex items-center justify-between gap-2 py-2.5 rounded-xl text-sm font-medium transition {{ request()->routeIs('update-logs.*') ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                            <span class="flex items-center gap-3 min-w-0">
+                                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
+                                <span class="truncate" :class="sidebarCollapsed ? 'lg:hidden' : ''">Log Update</span>
+                            </span>
+                            <span :class="sidebarCollapsed ? 'lg:hidden' : ''" class="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-300 font-mono text-[10px] font-bold shrink-0">v{{ config('app.version', '1.6.0') }}</span>
+                        </a>
+                        <a href="{{ route('feedback.index') }}"
+                           title="Pengaduan Bug &amp; Saran Fitur"
+                           :class="sidebarCollapsed ? 'lg:justify-center lg:px-2' : 'px-3'"
+                           class="flex items-center gap-3 py-2.5 rounded-xl text-sm font-medium transition {{ request()->routeIs('feedback.*') ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/></svg>
+                            <span :class="sidebarCollapsed ? 'lg:hidden' : ''">Pengaduan &amp; Saran</span>
                         </a>
                         
                     </div>
@@ -596,11 +648,24 @@
                 </div>
             </header>
 
+            {{-- Banner Pengingat Mode Maintenance Aktif untuk Admin --}}
+            @if(auth()->user()->isAdmin() && \App\Models\MaintenanceSetting::isActive())
+                <div class="px-4 sm:px-6 pt-3 print:hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-300 bg-rose-50 px-4 py-2.5 text-xs sm:text-sm text-rose-900 font-semibold">
+                        <span>🔧 <strong>MODE MAINTENANCE SEDANG AKTIF</strong> — Akses Guru, Portal Nilai Murid, dan SSO sedang dikunci.</span>
+                        <a href="{{ route('admin.maintenance.index') }}" class="px-3 py-1 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
+                            Kelola / Nonaktifkan &rarr;
+                        </a>
+                    </div>
+                </div>
+            @endif
+
             {{-- Flash Alerts --}}
             <div class="px-4 sm:px-6 pt-4 space-y-2 print:hidden">
                 @foreach([
                     ['key' => 'success', 'box' => 'bg-emerald-50 border-emerald-200 text-emerald-900', 'iconCls' => 'text-emerald-600', 'btnCls' => 'text-emerald-600 hover:text-emerald-900', 'isError' => false],
                     ['key' => 'status',  'box' => 'bg-emerald-50 border-emerald-200 text-emerald-900', 'iconCls' => 'text-emerald-600', 'btnCls' => 'text-emerald-600 hover:text-emerald-900', 'isError' => false],
+                    ['key' => 'warning', 'box' => 'bg-amber-50 border-amber-200 text-amber-900',       'iconCls' => 'text-amber-600',   'btnCls' => 'text-amber-600 hover:text-amber-900',     'isError' => true],
                     ['key' => 'error',   'box' => 'bg-rose-50 border-rose-200 text-rose-900',         'iconCls' => 'text-rose-600',    'btnCls' => 'text-rose-600 hover:text-rose-900',       'isError' => true],
                 ] as $flashCfg)
                     @if(session($flashCfg['key']))
@@ -640,7 +705,7 @@
             <footer class="px-6 py-3 border-t border-slate-200 bg-white text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2 print:hidden">
                 <div class="flex flex-wrap items-center gap-2">
                     <span>&copy; {{ date('Y') }} JurnalGuru — Sistem Administrasi Guru Terpadu &bull; {{ $globalSchool->school_name }}</span>
-                    <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[10px] font-bold font-mono text-slate-700" title="Versi Aplikasi (Semantic Versioning)">v{{ config('app.version', '1.5.0') }}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[10px] font-bold font-mono text-slate-700" title="Versi Aplikasi (Semantic Versioning)">v{{ config('app.version', '1.6.0') }}</span>
                 </div>
                 <span>Standar Dokumen Supervisi Akademik (Jurnal Harian • Absensi • Daftar Nilai &amp; KKTP)</span>
             </footer>
