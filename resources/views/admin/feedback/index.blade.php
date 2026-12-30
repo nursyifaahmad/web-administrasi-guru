@@ -219,7 +219,7 @@
                 <ol class="list-decimal pl-5 space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
                     <li>Buka Telegram → cari <strong>@BotFather</strong> → kirim <code>/newbot</code> → salin <strong>Bot Token</strong>.</li>
                     <li>Klik <strong>Start</strong> pada bot Anda lalu cek Chat ID melalui <strong>@userinfobot</strong> (atau tambahkan bot ke Grup Pengelola dan pakai Chat ID grup <code>-100...</code>).</li>
-                    <li>Tempel Token &amp; Chat ID pada form di samping, centang aktif, klik <strong>Uji Kirim Pesan Telegram</strong>, lalu simpan.</li>
+                    <li>Tempel Token &amp; Chat ID pada form di samping, centang aktif, lalu klik <strong>Uji Kirim Pesan Telegram</strong> (jika uji berhasil, pengaturan otomatis tersimpan &amp; aktif) atau klik <strong>Simpan Pengaturan Telegram</strong>.</li>
                 </ol>
             </div>
         </div>

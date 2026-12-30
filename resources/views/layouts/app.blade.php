@@ -268,7 +268,7 @@
                                 <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
                                 <span class="truncate" :class="sidebarCollapsed ? 'lg:hidden' : ''">Log Update</span>
                             </span>
-                            <span :class="sidebarCollapsed ? 'lg:hidden' : ''" class="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-300 font-mono text-[10px] font-bold shrink-0">v{{ config('app.version', '1.6.0') }}</span>
+                            <span :class="sidebarCollapsed ? 'lg:hidden' : ''" class="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-300 font-mono text-[10px] font-bold shrink-0">v{{ config('app.version', '1.6.1') }}</span>
                         </a>
                         <a href="{{ route('feedback.index') }}"
                            title="Pengaduan Bug &amp; Saran Fitur"
@@ -705,7 +705,7 @@
             <footer class="px-6 py-3 border-t border-slate-200 bg-white text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2 print:hidden">
                 <div class="flex flex-wrap items-center gap-2">
                     <span>&copy; {{ date('Y') }} JurnalGuru — Sistem Administrasi Guru Terpadu &bull; {{ $globalSchool->school_name }}</span>
-                    <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[10px] font-bold font-mono text-slate-700" title="Versi Aplikasi (Semantic Versioning)">v{{ config('app.version', '1.6.0') }}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[10px] font-bold font-mono text-slate-700" title="Versi Aplikasi (Semantic Versioning)">v{{ config('app.version', '1.6.1') }}</span>
                 </div>
                 <span>Standar Dokumen Supervisi Akademik (Jurnal Harian • Absensi • Daftar Nilai &amp; KKTP)</span>
             </footer>

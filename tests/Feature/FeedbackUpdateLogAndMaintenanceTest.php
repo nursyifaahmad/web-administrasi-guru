@@ -79,7 +79,54 @@ class FeedbackUpdateLogAndMaintenanceTest extends TestCase
         $this->actingAs($admin)
             ->get(route('update-logs.index'))
             ->assertStatus(200)
-            ->assertSee('v1.6.0');
+            ->assertSee('v1.6.1');
+    }
+
+    public function test_clicking_test_telegram_first_persists_valid_token_and_chat_id_automatically(): void
+    {
+        [, $admin, $guru] = $this->seedBasicWorkspace();
+
+        Http::fake([
+            'api.telegram.org/*' => Http::response(['ok' => true, 'result' => ['message_id' => 505]], 200),
+        ]);
+
+        // Skenario pengguna: langsung klik "Uji Kirim Pesan Telegram" dengan Bot Token & Chat ID baru tanpa klik Simpan dulu
+        $this->actingAs($admin)
+            ->post(route('admin.feedback.telegram.test'), [
+                'is_enabled' => '1',
+                'bot_token' => '8897516065:AAHAutoSaveAfterTest1234',
+                'chat_id' => '998877665',
+                'notify_on_bug' => '1',
+                'notify_on_suggestion' => '1',
+                'notify_on_maintenance' => '1',
+            ])
+            ->assertRedirect(route('admin.feedback.index', ['tab' => 'telegram']))
+            ->assertSessionHas('success');
+
+        $resolved = TelegramSetting::resolvedConfig();
+        $this->assertTrue($resolved['ready']);
+        $this->assertSame('8897516065:AAHAutoSaveAfterTest1234', $resolved['bot_token']);
+        $this->assertSame('998877665', $resolved['chat_id']);
+
+        // Tiket yang sudah ada sebelumnya kini langsung bisa dikirim ulang ke Telegram tanpa error "bot belum aktif"
+        $report = FeedbackReport::create([
+            'ticket_code' => 'JG-20261230-001',
+            'user_id' => $guru->id,
+            'category' => FeedbackReport::CATEGORY_BUG,
+            'priority' => FeedbackReport::PRIORITY_NORMAL,
+            'title' => 'Rekap nilai perbaiki tampilannya',
+            'description' => 'Rekap nilai terlalu lebar di layar HP.',
+            'status' => FeedbackReport::STATUS_NEW,
+        ]);
+
+        $this->actingAs($admin)
+            ->post(route('admin.feedback.resend-telegram', $report))
+            ->assertRedirect(route('admin.feedback.index'))
+            ->assertSessionHas('success');
+
+        $report->refresh();
+        $this->assertNotNull($report->telegram_sent_at);
+        $this->assertNull($report->telegram_error);
     }
 
     public function test_feedback_report_telegram_notification_screenshot_isolation_and_admin_reply(): void

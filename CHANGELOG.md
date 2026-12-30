@@ -12,6 +12,19 @@ Proyek ini mengikuti aturan **[Semantic Versioning (SemVer)](https://semver.org/
 
 ---
 
+## [v1.6.1] — 2026-12-30
+
+Perbaikan bug (*patch*): **Simpan Otomatis Konfigurasi Bot Telegram Saat Uji Koneksi Berhasil (Anti-Reset Input Setelah Redirect)**.
+
+### Perbaikan
+- **Pengaturan Bot Telegram (`Admin\FeedbackManagementController::testTelegram` & `updateTelegramSettings`)**: Memperbaiki bug di mana klik tombol **`Uji Kirim Pesan Telegram`** sebelum klik Simpan me-reset kolom `Bot Token` dan `Chat ID` menjadi kosong saat redirect, sehingga simpan berikutnya menyimpan konfigurasi kosong. Kini:
+  - Ketika **`Uji Kirim Pesan Telegram`** berhasil, **Bot Token (terenkripsi), Chat ID, Thread ID, dan status Aktif** otomatis langsung tersimpan ke database.
+  - Ketika uji gagal, `Chat ID` dan `Thread ID` tetap dipertahankan (`withInput()`) agar mudah diperbaiki.
+  - Saat menekan **`Simpan Pengaturan Telegram`** dalam kondisi aktif namun Token/Chat ID masih kosong, sistem menampilkan peringatan yang jelas.
+- **Sinkronisasi Versi & Pengujian**: Memperbarui cache Service Worker (`jurnalguru-static-v1.6.1`), Guide Book `docs/` ke `v1.6.1`, serta menambahkan pengujian regresi pada `tests/Feature/FeedbackUpdateLogAndMaintenanceTest.php`.
+
+---
+
 ## [v1.6.0] — 2026-12-30
 
 Penambahan fitur minor baru (*backward-compatible*): **Menu Log Update, Menu Pengaduan & Saran Guru (+ Notifikasi Bot Telegram), dan Mode Maintenance Web di Portal Admin**.

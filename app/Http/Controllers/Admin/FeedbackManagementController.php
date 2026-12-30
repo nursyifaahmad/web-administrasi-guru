@@ -120,6 +120,13 @@ class FeedbackManagementController extends Controller
 
         $record->save();
 
+        $resolvedAfter = TelegramSetting::resolvedConfig();
+        if ($record->is_enabled && ! $resolvedAfter['ready']) {
+            return redirect()
+                ->route('admin.feedback.index', ['tab' => 'telegram'])
+                ->with('warning', 'Pengaturan tersimpan, namun notifikasi Bot Telegram belum bisa aktif karena Bot Token atau Chat ID tujuan masih kosong.');
+        }
+
         return redirect()
             ->route('admin.feedback.index', ['tab' => 'telegram'])
             ->with('success', 'Pengaturan Bot Telegram berhasil disimpan (Bot Token terenkripsi).');
@@ -141,14 +148,41 @@ class FeedbackManagementController extends Controller
 
     public function testTelegram(Request $request, TelegramNotificationService $telegram): RedirectResponse
     {
+        $inputToken = trim((string) $request->input('bot_token', ''));
+        $inputChatId = trim((string) $request->input('chat_id', ''));
+        $inputThreadId = trim((string) $request->input('thread_id', ''));
+
         $result = $telegram->testConnection([
-            'bot_token' => trim((string) $request->input('bot_token', '')),
-            'chat_id' => trim((string) $request->input('chat_id', '')),
-            'thread_id' => trim((string) $request->input('thread_id', '')),
+            'bot_token' => $inputToken,
+            'chat_id' => $inputChatId,
+            'thread_id' => $inputThreadId,
         ], 'WEB ADMINISTRASI GURU');
+
+        if (! $result['ok']) {
+            return redirect()
+                ->route('admin.feedback.index', ['tab' => 'telegram'])
+                ->withInput($request->except('bot_token'))
+                ->with('error', $result['message']);
+        }
+
+        // Jika uji koneksi berhasil, langsung simpan konfigurasi agar Bot Token & Chat ID tidak hilang setelah redirect
+        $record = TelegramSetting::currentRecord() ?? new TelegramSetting();
+        $record->is_enabled = $request->has('is_enabled') ? $request->boolean('is_enabled') : true;
+        if ($inputToken !== '') {
+            $record->bot_token = $inputToken;
+        }
+        if ($inputChatId !== '') {
+            $record->chat_id = $inputChatId;
+        }
+        $record->thread_id = $inputThreadId !== '' ? $inputThreadId : ($record->thread_id ?: null);
+        $record->notify_on_bug = $request->boolean('notify_on_bug', true);
+        $record->notify_on_suggestion = $request->boolean('notify_on_suggestion', true);
+        $record->notify_on_maintenance = $request->boolean('notify_on_maintenance', true);
+        $record->updated_by = $request->user()->id;
+        $record->save();
 
         return redirect()
             ->route('admin.feedback.index', ['tab' => 'telegram'])
-            ->with($result['ok'] ? 'success' : 'error', $result['message']);
+            ->with('success', $result['message'] . ' Konfigurasi Bot Token & Chat ID otomatis tersimpan dan aktif.');
     }
 }
