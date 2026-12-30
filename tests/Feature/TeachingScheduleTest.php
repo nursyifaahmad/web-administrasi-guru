@@ -155,6 +155,27 @@ class TeachingScheduleTest extends TestCase
         $res->assertSee('Kelas VII-E');
         $res->assertSee('Kelas VIII-A');
         $res->assertSee('Cetak Jadwal Mingguan');
+        // Pastikan kartu header lama sudah dihapus & grid 6 kolom disembunyikan saat cetak
+        $res->assertDontSee('Buka Jadwal Utama');
+        $res->assertDontSee('>Guru Pengampu<', false);
+        $res->assertSee('print-kop-table', false);
+        $res->assertSee('print-schedule-sheet', false);
+        $res->assertSee('class="space-y-3 print:hidden"', false);
+        $res->assertSee('class="space-y-5 print:hidden"', false);
+        $res->assertDontSee('address_line1', false);
+
+        // Pastikan tombol Cetak berada tepat di dalam header banner Jadwal KBM Hari Ini
+        $html = $res->getContent();
+        $bannerPos = strpos($html, 'Jadwal KBM Hari Ini:');
+        $badgePos = strpos($html, 'Kelas Mengajar Hari Ini', $bannerPos ?: 0);
+        if ($badgePos === false) {
+            $badgePos = strpos($html, 'Tidak Ada Jadwal Mengajar Hari Ini', $bannerPos ?: 0);
+        }
+        $printBtnPos = strpos($html, 'Cetak Jadwal Mingguan', $bannerPos ?: 0);
+        $this->assertNotFalse($bannerPos);
+        $this->assertNotFalse($badgePos);
+        $this->assertNotFalse($printBtnPos);
+        $this->assertGreaterThan($badgePos, $printBtnPos);
     }
 
     public function test_classes_are_mapped_to_correct_days_and_unscheduled_detected(): void

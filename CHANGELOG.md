@@ -12,6 +12,17 @@ Proyek ini mengikuti aturan **[Semantic Versioning (SemVer)](https://semver.org/
 
 ---
 
+## [v1.4.1] — 2026-12-30
+
+Pembaruan *patch* tata letak antarmuka & perbaikan hasil cetak: **Perapian Header `Jadwal Hari Ini` & Cetak Jadwal Mingguan 1 Tabel + Kop Surat Resmi**.
+
+### Perubahan
+- **Perapian Halaman `Jadwal Hari Ini` (`resources/views/workspace/schedule/index.blade.php`)**: Menghapus kartu identitas guru di bagian atas dan memindahkan tombol **`Cetak Jadwal Mingguan`** tepat di sebelah badge **`Ada X Kelas Mengajar Hari Ini`** pada banner hijau gelap *(dropdown `Pilih Guru` tetap tampil ringkas khusus Admin)*.
+- **Cetak Jadwal Mingguan 1 Tabel + Kop Surat Resmi SMP (`resources/views/workspace/schedule/index.blade.php`, `resources/views/layouts/app.blade.php`)**: Menambahkan `print:hidden` pada sidebar, topbar, flash alerts, footer, dan grid 6 kolom kartu web sehingga hasil cetak hanya memuat **1 tabel jadwal resmi** (`A4 portrait`). Mengganti kop teks polos lama (dan memperbaiki properti `$school->address_line1` yang tidak ada) dengan Kop Surat resmi **2 logo** menggunakan `resolvedLogoBox()`, `singleLineAddress()`, `contactAndIdentityLine()`, dan garis ganda bawah.
+- **Sinkronisasi Versi & Dokumentasi**: Memperbarui cache Service Worker (`jurnalguru-static-v1.4.1`), Guide Book `docs/` ke `v1.4.1` (lokasi baru tombol `Cetak Jadwal Mingguan`), dan pengujian pada `tests/Feature/TeachingScheduleTest.php`.
+
+---
+
 ## [v1.4.0] — 2026-12-27
 
 Penambahan fitur minor baru (*backward-compatible*): **Pewarisan Otomatis Rombel & Peserta Didik (`Ganjil` → `Genap`) dalam Satu Periode Tahun Ajaran**.

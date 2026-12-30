@@ -35,7 +35,7 @@
         }
     </style>
 </head>
-<body class="h-full font-sans text-slate-800 antialiased"
+<body class="h-full font-sans text-slate-800 antialiased print:bg-white print:h-auto"
       :class="sidebarOpen ? 'overflow-hidden lg:overflow-auto' : ''"
       x-data="{
           sidebarOpen: false,
@@ -45,7 +45,7 @@
               try { localStorage.setItem('ag_sidebar_collapsed', this.sidebarCollapsed ? '1' : '0'); } catch (_) {}
           }
       }">
-    <div class="min-h-screen flex flex-col lg:flex-row">
+    <div class="min-h-screen flex flex-col lg:flex-row print:block print:min-h-0">
         {{-- Mobile Sidebar Overlay --}}
         <div x-show="sidebarOpen" x-cloak @click="sidebarOpen = false"
              x-transition:enter="transition-opacity ease-linear duration-200"
@@ -54,14 +54,14 @@
              x-transition:leave="transition-opacity ease-linear duration-200"
              x-transition:leave-start="opacity-100"
              x-transition:leave-end="opacity-0"
-             class="fixed inset-0 z-40 bg-slate-950/75 backdrop-blur-xs lg:hidden"></div>
+             class="fixed inset-0 z-40 bg-slate-950/75 backdrop-blur-xs lg:hidden print:hidden"></div>
 
         {{-- Sidebar Utama (Mendukung Minimize / Expand di Desktop & Drawer Penuh di Mobile) --}}
         <aside :class="[
                    sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0',
                    sidebarCollapsed ? 'lg:w-20' : 'lg:w-72'
                ]"
-               class="fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] h-screen h-dvh bg-slate-900 text-slate-100 flex flex-col transition-transform duration-200 ease-in-out shadow-2xl lg:shadow-none lg:sticky lg:top-0 lg:h-screen lg:shrink-0">
+               class="fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] h-screen h-dvh bg-slate-900 text-slate-100 flex flex-col transition-transform duration-200 ease-in-out shadow-2xl lg:shadow-none lg:sticky lg:top-0 lg:h-screen lg:shrink-0 print:hidden">
 
             {{-- Tombol Floating Kecilkan / Besarkan Sidebar (Desktop) --}}
             <button type="button"
@@ -289,7 +289,7 @@
         {{-- Konten Utama --}}
         <div class="flex-1 flex flex-col min-w-0">
             {{-- Topbar --}}
-            <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-3 sm:px-6 py-2.5 sm:py-3">
+            <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-3 sm:px-6 py-2.5 sm:py-3 print:hidden">
                 <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 sm:gap-3">
                     {{-- Sisi Kiri: Tombol sidebar (mobile/desktop collapse) & Judul / Subtitle Halaman --}}
                     <div class="flex items-center justify-between lg:justify-start gap-2 sm:gap-3 min-w-0 flex-1">
@@ -597,7 +597,7 @@
             </header>
 
             {{-- Flash Alerts --}}
-            <div class="px-4 sm:px-6 pt-4 space-y-2">
+            <div class="px-4 sm:px-6 pt-4 space-y-2 print:hidden">
                 @foreach([
                     ['key' => 'success', 'box' => 'bg-emerald-50 border-emerald-200 text-emerald-900', 'iconCls' => 'text-emerald-600', 'btnCls' => 'text-emerald-600 hover:text-emerald-900', 'isError' => false],
                     ['key' => 'status',  'box' => 'bg-emerald-50 border-emerald-200 text-emerald-900', 'iconCls' => 'text-emerald-600', 'btnCls' => 'text-emerald-600 hover:text-emerald-900', 'isError' => false],
@@ -633,14 +633,14 @@
                 @endif
             </div>
 
-            <main class="flex-1 px-4 sm:px-6 py-4">
+            <main class="flex-1 px-4 sm:px-6 py-4 print:p-0">
                 @yield('content')
             </main>
 
-            <footer class="px-6 py-3 border-t border-slate-200 bg-white text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2">
+            <footer class="px-6 py-3 border-t border-slate-200 bg-white text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2 print:hidden">
                 <div class="flex flex-wrap items-center gap-2">
                     <span>&copy; {{ date('Y') }} JurnalGuru — Sistem Administrasi Guru Terpadu &bull; {{ $globalSchool->school_name }}</span>
-                    <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[10px] font-bold font-mono text-slate-700" title="Versi Aplikasi (Semantic Versioning)">v{{ config('app.version', '1.4.0') }}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[10px] font-bold font-mono text-slate-700" title="Versi Aplikasi (Semantic Versioning)">v{{ config('app.version', '1.4.1') }}</span>
                 </div>
                 <span>Standar Dokumen Supervisi Akademik (Jurnal Harian • Absensi • Daftar Nilai &amp; KKTP)</span>
             </footer>

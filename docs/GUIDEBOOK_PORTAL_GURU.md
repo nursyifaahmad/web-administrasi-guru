@@ -1,7 +1,7 @@
 # BUKU PANDUAN PENGGUNA — PORTAL GURU
 ## JurnalGuru — Sistem Administrasi Guru Terpadu SMP Negeri 2 Lemahabang
 
-> **Edisi & Versi:** `v1.4.0`  
+> **Edisi & Versi:** `v1.4.1`  
 > **Sasaran Pembaca:** Bapak/Ibu Guru Mata Pelajaran (Pengguna HP maupun Laptop/Komputer)  
 > **Alamat Aplikasi:** `[URL Aplikasi]`  
 > **Bantuan Teknis:** `[Kontak Admin]`  
@@ -134,7 +134,7 @@ Setelah berhasil masuk, Bapak/Ibu otomatis diarahkan ke halaman **Jadwal Hari In
 Menu ini adalah beranda harian Bapak/Ibu setiap kali membuka aplikasi:
 - **Kartu Jadwal Hari Ini** di bagian atas: langsung menunjukkan kelas apa saja yang Bapak/Ibu ajar hari ini beserta tombol pintas masuk ke **Jurnal**, **Absensi**, dan **Nilai** kelas tersebut.
 - **Ringkasan Mingguan (Senin–Sabtu)**: menampilkan seluruh jadwal kelas Bapak/Ibu selama seminggu, lengkap dengan tombol langsung ke masing-masing buku kelas.
-- **Cetak Jadwal Pribadi**: klik tombol **`Cetak Jadwal Mingguan`** di pojok kanan atas untuk mencetak jadwal mengajar pribadi resmi lengkap dengan kop sekolah.
+- **Cetak Jadwal Pribadi**: klik tombol **`Cetak Jadwal Mingguan`** di sebelah status **`Ada X Kelas Mengajar Hari Ini`** untuk mencetak jadwal mengajar pribadi dalam 1 tabel rapi lengkap dengan Kop Surat resmi sekolah.
 
 > **ℹ️ Catatan:** Jika di bagian bawah muncul kotak kuning berisi kelas yang belum terpetakan harinya, artinya jadwal kelas tersebut belum disinkronkan dari Master Jadwal Admin atau buku kelas tidak terpakai (dapat dihapus melalui menu `Buku Administrasi Kelas`).
 
